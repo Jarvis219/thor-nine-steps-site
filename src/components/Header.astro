@@ -59,9 +59,20 @@ const links = [
 </script>
 
 <style>
+  /* Stays at the top of every page while scrolling (see --header-h and scroll-padding-top in global.css). */
   .hd {
-    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 18, 32, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--bronze);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .hd {
+      background: var(--bg);
+    }
   }
   .hd-in {
     display: flex;
@@ -134,6 +145,10 @@ const links = [
     padding: 8px 24px 20px;
     border-top: 1px solid var(--line);
     background: var(--bg-3);
+    max-height: calc(100vh - var(--header-h));
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     font-family: var(--head);
     font-size: 16px;
     font-weight: 700;

@@ -1,22 +1,30 @@
 ---
 /**
- * Store buttons, as text badges in the design's style (no official badge artwork is bundled).
- * With a store URL in src/config/site.ts a badge links to the store; while it is null it says "Coming soon"
- * and, like in the design, points at the "Get the game" block on the landing page.
+ * The two download buttons, with the official store badges from public/badges/ (never stretched or recoloured).
+ * Both are drawn at the same height; each width follows its own file's ratio.
+ * While a store URL in src/config/site.ts is null the badge is not a store link: it points at the "Get the game"
+ * block, is slightly dimmed and carries a "Coming soon" tag. With the URL set it is a normal link to the store.
  */
 import { site } from '../config/site';
 import { href } from '../lib/url';
 interface Props { size?: 'sm' | 'lg'; link?: string; class?: string }
 const { size = 'sm', link = href('/#get'), class: cls } = Astro.props;
+const height = size === 'lg' ? 54 : 40;
 const stores = [
-  { url: site.appStoreUrl, live: 'Download on the', soon: 'Coming soon on the', name: 'App Store' },
-  { url: site.googlePlayUrl, live: 'Get it on', soon: 'Coming soon on', name: 'Google Play' },
+  { url: site.appStoreUrl, src: href('/badges/appstore-en.svg'), w: 119.664, h: 40, alt: 'Download on the App Store' },
+  { url: site.googlePlayUrl, src: href('/badges/googleplay-en.png'), w: 564, h: 168, alt: 'Get it on Google Play' },
 ];
 ---
-<div class:list={['badges', cls]}>
+<div class:list={['badges', size, cls]}>
   {stores.map((s) => (
-    <a class:list={['badge', size]} href={s.url ?? link} rel={s.url ? 'noopener' : undefined}>
-      <small>{s.url ? s.live : s.soon}</small><b>{s.name}</b>
+    <a
+      class:list={['sb', { soon: !s.url }]}
+      href={s.url ?? link}
+      target={s.url ? '_blank' : undefined}
+      rel={s.url ? 'noopener' : undefined}
+    >
+      <img src={s.src} alt={s.alt} width={Math.round((s.w / s.h) * height)} height={height} loading="lazy" decoding="async" />
+      {!s.url && <span class="sb-tag">Coming soon</span>}
     </a>
   ))}
 </div>

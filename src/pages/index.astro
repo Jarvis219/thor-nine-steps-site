@@ -146,6 +146,10 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
         </div>
       </div>
       <button type="button" class="car-arrow" data-next aria-label="Next chapter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+      <button type="button" class="car-arrow car-auto" data-auto aria-pressed="false" aria-label="Pause the carousel" hidden>
+        <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg>
+        <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+      </button>
     </div>
   </section>
 
@@ -391,13 +395,61 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     car.classList.add('on');
     ctl.hidden = false;
     render();
-    ctl.querySelector('[data-prev]')!.addEventListener('click', () => go(cur - 1));
-    ctl.querySelector('[data-next]')!.addEventListener('click', () => go(cur + 1));
-    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-    slides.forEach((s, i) => s.querySelector('.car-pick')!.addEventListener('click', () => go(i)));
+
+    // Autoplay: next chapter every 5 s. It waits while the pointer is over the carousel, while it has
+    // keyboard focus, while the tab is hidden or the carousel is out of view, for a while after the visitor
+    // uses it, and while the pause button is pressed. It never runs under prefers-reduced-motion.
+    const AUTO_MS = 5000;
+    const HOLD_MS = 12000;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const autoBtn = ctl.querySelector<HTMLButtonElement>('[data-auto]')!;
+    let paused = false;
+    let hover = false;
+    let focused = false;
+    let inView = false;
+    let holdUntil = 0;
+    let timer = 0;
+    const canRun = () => !reduce.matches && !paused && !hover && !focused && inView && !document.hidden;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      const run = canRun();
+      // Announce chapter changes to screen readers only when the visitor makes them.
+      count.setAttribute('aria-live', run ? 'off' : 'polite');
+      if (!run) return;
+      timer = window.setTimeout(() => { go(cur + 1); schedule(); }, Math.max(AUTO_MS, holdUntil - Date.now()));
+    };
+    /** A change made by the visitor: move, then leave the carousel alone for a while. */
+    const pick = (i: number) => { holdUntil = Date.now() + HOLD_MS; go(i); schedule(); };
+    const syncAuto = () => {
+      autoBtn.hidden = reduce.matches;
+      autoBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      autoBtn.setAttribute('aria-label', paused ? 'Play the carousel' : 'Pause the carousel');
+      schedule();
+    };
+    autoBtn.addEventListener('click', () => { paused = !paused; syncAuto(); });
+    reduce.addEventListener('change', syncAuto);
+    for (const el of [car, ctl]) {
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
+      el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; schedule(); } });
+      // Keyboard focus only: a mouse click on a control must not hold the carousel still.
+      el.addEventListener('focusin', (e) => { focused = (e.target as HTMLElement).matches(':focus-visible'); schedule(); });
+      el.addEventListener('focusout', () => { focused = false; schedule(); });
+    }
+    document.addEventListener('visibilitychange', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; schedule(); }, { threshold: 0.4 }).observe(car);
+    } else {
+      inView = true;
+    }
+    syncAuto();
+
+    ctl.querySelector('[data-prev]')!.addEventListener('click', () => pick(cur - 1));
+    ctl.querySelector('[data-next]')!.addEventListener('click', () => pick(cur + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => pick(i)));
+    slides.forEach((s, i) => s.querySelector('.car-pick')!.addEventListener('click', () => pick(i)));
     car.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); pick(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); pick(cur + 1); }
     });
     let x0: number | null = null;
     let y0 = 0;
@@ -407,9 +459,9 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
       const dx = e.changedTouches[0].clientX - x0;
       const dy = e.changedTouches[0].clientY - y0;
       x0 = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) pick(cur + (dx < 0 ? 1 : -1));
     }, { passive: true });
-    window.addEventListener('hashchange', () => { const h = fromHash(); if (h !== null) go(h); });
+    window.addEventListener('hashchange', () => { const h = fromHash(); if (h !== null) pick(h); });
   }
 
   // Gallery lightbox (without this script each picture is a plain link to the full-size file).
@@ -451,7 +503,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   .hero :global(.hero-logo) { width: 100%; max-width: 480px; height: auto; display: block; }
   .hero h1 { font-family: var(--head); font-weight: 700; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold); }
   .hero-p { font-size: 20px; max-width: 500px; }
-  #get { margin-top: 8px; scroll-margin-top: 120px; }
+  #get { margin-top: 8px; scroll-margin-top: 40px; }
   .hero-note { font-size: 15px; color: var(--muted); letter-spacing: 0.04em; }
 
   /* Story */
@@ -489,6 +541,11 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   .car-ctl[hidden] { display: none; }
   .car-arrow { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--bronze); background: var(--panel); color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
   .car-arrow:hover { border-color: var(--gold); }
+  .car-auto { width: 40px; height: 40px; }
+  .car-auto[hidden] { display: none; }
+  .car-auto .i-play, .car-auto[aria-pressed='true'] .i-pause { display: none; }
+  .car-auto[aria-pressed='true'] .i-play { display: block; }
+  .car-auto[aria-pressed='true'] { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(242,194,122,0.25); }
   .car-mid { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
   .car-count { font-family: var(--head); font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: var(--gold); }
   .car-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
@@ -670,15 +727,16 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     .hero h1 { font-size: 24px; line-height: 1.35; letter-spacing: 0.05em; max-width: 320px; }
     .hero-p { font-size: 17px; line-height: 1.65; color: var(--soft); }
     #get { width: 100%; margin-top: 4px; }
-    .hero-col :global(.badges) { width: 100%; flex-direction: column; align-items: stretch; gap: 12px; }
-    .hero-col :global(.badge) { width: 100%; flex: 0 0 auto; }
-    .cta-col :global(.badges) { width: 100%; }
-    .cta-col :global(.badge) { width: 100%; flex: 1 1 150px; }
+    .hero-col :global(.badges), .cta-col :global(.badges) { justify-content: center; }
     .step { width: 20px; font-size: 9px; }
     .step.last { width: 128px; height: 120px; }
     .stair :global(.stair-thor) { width: 150px; }
     .duo figcaption { left: 6px; bottom: 6px; padding: 2px 7px; font-size: 9px; letter-spacing: 0.04em; }
     .cta-k { letter-spacing: 0.12em; font-size: 13px; }
+  }
+  @media (max-width: 480px) {
+    .car-ctl { flex-wrap: wrap; gap: 12px; }
+    .car-auto { margin: 0 calc(50% - 20px); }
   }
   @media (max-width: 420px) {
     .stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
