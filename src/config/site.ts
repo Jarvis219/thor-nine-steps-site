@@ -16,7 +16,7 @@ export const site = {
   copyrightYear: 2026,
 
   /** Support e-mail, e.g. "support@example.com". null = "a contact address will be published at launch". */
-  supportEmail: null as string | null,
+  supportEmail: 'jarvis.219.studio@gmail.com' as string | null,
   /** Store links. null = "Coming soon" badge instead of a link. */
   appStoreUrl: null as string | null,
   googlePlayUrl: null as string | null,
