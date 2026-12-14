@@ -151,10 +151,6 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
         </div>
       </div>
       <button type="button" class="car-arrow" data-next aria-label="Next chapter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-      <button type="button" class="car-arrow car-auto" data-auto aria-pressed="false" aria-label="Pause the carousel" hidden>
-        <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg>
-        <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-      </button>
     </div>
   </section>
 
@@ -199,10 +195,6 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
           </>
         ))}
       </fieldset>
-      <button type="button" class="car-arrow car-auto bs-auto" data-boss-auto aria-pressed="false" aria-label="Pause the boss slide" hidden>
-        <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg>
-        <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
-      </button>
     </div>
     <style is:inline set:html={bossCss}></style>
   </section>
@@ -357,57 +349,49 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
 <script>
   /**
    * Shared autoplay for the landing page's two slides (chapters carousel, boss section): calls step() every
-   * 5 s. It waits while the pointer is over one of the areas, while one has keyboard focus, while the tab is
-   * hidden or the watched element is out of view, for 12 s after the visitor uses it (hold()), and while the
-   * pause button is pressed. It never runs under prefers-reduced-motion. `phase` delays each (re)start so
-   * two slides do not switch in the same instant.
+   * 5 s, the first time 5 s after the slide comes into view. It stops while the tab is hidden or the slide is
+   * out of view, waits while keyboard focus is inside one of its areas, and waits 8 s after the visitor
+   * uses it (hold()). The pointer resting over it does not stop it. Under prefers-reduced-motion it still
+   * advances; the stylesheet removes the animation. Two slides never switch in the same instant.
    */
-  function autoplay(o: {
-    areas: HTMLElement[]; watch: HTMLElement; button: HTMLButtonElement; name: string;
-    step: () => void; phase?: number; onRun?: (running: boolean) => void;
-  }) {
+  const nextTicks = new Map<string, number>();
+  function autoplay(o: { areas: HTMLElement[]; watch: HTMLElement; name: string; step: () => void; onRun?: (running: boolean) => void }) {
     const AUTO_MS = 5000;
-    const HOLD_MS = 12000;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let paused = false;
-    let hover = false;
+    const HOLD_MS = 8000;
     let focused = false;
     let inView = false;
     let holdUntil = 0;
     let timer = 0;
     let running = false;
-    const canRun = () => !reduce.matches && !paused && !hover && !focused && inView && !document.hidden;
-    const tick = () => { o.step(); timer = window.setTimeout(tick, AUTO_MS); };
+    const canRun = () => !focused && inView && !document.hidden;
+    const arm = (delay: number) => {
+      let at = Date.now() + delay;
+      // Keep clear of the other slide's next change.
+      for (const [name, other] of nextTicks) if (name !== o.name && Math.abs(at - other) < 900) at = other + 1500;
+      nextTicks.set(o.name, at);
+      timer = window.setTimeout(() => { o.step(); arm(AUTO_MS); }, at - Date.now());
+    };
     const schedule = () => {
       window.clearTimeout(timer);
+      nextTicks.delete(o.name);
       const run = canRun();
       if (run !== running) { running = run; o.onRun?.(run); }
-      if (!run) return;
-      timer = window.setTimeout(tick, Math.max(AUTO_MS + (o.phase ?? 0), holdUntil - Date.now()));
+      if (run) arm(Math.max(AUTO_MS, holdUntil - Date.now()));
     };
-    const sync = () => {
-      o.button.hidden = reduce.matches;
-      o.button.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      o.button.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the ${o.name}`);
-      schedule();
-    };
-    o.button.addEventListener('click', () => { paused = !paused; sync(); });
-    reduce.addEventListener('change', sync);
     for (const el of o.areas) {
-      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
-      el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; schedule(); } });
       // Keyboard focus only: a mouse click on a control must not hold the slide still.
       el.addEventListener('focusin', (e) => { focused = (e.target as HTMLElement).matches(':focus-visible'); schedule(); });
       el.addEventListener('focusout', () => { focused = false; schedule(); });
     }
     document.addEventListener('visibilitychange', schedule);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; schedule(); }, { threshold: 0.4 }).observe(o.watch);
+      // In view as soon as a tenth of it shows: these sections are taller than a laptop screen.
+      new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; schedule(); }, { threshold: 0.1 }).observe(o.watch);
     } else {
       inView = true;
     }
     o.onRun?.(false);
-    sync();
+    schedule();
     return { hold: () => { holdUntil = Date.now() + HOLD_MS; schedule(); } };
   }
 
@@ -465,7 +449,6 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     const auto = autoplay({
       areas: [car, ctl],
       watch: car,
-      button: ctl.querySelector<HTMLButtonElement>('[data-auto]')!,
       name: 'carousel',
       step: () => go(cur + 1),
       // Announce chapter changes to screen readers only when the visitor makes them.
@@ -512,9 +495,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     const bossAuto = autoplay({
       areas: [bs],
       watch: bs,
-      button: bs.querySelector<HTMLButtonElement>('[data-boss-auto]')!,
       name: 'boss slide',
-      phase: 2500,
       step: () => {
         const at = radios.findIndex((r) => r.checked);
         const next = radios[(at + 1) % radios.length];
@@ -525,7 +506,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
         requestAnimationFrame(() => {
           if (thumbs.scrollWidth <= thumbs.clientWidth) return;
           const label = next.nextElementSibling as HTMLElement;
-          thumbs.scrollTo({ left: label.offsetLeft - (thumbs.clientWidth - label.offsetWidth) / 2, behavior: 'smooth' });
+          thumbs.scrollTo({ left: label.offsetLeft - (thumbs.clientWidth - label.offsetWidth) / 2, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         });
       },
     });
@@ -614,11 +595,6 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   :global(.js) .car-ctl[hidden] { display: flex; visibility: hidden; }
   .car-arrow { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--bronze); background: var(--panel); color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
   .car-arrow:hover { border-color: var(--gold); }
-  .car-auto { width: 44px; height: 44px; }
-  .car-auto[hidden] { display: none; }
-  .car-auto .i-play, .car-auto[aria-pressed='true'] .i-pause { display: none; }
-  .car-auto[aria-pressed='true'] .i-play { display: block; }
-  .car-auto[aria-pressed='true'] { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(242,194,122,0.25); }
   .car-mid { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
   .car-count { font-family: var(--head); font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: var(--gold); }
   /* Dots look as designed (8px, 6px apart); each button's hit area is taller than the dot it draws. */
@@ -646,7 +622,6 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   /* A hidden panel's big picture is not loaded until its turn is next (data-warm, set by the script). */
   .bs-panel .bs-stage :global(img) { display: none; }
   .bs-panel[data-warm] .bs-stage :global(img) { display: block; }
-  .bs .bs-auto { margin: 20px auto 0; }
   .bs-txt { min-width: 0; max-width: 100%; flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; padding: 24px 0; }
   .bs-ch { font-family: var(--head); font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); }
   .bs-txt h3 { font-family: var(--head); font-size: clamp(36px, 4.4vw, 60px); line-height: 1.05; letter-spacing: 0.03em; text-transform: uppercase; color: var(--pale); text-shadow: 0 2px 24px rgba(0,0,0,0.6); overflow-wrap: break-word; }
@@ -821,8 +796,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     .cta-k { letter-spacing: 0.12em; font-size: 13px; }
   }
   @media (max-width: 480px) {
-    .car-ctl { flex-wrap: wrap; gap: 12px; }
-    .car-auto { margin: 0 calc(50% - 22px); }
+    .car-ctl { gap: 12px; }
   }
   @media (max-width: 420px) {
     .stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
