@@ -8,11 +8,11 @@ imagePosition: 70% 30%
 tags: [Announcement]
 figure:
   images:
-    - src: skills/chain-lightning_hammer_art.png
-      alt: Chain Lightning thrown with the hammer
-    - src: skills/chain-lightning_fist_art.png
-      alt: The same skill cast bare-handed
-  caption: Chain Lightning, with the hammer and bare-handed.
+    - src: skills/thunder-dash_hammer_art.png
+      alt: Thunder Dash with the hammer
+    - src: skills/thunder-dash_fist_art.png
+      alt: The same skill bare-handed
+  caption: Thunder Dash, with the hammer and bare-handed.
 showRelease: true
 ---
 
@@ -20,7 +20,7 @@ THOR: NINE STEPS is a side-scrolling action game for iOS and Android. You play T
 
 There are twelve chapters, each with its own map, people to help and a boss at the end: frost giants, a forge golem, the wolf Fenrir, Surtr of Muspelheim, Loki, and the serpent itself.
 
-Thor fights with the hammer Mjölnir or with his fists, and learns nine thunder skills on the way. Every skill has a hammer form and a bare-handed form.
+Thor fights with the hammer Mjölnir or with his fists, and learns seven thunder skills on the way. Every skill has a hammer form and a bare-handed form.
 
 The game plays offline with touch controls or a gamepad.
 

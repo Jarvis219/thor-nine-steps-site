@@ -6,6 +6,7 @@
  *    a meta description, a canonical on the configured site URL, and JSON-LD that parses
  *  - every page's og:image is on the site URL and resolves to an existing 1200x630 file
  *  - no "[PLACEHOLDER]" token and no third-party script, stylesheet, font or image
+ *  - no "Ground Slam", "Chain Lightning", "nine skills" or "heavy attack" anywhere (removed from the game)
  * Run after `pnpm build`:  node scripts/check-dist.mjs
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
@@ -132,6 +133,14 @@ for (const page of pages) {
     if (attr(m[0], 'alt') === null && !/\salt(\s|>|\/)/.test(m[0])) err(page, `img without alt: ${attr(m[0], 'src')}`);
     if (!attr(m[0], 'width') || !attr(m[0], 'height')) err(page, `img without width/height: ${attr(m[0], 'src')}`);
   }
+}
+
+// --- removed game content must not come back (in any text file or file name)
+const banned = [/ground[\s_-]*slam/i, /chain[\s_-]*lightning/i, /\bnine (thunder )?skills\b/i, /\bheavy attack\b/i];
+for (const f of files) {
+  const rel = relative(dist, f);
+  const hay = /\.(html|xml|txt|json|webmanifest|css|js|mjs|svg)$/.test(f) ? rel + '\n' + readFileSync(f, 'utf8') : rel;
+  for (const re of banned) { const m = hay.match(re); if (m) errors.push(`${rel}: contains "${m[0]}" (removed from the game)`); }
 }
 
 // --- sitemap, robots, feed, manifest

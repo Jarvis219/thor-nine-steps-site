@@ -14,7 +14,7 @@ data: bosses
 
 A boss has a health bar and a posture bar. Posture builds as blows land; when it is full the boss staggers.
 
-## Dash and heavy blows
+## Dash and the hardest blows
 
 Dash passes through a blow. The last blow of a combo and Storm Strike hit hardest. The [controls guide](/guide/controls/) shows where each button is.
 

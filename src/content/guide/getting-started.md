@@ -15,7 +15,7 @@ You play Thor from the side. Each chapter is a map to cross and a boss to face a
 
 ## Hammer and bare hands
 
-Thor starts bare-handed. The hammer Mjölnir is forged in [chapter 2](/chapters/the-forging-of-mjolnir/), stolen at the start of [chapter 3](/chapters/the-thief-of-the-hammer/) and won back there. Every skill works both with the hammer and with bare hands: see [the nine thunder skills](/guide/skills/).
+Thor starts bare-handed. The hammer Mjölnir is forged in [chapter 2](/chapters/the-forging-of-mjolnir/), stolen at the start of [chapter 3](/chapters/the-thief-of-the-hammer/) and won back there. Every skill works both with the hammer and with bare hands: see [the seven thunder skills](/guide/skills/).
 
 ## Rune stones
 

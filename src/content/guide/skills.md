@@ -1,6 +1,6 @@
 ---
-title: The Nine Thunder Skills
-description: 'All nine skills of THOR: NINE STEPS: what each does with the hammer and bare-handed, and which chapter teaches it.'
+title: The Seven Thunder Skills
+description: 'All seven skills of THOR: NINE STEPS: what each does with the hammer and bare-handed, and which chapter teaches it.'
 order: 3
 date: 2026-12-14
 updated: 2026-12-14

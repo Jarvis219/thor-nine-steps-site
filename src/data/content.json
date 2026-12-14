@@ -6,7 +6,7 @@
    "iOS",
    "Android"
   ],
-  "developer": "Jarvis Tran",
+  "developer": "Jarvis Studio",
   "language": "English",
   "offline": true,
   "chapters": 12
@@ -1007,16 +1007,6 @@
    }
   },
   {
-   "name": "Ground Slam",
-   "slug": "ground-slam",
-   "what": "Only in the air: Thor plunges straight down and a shockwave runs out to both sides.",
-   "learnedBy": "The gathering task of chapter 4.",
-   "images": {
-    "hammer": "assets/skills/ground-slam_hammer_art.png",
-    "fist": "assets/skills/ground-slam_fist_art.png"
-   }
-  },
-  {
    "name": "Storm Jump",
    "slug": "storm-jump",
    "what": "A second jump in mid-air. Always there once learned; it needs no button.",
@@ -1024,16 +1014,6 @@
    "images": {
     "hammer": "assets/skills/storm-jump_hammer_art.png",
     "fist": "assets/skills/storm-jump_fist_art.png"
-   }
-  },
-  {
-   "name": "Chain Lightning",
-   "slug": "chain-lightning",
-   "what": "A bolt leaps through up to 4 of the nearest enemies, a little weaker with each leap.",
-   "learnedBy": "The gathering task of chapter 7.",
-   "images": {
-    "hammer": "assets/skills/chain-lightning_hammer_art.png",
-    "fist": "assets/skills/chain-lightning_fist_art.png"
    }
   },
   {

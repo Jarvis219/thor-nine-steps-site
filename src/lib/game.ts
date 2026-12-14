@@ -56,9 +56,15 @@ export const skillChapter = (s: Skill): Chapter | null => {
   const m = s.learnedBy.match(/chapter (\d+)/i);
   return m ? chapterByNumber(Number(m[1])) ?? null : null;
 };
-/** Skills a chapter teaches: its skillLearned plus any skill whose learnedBy names the chapter. */
-export const skillsOfChapter = (c: Chapter): Skill[] =>
-  skills.filter((s) => s.name === c.skillLearned || skillChapter(s)?.number === c.number);
+/** The skill a chapter teaches (its skillLearned), as a list for rendering. */
+export const skillsOfChapter = (c: Chapter): Skill[] => skills.filter((s) => s.name === c.skillLearned);
+
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+/** 7 -> "seven" (falls back to digits). Use for counts in copy so they follow the data. */
+export const numberWord = (n: number) => words[n] ?? String(n);
+export const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** "seven thunder skills", from the data. */
+export const skillCountPhrase = `${numberWord(skills.length)} thunder skills`;
 
 export const skillIcon = (s: Skill, form: 'hammer' | 'fist' = 'hammer') => `skills/${s.slug}_${form}_icon.png`;
 

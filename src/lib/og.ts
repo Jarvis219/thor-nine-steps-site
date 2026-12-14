@@ -8,7 +8,7 @@ import sharp from 'sharp';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { site } from '../config/site';
-import { chapters, bossOf, pad2, shortName } from './game';
+import { chapters, bossOf, pad2, shortName, skills, skillIcon, skillCountPhrase, capitalize } from './game';
 
 const W = 1200;
 const H = 630;
@@ -86,7 +86,7 @@ function guideSpec(key: string, title: string, topics: string | null): OgSpec {
     key,
     build: async () => {
       const icons = await Promise.all(
-        ['thunder-pulse', 'chain-lightning', 'thunder-dash', 'storm-anchor', 'god-of-thunder'].map((s) => dataUri(`skills/${s}_hammer_icon.png`, { width: 128 })),
+        skills.slice(-5).map((s) => dataUri(skillIcon(s), { width: 128 })),
       );
       return {
         bg: await cover('title_screen.jpg', W, H, 50, 40),
@@ -176,7 +176,7 @@ export function ogSpecs(content: OgContent): OgSpec[] {
         ]),
       }),
     },
-    guideSpec('guide', 'Learn the storm', 'Controls · Nine thunder skills · Training · Bosses'),
+    guideSpec('guide', 'Learn the storm', `Controls · ${capitalize(skillCountPhrase)} · Training · Bosses`),
     ...content.guides.map((g) => guideSpec(`guide-${g.id}`, g.title, null)),
     ...chapters.map((c): OgSpec => ({
       key: `chapter-${pad2(c.number)}`,

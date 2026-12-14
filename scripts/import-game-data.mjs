@@ -8,10 +8,10 @@
  * `python3 tools/export_web.py` first: it rewrites Docs/Web/content.json and Docs/Web/assets/.
  * This script only reads from the game repo. It copies:
  *   Docs/Web/content.json  -> src/data/content.json
- *   Docs/Web/assets/**     -> src/assets/**
+ *   Docs/Web/assets/**     -> src/assets/**   (mirrored: site copies of removed files are deleted)
  *   the four icon files    -> public/ (favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png)
  */
-import { cpSync, copyFileSync, existsSync } from 'node:fs';
+import { cpSync, copyFileSync, existsSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,6 +23,8 @@ if (!existsSync(join(web, 'content.json')) || !existsSync(join(web, 'assets'))) 
   process.exit(1);
 }
 copyFileSync(join(web, 'content.json'), join(site, 'src/data/content.json'));
+// Mirror: files that no longer exist in the game's export are removed from the site too.
+rmSync(join(site, 'src/assets'), { recursive: true, force: true });
 cpSync(join(web, 'assets'), join(site, 'src/assets'), { recursive: true });
 for (const [from, to] of [['favicon-32.png', 'favicon-32.png'], ['apple-touch-icon.png', 'apple-touch-icon.png'], ['icon-192.png', 'icon-192.png'], ['app_icon.png', 'icon-512.png']]) {
   copyFileSync(join(web, 'assets', from), join(site, 'public', to));

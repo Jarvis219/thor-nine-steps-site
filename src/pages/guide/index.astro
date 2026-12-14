@@ -5,8 +5,9 @@ import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
 import { asset } from '../../lib/images';
 import { href } from '../../lib/url';
+import { skillCountPhrase } from '../../lib/game';
 const guides = (await getCollection('guide')).sort((a, b) => a.data.order - b.data.order);
-const description = 'Learn THOR: NINE STEPS: controls, the nine thunder skills, training with silver and rune shards, side tasks, and how to beat the bosses.';
+const description = `Learn THOR: NINE STEPS: controls, the ${skillCountPhrase}, training with silver and rune shards, side tasks, and how to beat the bosses.`;
 ---
 <Base
   title="Game Guide — THOR: NINE STEPS"

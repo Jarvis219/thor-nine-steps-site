@@ -11,7 +11,7 @@ import { ogUrl } from '../lib/og-keys';
 import { site } from '../config/site';
 import { formatDate, isoDate } from '../lib/format';
 import { videoGameLd, webSiteLd } from '../lib/jsonld';
-import { chapters, uniqueBosses, bossLines, chapterByNumber, skills, skillIcon, totalFoes, bosses } from '../lib/game';
+import { chapters, uniqueBosses, bossLines, chapterByNumber, skills, skillIcon, totalFoes, bosses, skillCountPhrase, capitalize } from '../lib/game';
 
 const title = 'THOR: NINE STEPS — Norse Myth Action Game for Mobile';
 const description =
@@ -48,6 +48,10 @@ const galleryFull = await Promise.all(
 );
 
 const posts = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+
+// The brief's examples, kept only while the game still has them.
+const featuredSkills = ['Thunder Dash', 'Storm Anchor', 'God of Thunder'].filter((n) => skills.some((s) => s.name === n));
+const skillsGuide = (await getCollection('guide')).find((g) => g.id === 'skills');
 
 const steps = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 const stats = [
@@ -180,8 +184,8 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
       <div class="bento">
         <article class="s2">
           <div class="duo">
-            <figure><Pic src="skills/chain-lightning_hammer_art.png" alt="Thor strikes a line of draugr with Chain Lightning from Mjölnir" widths={[480]} sizes="(max-width: 600px) 50vw, 360px" class="duo-img" /><figcaption class="tag gold">With the hammer</figcaption></figure>
-            <figure><Pic src="skills/chain-lightning_fist_art.png" alt="Thor casts the same Chain Lightning bare-handed" widths={[480]} sizes="(max-width: 600px) 50vw, 360px" class="duo-img" /><figcaption class="tag gold">Bare-handed</figcaption></figure>
+            <figure><Pic src="skills/thunder-dash_hammer_art.png" alt="Thor shoots through two foes as a streak of lightning, hammer first: Thunder Dash" widths={[480]} sizes="(max-width: 600px) 50vw, 360px" class="duo-img" /><figcaption class="tag gold">With the hammer</figcaption></figure>
+            <figure><Pic src="skills/thunder-dash_fist_art.png" alt="The same Thunder Dash bare-handed, fist first" widths={[480]} sizes="(max-width: 600px) 50vw, 360px" class="duo-img" /><figcaption class="tag gold">Bare-handed</figcaption></figure>
           </div>
           <div class="ft-txt"><h3>Hammer or fists</h3><p>Throw Mjölnir and call it back, or fight bare-handed — every skill has both forms.</p></div>
         </article>
@@ -193,7 +197,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
               ))}
             </ul>
           </div>
-          <div class="ft-txt"><h3>Nine thunder skills</h3><p>Chain Lightning, Thunder Dash, Storm Anchor, God of Thunder… each trained up to an awakened third rank.</p></div>
+          <div class="ft-txt"><h3>{capitalize(skillCountPhrase)}</h3><p>{featuredSkills.join(', ')}… each trained up to an awakened third rank.</p></div>
         </article>
         <article>
           <Pic src="screens/boss_devourer_of_light.jpg" alt="Thor fights the Devourer of Light under an eclipsed sun" widths={[480, 800]} sizes="(max-width: 600px) 100vw, 360px" class="ft-img" />
@@ -272,9 +276,9 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
           <div class="lc-txt"><span class="lc-k">Guide</span><h3>Getting Started</h3><p>Maps, rune stones, the hammer, skills, silver and the story map.</p><span class="lc-go">Read the guide →</span></div>
         </a>
         <a href={href('/guide/skills/')} class="lc card">
-          <div class="lc-img"><Pic src="skills/chain-lightning_hammer_art.png" alt="Thor sends Chain Lightning through a line of draugr" widths={[480]} sizes="360px" position="30% 50%" /><div aria-hidden="true"></div></div>
+          <div class="lc-img"><Pic src="skills/thunder-dash_hammer_art.png" alt="Thor dashes through two foes as a streak of lightning" widths={[480]} sizes="360px" position="30% 50%" /><div aria-hidden="true"></div></div>
           <div class="lc-medal" aria-hidden="true"><div><Image src={asset('skills/god-of-thunder_hammer_icon.png')} alt="" width={124} height={124} loading="lazy" /></div></div>
-          <div class="lc-txt"><span class="lc-k">Guide</span><h3>The Nine Thunder Skills</h3><p>What each skill does with the hammer and bare-handed, and which chapter teaches it.</p><span class="lc-go">See all skills →</span></div>
+          <div class="lc-txt"><span class="lc-k">Guide</span><h3>{skillsGuide?.data.title ?? capitalize(skillCountPhrase)}</h3><p>What each skill does with the hammer and bare-handed, and which chapter teaches it.</p><span class="lc-go">See all skills →</span></div>
         </a>
         <a href={href('/chapters/')} class="lc card">
           <div class="lc-img"><Pic src="chapters/ch06.jpg" alt="The open sea where Thor fishes for the World Serpent" widths={[600, 1200]} sizes="(max-width: 700px) 100vw, 520px" position="45% 50%" /><div aria-hidden="true"></div></div>
@@ -399,7 +403,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   .ft-txt p { font-size: 16px; line-height: 1.55; }
   .bento :global(.ft-img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--line-2); }
   .icons-wrap { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 32px 20px; background: radial-gradient(circle at 50% 50%, rgba(127,227,255,0.14), rgba(26,34,53,0) 70%), var(--bg-3); border-bottom: 1px solid var(--line-2); }
-  .icons { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; }
+  .icons { padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 18px; max-width: 290px; }
   .icons li { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 84px; }
   .icons :global(img) { width: 72px; height: 72px; display: block; filter: drop-shadow(0 0 10px rgba(127,227,255,0.25)); }
   .icons span { font-size: 12px; line-height: 1.25; text-align: center; color: var(--soft); }
@@ -479,8 +483,8 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     .r2 { grid-row: auto; grid-column: span 2; }
     .g { grid-column: span 2; }
     .collage { aspect-ratio: 21 / 8; }
-    .icons { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px 6px; }
-    .icons li { width: auto; }
+    .icons { max-width: none; gap: 10px 6px; }
+    .icons li { width: 72px; }
     .icons :global(img) { width: 56px; height: 56px; }
     .story-in { text-align: center; }
     .story-col { margin: 0 auto; align-items: center; max-width: 600px; }
@@ -514,7 +518,8 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     .bento { grid-template-columns: minmax(0, 1fr); }
     .s2, .r2, .g { grid-column: auto; }
     .collage { aspect-ratio: 16 / 9; }
-    .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; }
+    .icons { max-width: 290px; gap: 14px 18px; }
+    .icons li { width: 84px; }
     .icons :global(img) { width: 64px; height: 64px; }
     .hero-in { padding: max(96px, calc(640px - 70vw)) 20px 72px; }
     .hero-col { gap: 20px; align-items: center; text-align: center; }
