@@ -1,10 +1,11 @@
 ---
-import { Image } from 'astro:assets';
-import { asset } from '../lib/images';
+import Pic from './Pic.astro';
 import { href } from '../lib/url';
 import { site } from '../config/site';
-interface Props { active?: string }
-const { active = 'none' } = Astro.props;
+interface Props { active?: string; path?: string }
+const { active = 'none', path: current } = Astro.props;
+/** "page" on the page itself, "true" on the section a deeper page belongs to. */
+const mark = (id: string, p: string) => (id !== active ? undefined : p === current ? 'page' : 'true');
 const links = [
   ['game', 'Game', '/'],
   ['chapters', 'Chapters', '/chapters/'],
@@ -17,11 +18,11 @@ const links = [
 <header class="hd noprint">
   <div class="wrap hd-in">
     <a href={href('/')} class="hd-logo">
-      <Image src={asset('logo.png')} alt={`${site.name}, home`} width={250} height={88} loading="eager" />
+      <Pic src="logo.png" alt={`${site.name}, home`} widths={[125, 250]} sizes="125px" eager />
     </a>
     <nav aria-label="Main" class="hd-nav">
       {links.map(([id, label, path]) => (
-        <a href={href(path)} aria-current={id === active ? 'page' : undefined}>{label}</a>
+        <a href={href(path)} aria-current={mark(id, path)}>{label}</a>
       ))}
     </nav>
     <div class="hd-side">
@@ -33,7 +34,7 @@ const links = [
   </div>
   <nav id="drawer" aria-label="Mobile" class="hd-drawer" hidden>
     {links.map(([id, label, path]) => (
-      <a href={href(path)} aria-current={id === active ? 'page' : undefined}>{label}</a>
+      <a href={href(path)} aria-current={mark(id, path)}>{label}</a>
     ))}
     <a href={href('/#get')} class="pill">Get the game</a>
   </nav>
@@ -50,11 +51,24 @@ const links = [
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       path.setAttribute('d', open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16');
+      // The page behind the open menu does not scroll.
+      document.documentElement.classList.toggle('menu-open', open);
     }
     btn.addEventListener('click', function () { set(drawer.hidden); });
+    // Following a link closes the menu (matters for links to a place on the same page).
+    drawer.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !drawer.hidden) { set(false); btn.focus(); }
+      if (drawer.hidden) return;
+      if (e.key === 'Escape') { set(false); btn.focus(); return; }
+      if (e.key !== 'Tab') return;
+      // Keep Tab inside the menu button and the menu's links while it is open.
+      var items = [btn].concat([].slice.call(drawer.querySelectorAll('a')));
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
+    // Back on a wide screen the menu button is gone: close the menu with it.
+    window.matchMedia('(min-width: 921px)').addEventListener('change', function (e) { if (e.matches) set(false); });
   })();
 </script>
 
@@ -64,6 +78,7 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 50;
+    view-transition-name: site-header;
     background: rgba(11, 18, 32, 0.94);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);

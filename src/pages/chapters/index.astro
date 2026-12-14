@@ -17,7 +17,7 @@ import { chapters } from '../../lib/game';
       <p>Thor's road runs through twelve chapters, each a map of its own with a boss at the end of it. Play them in order; a chapter opens when the one before it is done.</p>
     </header>
     <ul class="grid">
-      {chapters.map((c, i) => <li><ChapterCard chapter={c} heading="h2" eager={i < 3} /></li>)}
+      {chapters.map((c, i) => <li><ChapterCard chapter={c} heading="h2" eager={i < 3} priority={i === 0} /></li>)}
     </ul>
     <section aria-labelledby="how-h" class="how">
       <h2 id="how-h" class="h2c">How chapters work</h2>

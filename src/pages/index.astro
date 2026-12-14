@@ -78,7 +78,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     <div class="hero-fade" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-col">
-        <Image src={asset('logo.png')} alt={site.name} widths={[480, 960]} sizes="(max-width: 600px) 300px, 480px" loading="eager" class="hero-logo" />
+        <Pic src="logo.png" alt={site.name} widths={[300, 480, 600, 960]} sizes="(max-width: 600px) 300px, (max-width: 900px) 420px, 480px" eager class="hero-logo" />
         <h1>Nine steps. One god. The end of the world.</h1>
         <p class="hero-p">Fight through twelve chapters of Norse myth as Thor — forge Mjölnir, outwit giants and gods, and walk the last nine steps to face the Midgard Serpent.</p>
         <div id="get"><StoreBadges size="lg" link="#get" /></div>
@@ -141,8 +141,8 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
       <button type="button" class="car-arrow" data-prev aria-label="Previous chapter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
       <div class="car-mid">
         <span class="car-count" data-count aria-live="polite">01 / {chapters.length}</span>
-        <div class="car-dots">
-          {chapters.map((c, i) => <button type="button" data-dot aria-label={`Chapter ${c.number}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+        <div class="car-dots" data-dots aria-hidden="true">
+          {chapters.map((_, i) => <span data-dot class:list={{ on: i === 0 }}></span>)}
         </div>
       </div>
       <button type="button" class="car-arrow" data-next aria-label="Next chapter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
@@ -176,7 +176,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
           <div class="bs-stage">
             <div class="bs-halo" aria-hidden="true"></div>
             <div class="bs-floor" aria-hidden="true"></div>
-            <Image src={asset(b.image)} alt={`${b.name}, boss of chapter ${b.chapter}`} width={400} loading="lazy" />
+            <Pic src={b.image} alt={`${b.name}, boss of chapter ${b.chapter}`} widths={[400]} forHeight={480} sizes="(max-width: 768px) 210px, 280px" />
           </div>
         </div>
       ))}
@@ -316,7 +316,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     <div class="wrap cta-in">
       <div class="cta-col cc-center">
         <p class="cta-k">Chapter 12 · {chapterByNumber(12).title}</p>
-        <Image src={asset('logo.png')} alt={site.name} widths={[400, 800]} sizes="400px" loading="lazy" class="cta-logo" />
+        <Pic src="logo.png" alt={site.name} widths={[400, 800]} sizes="(max-width: 448px) calc(100vw - 48px), 400px" class="cta-logo" />
         <h2 id="cta-h">Answer the storm.</h2>
         <dl class="stats">
           {stats.map(([n, label]) => <div><dt>{label}</dt><dd>{n}</dd></div>)}
@@ -380,9 +380,9 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
         const link = s.querySelector('a')!;
         if (on) link.removeAttribute('tabindex');
         else link.setAttribute('tabindex', '-1');
-        if (on) s.removeAttribute('aria-hidden');
-        else s.setAttribute('aria-hidden', Math.abs(d) > 2 ? 'true' : 'false');
-        dots[i].setAttribute('aria-current', on ? 'true' : 'false');
+        // Slides far off stage are taken out of the tab order and the accessibility tree.
+        s.inert = Math.abs(d) > 3;
+        dots[i].classList.toggle('on', on);
       });
       count.textContent = `${String(cur + 1).padStart(2, '0')} / ${n}`;
     };
@@ -391,10 +391,9 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
       render();
     };
     cur = fromHash() ?? 0;
-    car.scrollLeft = 0;
-    car.classList.add('on');
     ctl.hidden = false;
     render();
+    car.classList.add('on');
 
     // Autoplay: next chapter every 5 s. It waits while the pointer is over the carousel, while it has
     // keyboard focus, while the tab is hidden or the carousel is out of view, for a while after the visitor
@@ -445,7 +444,10 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
 
     ctl.querySelector('[data-prev]')!.addEventListener('click', () => pick(cur - 1));
     ctl.querySelector('[data-next]')!.addEventListener('click', () => pick(cur + 1));
-    dots.forEach((d, i) => d.addEventListener('click', () => pick(i)));
+    ctl.querySelector('[data-dots]')!.addEventListener('click', (e) => {
+      const i = dots.indexOf((e.target as HTMLElement).closest<HTMLElement>('[data-dot]')!);
+      if (i >= 0) pick(i);
+    });
     slides.forEach((s, i) => s.querySelector('.car-pick')!.addEventListener('click', () => pick(i)));
     car.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') { e.preventDefault(); pick(cur - 1); }
@@ -533,24 +535,33 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   .car-track { display: flex; gap: 24px; width: max-content; margin: 0; padding: 32px max(24px, calc((100vw - 1120px) / 2 + 24px)) 40px; list-style: none; }
   .car-slide { position: relative; flex: 0 0 300px; width: 300px; scroll-snap-align: start; border-radius: 16px; }
   .car-pick { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; border: 0; border-radius: 16px; cursor: pointer; }
-  /* With JavaScript (class .on): the design's centred carousel. */
-  .car.on { position: relative; overflow: hidden; padding: 48px 0 56px; scroll-snap-type: none; -webkit-mask-image: none; mask-image: none; touch-action: pan-y; }
-  .car.on .car-track { display: block; position: relative; width: auto; height: 460px; padding: 0; }
-  .car.on .car-slide { position: absolute; left: 50%; top: 0; margin-left: -150px; transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease; }
+  /* With JavaScript (html.js, set in the <head>): the design's centred carousel. The layout is final before
+     the script runs, so nothing moves when it starts; the slides appear once it has placed them (.on). */
+  :global(.js) .car { position: relative; overflow: hidden; padding: 48px 0 56px; scroll-snap-type: none; -webkit-mask-image: none; mask-image: none; touch-action: pan-y; }
+  :global(.js) .car-track { display: block; position: relative; width: auto; height: 460px; padding: 0; }
+  :global(.js) .car-slide { position: absolute; left: 50%; top: 0; margin-left: -150px; will-change: transform, opacity; transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease; }
+  :global(.js) .car:not(.on) .car-slide { opacity: 0; }
   .car-ctl { margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 20px; }
   .car-ctl[hidden] { display: none; }
+  :global(.js) .car-ctl[hidden] { display: flex; visibility: hidden; }
   .car-arrow { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--bronze); background: var(--panel); color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
   .car-arrow:hover { border-color: var(--gold); }
-  .car-auto { width: 40px; height: 40px; }
+  .car-auto { width: 44px; height: 44px; }
   .car-auto[hidden] { display: none; }
   .car-auto .i-play, .car-auto[aria-pressed='true'] .i-pause { display: none; }
   .car-auto[aria-pressed='true'] .i-play { display: block; }
   .car-auto[aria-pressed='true'] { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(242,194,122,0.25); }
   .car-mid { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
   .car-count { font-family: var(--head); font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: var(--gold); }
-  .car-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-  .car-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: #3a4560; cursor: pointer; transition: width 0.3s ease; }
-  .car-dots button[aria-current='true'] { width: 28px; background: var(--gold); }
+  /* Dots look as designed (8px, 6px apart); each button's hit area is taller than the dot it draws. */
+  /* Dots as designed (8px, 6px apart). They are a pointer shortcut only: the arrows, swipe and the arrow
+     keys do the same job with full-size targets, so the dots are not separate buttons. */
+  .car-dots { display: flex; flex-wrap: wrap; justify-content: center; }
+  .car-dots span { box-sizing: content-box; width: 8px; height: 8px; padding: 10px 3px; cursor: pointer; transition: width 0.3s ease; }
+  .car-dots span::before { content: ''; display: block; width: 100%; height: 8px; border-radius: 4px; background: #3a4560; }
+  .car-dots span.on { width: 28px; }
+  .car-dots span.on::before { background: var(--gold); }
+  .car-mid { gap: 0; }
 
   /* Bosses */
   .bs { position: relative; overflow: hidden; background: var(--ink); border-bottom: 1px solid var(--bronze); }
@@ -736,7 +747,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   }
   @media (max-width: 480px) {
     .car-ctl { flex-wrap: wrap; gap: 12px; }
-    .car-auto { margin: 0 calc(50% - 20px); }
+    .car-auto { margin: 0 calc(50% - 22px); }
   }
   @media (max-width: 420px) {
     .stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }

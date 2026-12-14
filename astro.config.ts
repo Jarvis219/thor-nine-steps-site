@@ -24,7 +24,8 @@ export default defineConfig({
   base: site.base,
   output: 'static',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  // All CSS is inlined: no render-blocking stylesheet request (the largest page carries about 45 kB of CSS).
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404'),

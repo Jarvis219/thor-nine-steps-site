@@ -1,8 +1,4 @@
 ---
-import '@fontsource/cinzel/latin-500.css';
-import '@fontsource/cinzel/latin-700.css';
-import '@fontsource-variable/source-serif-4/wght.css';
-import '@fontsource-variable/source-serif-4/wght-italic.css';
 import '../styles/global.css';
 import cinzel700 from '@fontsource/cinzel/files/cinzel-latin-700-normal.woff2?url';
 import serif from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
@@ -46,6 +42,7 @@ const ld = [...(trail ? [breadcrumbLd(trail)] : []), ...jsonLd];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -87,7 +84,7 @@ const ld = [...(trail ? [breadcrumbLd(trail)] : []), ...jsonLd];
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Header active={active} />
+    <Header active={active} path={path} />
     {trail && (
       <nav aria-label="Breadcrumb" class="wrap crumb noprint">
         <ol>
@@ -101,6 +98,30 @@ const ld = [...(trail ? [breadcrumbLd(trail)] : []), ...jsonLd];
       <slot />
     </main>
     <Footer />
+    <a href="#main" class="totop noprint" data-totop aria-label="Back to top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+    </a>
+    <script is:inline>
+      (function () {
+        var btn = document.querySelector('[data-totop]');
+        if (!btn) return;
+        // Shown once the page has been scrolled about a screen and a half. The listener is passive, reads
+        // one number and touches the DOM only when the state flips.
+        var shown = false;
+        function check() {
+          var now = window.scrollY > 900;
+          if (now !== shown) { shown = now; btn.classList.toggle('show', now); }
+        }
+        window.addEventListener('scroll', check, { passive: true });
+        check();
+        btn.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          window.scrollTo(0, 0);
+          var main = document.getElementById('main');
+          if (main) main.focus({ preventScroll: true });
+        });
+      })();
+    </script>
     <Analytics />
   </body>
 </html>

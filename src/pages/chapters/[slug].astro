@@ -42,7 +42,13 @@ const hasGain = c.grantsHammer || taught.length > 0;
     <Pic src={c.images.art} alt={`Painted art for chapter ${c.number}, ${c.title}`} widths={[640, 1200]} sizes="100vw" eager class="fill" />
     <div class="shade top-shade" aria-hidden="true"></div>
     <div class="wrap top-in ph-c">
-      <p class="top-n">CHAPTER {c.number}</p>
+      <div class="top-row">
+        <p class="top-n">CHAPTER {c.number}</p>
+        <nav aria-label="Previous and next chapter" class="top-pn">
+          {prev && <a href={href(prev.url)} aria-label={`Previous: chapter ${prev.number}, ${prev.title}`}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></a>}
+          {next && <a href={href(next.url)} aria-label={`Next: chapter ${next.number}, ${next.title}`}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>}
+        </nav>
+      </div>
       <h1>{c.title}</h1>
       <p class="top-obj">{c.objective}</p>
     </div>
@@ -87,7 +93,7 @@ const hasGain = c.grantsHammer || taught.length > 0;
       <div class="shade boss-shade" aria-hidden="true"></div>
       <div class="boss-glow" aria-hidden="true"></div>
       <div class="shade boss-sparks" aria-hidden="true"></div>
-      <Image src={asset(boss.image)} alt={`${boss.name}, the boss of chapter ${c.number}`} width={400} loading="lazy" class="boss-img" />
+      <Pic src={boss.image} alt={`${boss.name}, the boss of chapter ${c.number}`} widths={[260, 400]} sizes="(max-width: 600px) 180px, 260px" class="boss-img" />
       <div class="boss-txt">
         <p class="eyebrow">Boss</p>
         <h2 id="boss-h">{boss.name}</h2>
@@ -184,6 +190,10 @@ const hasGain = c.grantsHammer || taught.length > 0;
   .top { position: relative; min-height: 460px; display: flex; align-items: flex-end; overflow: hidden; border-top: 1px solid var(--bronze); border-bottom: 1px solid var(--bronze); }
   .top-shade { background: linear-gradient(0deg, rgba(11,18,32,0.97) 0%, rgba(11,18,32,0.7) 40%, rgba(11,18,32,0.1) 100%); }
   .top-in { position: relative; padding-top: clamp(56px, 9vw, 120px); padding-bottom: 48px; display: flex; flex-direction: column; gap: 12px; }
+  .top-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .top-pn { display: flex; gap: 10px; }
+  .top-pn a { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--bronze); background: rgba(26,34,53,0.85); color: var(--gold); }
+  .top-pn a:hover { border-color: var(--gold); color: var(--gold); }
   .top-n { font-family: var(--head); font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: var(--gold); }
   .top h1 { font-family: var(--head); font-size: clamp(34px, 4.6vw, 56px); line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--pale); overflow-wrap: break-word; }
   .top-obj { font-size: 21px; max-width: 640px; }
@@ -265,6 +275,7 @@ const hasGain = c.grantsHammer || taught.length > 0;
   .all { align-self: center; padding: 12px 16px; }
 
   @media (max-width: 900px) {
+    .top-row { flex-direction: column-reverse; gap: 14px; }
     .st { align-items: center; text-align: center; }
     .st a { align-self: center; }
     .foes-head { flex-direction: column; align-items: center; text-align: center; }

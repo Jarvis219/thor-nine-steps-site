@@ -66,7 +66,7 @@ const share = [
       </div>
       <div class="foot">
         <div>Tags: {d.tags.map((tag) => <a href={href('/news/')} class="tag">{tag}</a>)}</div>
-        <div>Share: {share.map(([label, url]) => <a href={url} rel="noopener nofollow" target="_blank">{label}<span class="sr-only"> (opens in a new tab)</span></a>)}</div>
+        <div>Share: {share.map(([label, url]) => <a href={url} rel="noopener nofollow" target="_blank" class="ext">{label}<span class="sr-only"> (opens in a new tab)</span></a>)}</div>
       </div>
       <nav aria-label="More posts" class="more">
         <a href={href('/news/')} class="back">← Back to all news</a>

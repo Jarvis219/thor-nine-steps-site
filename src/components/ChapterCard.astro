@@ -1,10 +1,14 @@
 ---
-import { Image, Picture } from 'astro:assets';
+import { Picture } from 'astro:assets';
+import Pic from './Pic.astro';
 import { asset } from '../lib/images';
 import { href } from '../lib/url';
 import { bossOf, firstSentence, shortName, type Chapter } from '../lib/game';
-interface Props { chapter: Chapter; eager?: boolean; heading?: 'h2' | 'h3' }
-const { chapter: c, eager = false, heading: H = 'h3' } = Astro.props;
+interface Props { chapter: Chapter; eager?: boolean; priority?: boolean; heading?: 'h2' | 'h3' }
+const { chapter: c, eager = false, priority = false, heading: H = 'h3' } = Astro.props;
+const bossMeta = asset(bossOf(c).image);
+/** The cut-out is drawn 230px tall: its width in CSS px. */
+const bossW = Math.round((230 * bossMeta.width) / bossMeta.height);
 const boss = bossOf(c);
 const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%'][(c.number - 1) % 6];
 ---
@@ -13,15 +17,17 @@ const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%']
     src={asset(c.images.art)}
     formats={['avif']}
     fallbackFormat="webp"
-    widths={[1200]}
-    sizes="1150px"
+    width={800}
+    height={480}
+    fit="cover"
     alt={`Chapter ${c.number} art: ${c.title}`}
     loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
     class="fill"
     style={`object-position:${focus}`}
   />
   <div class="shade cc-shade" aria-hidden="true"></div>
-  <Image src={asset(boss.image)} alt="" width={264} loading="lazy" class="cc-boss" />
+  <Pic src={boss.image} alt="" widths={[]} forHeight={230} sizes={`${bossW}px`} eager={eager} class="cc-boss" />
   <div class="cc-top">
     <span class="disc" aria-hidden="true">{c.number}</span>
     <span class="cc-n">Chapter {c.number}</span>

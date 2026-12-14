@@ -4,12 +4,15 @@ import { Picture } from 'astro:assets';
 import { asset } from '../lib/images';
 interface Props {
   src: string; alt: string; widths: number[]; sizes: string;
+  /** Display height in CSS px for pictures sized by height (cut-outs): adds matching 1x/2x widths. */
+  forHeight?: number;
   class?: string; eager?: boolean; position?: string; decorative?: boolean; quality?: number;
   [attr: `data-${string}`]: string | number | undefined;
 }
-const { src, alt, widths, sizes, class: cls, eager = false, position, decorative = false, quality, ...rest } = Astro.props;
+const { src, alt, widths, sizes, forHeight, class: cls, eager = false, position, decorative = false, quality, ...rest } = Astro.props;
 const meta = asset(src);
-const w = widths.filter((x) => x <= meta.width);
+const byHeight = forHeight ? [1, 2].map((d) => Math.round((forHeight * d * meta.width) / meta.height)) : [];
+const w = [...new Set([...widths, ...byHeight])].filter((x) => x <= meta.width).sort((a, b) => a - b);
 ---
 <Picture
   src={meta}
