@@ -5,7 +5,7 @@ import { contactHtml } from '../lib/contact';
 import { href } from '../lib/url';
 
 const sections: Section[] = [
-  { title: 'Who we are', html: `<p>${site.name} ("the Game") is made by ${site.developer} ("we", "us"). This policy covers the Game and this website. Contact: ${contactHtml()}</p>` },
+  { title: 'Who we are', html: `<p>${site.name} ("the Game") is made by ${site.developer} ("we", "us"), the name under which an independent solo developer publishes it; it is not a company. This policy covers the Game and this website. Contact: ${contactHtml()}</p>` },
   { title: 'The short version', highlight: true, html: `<p>The Game does not collect, store on any server, sell or share personal information. It has no accounts, no advertising, no analytics and no tracking, and it works without an internet connection.</p><p>This website sets no cookies and has no forms or advertising. It uses Vercel Web Analytics to count page views in aggregate (see section 5).</p>` },
   { title: 'What stays on your device', html: `<p>The Game saves your progress (chapter, items, upgrades and settings such as volume) in its own storage on your device. This data never leaves your device through the Game, and it is deleted when you uninstall the Game or choose "New game".</p>` },
   { title: 'App stores and the engine', html: `<p>You download the Game through Apple's App Store or Google Play. Those stores may collect information under their own privacy policies (for example purchase records or crash reports you agree to share with the developer through the store). The Game is built with the Unity engine; see Unity's privacy policy at <a href="https://unity.com/legal/privacy-policy" rel="noopener">unity.com/legal/privacy-policy</a>.</p>` },

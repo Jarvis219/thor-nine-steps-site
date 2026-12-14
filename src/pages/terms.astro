@@ -6,10 +6,10 @@ import { href } from '../lib/url';
 
 const law = site.country
   ? `These terms are governed by the laws of ${site.country}, without affecting your mandatory consumer rights where you live.`
-  : `These terms are governed by the laws of the country where ${site.developer} is established, without affecting your mandatory consumer rights where you live.`;
+  : `These terms are governed by the laws of the country where the developer lives, without affecting your mandatory consumer rights where you live.`;
 
 const sections: Section[] = [
-  { title: 'Agreement', html: `<p>By downloading or playing ${site.name} ("the Game") you agree to these terms. If you do not agree, do not use the Game.</p>` },
+  { title: 'Agreement', html: `<p>By downloading or playing ${site.name} ("the Game") you agree to these terms. If you do not agree, do not use the Game.</p><p>${site.developer} ("we", "us") is the name under which an independent solo developer makes and publishes the Game; it is not a company.</p>` },
   { title: 'Licence', html: `<p>We grant you a personal, non-exclusive, non-transferable, revocable licence to install and play the Game on devices you own or control, for non-commercial purposes, as allowed by the app store you got it from. The store's own terms (Apple Media Services Terms or Google Play Terms of Service) also apply.</p>` },
   { title: 'Ownership', html: `<p>The Game and everything in it (code, art, music, characters, text) belong to ${site.developer} or their licensors. Norse myths are in the public domain; our telling of them, our designs and our art are not.</p>` },
   { title: 'What you may not do', html: `<p>Copy, resell, rent or redistribute the Game; reverse-engineer it except where law allows; use it to build a competing product; remove notices of ownership.</p>` },
