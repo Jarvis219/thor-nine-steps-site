@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import Controls from '../../components/guide/Controls.astro';
+import Skills from '../../components/guide/Skills.astro';
+import Training from '../../components/guide/Training.astro';
+import SideTasks from '../../components/guide/SideTasks.astro';
+import Bosses from '../../components/guide/Bosses.astro';
+import { asset } from '../../lib/images';
+import { href } from '../../lib/url';
+import { fitTitle, formatDate, isoDate } from '../../lib/format';
+import { articleLd } from '../../lib/jsonld';
+import { ogUrl } from '../../lib/og-keys';
+import { skills, skillIcon } from '../../lib/game';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('guide')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, prev: all[i - 1] ?? null, next: all[i + 1] ?? null } }));
+}
+const { entry, prev, next } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const path = `/guide/${entry.id}/`;
+const blocks = { controls: Controls, skills: Skills, training: Training, 'side-tasks': SideTasks, bosses: Bosses } as const;
+const Block = d.data ? blocks[d.data] : null;
+const blockFirst = d.data === 'controls' || d.data === 'training';
+const blockHeading = {
+  controls: [{ slug: 'on-screen-controls', text: 'On-screen controls' }],
+  training: [{ slug: 'thors-strengths', text: "Thor's strengths" }],
+  'side-tasks': [{ slug: 'side-tasks-by-chapter', text: 'Side tasks by chapter' }],
+  bosses: [{ slug: 'the-twelve-bosses', text: 'The twelve bosses' }],
+  skills: [],
+}[d.data ?? 'skills'];
+const md = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text }));
+const toc = blockFirst ? [...blockHeading, ...md] : [...md, ...blockHeading];
+const title = fitTitle(d.title, [' — THOR: NINE STEPS Guide', ' — THOR: NINE STEPS', ' — Guide', '']);
+const og = `guide-${entry.id}`;
+---
+<Base
+  title={title}
+  description={d.description}
+  path={path}
+  active="guide"
+  ogType="article"
+  og={og}
+  ogImageAlt={`Game Guide: ${d.title}. THOR: NINE STEPS.`}
+  article={{ published: d.date.toISOString(), modified: d.updated.toISOString() }}
+  crumbs={[{ label: 'Guide', path: '/guide/' }, { label: d.title, path }]}
+  jsonLd={[articleLd({ headline: d.title, description: d.description, path, image: ogUrl(og), published: d.date.toISOString(), modified: d.updated.toISOString() })]}
+>
+  <header class="band">
+    {!d.imageIcon && <Pic src={d.image} alt="" decorative widths={[640, 1200, 1920]} sizes="100vw" eager class="fill" position={d.imagePosition} />}
+    <div class="shade" aria-hidden="true"></div>
+    <div class="wrap band-in ph-c">
+      <p class="kicker">Guide · Last updated <time datetime={isoDate(d.updated)}>{formatDate(d.updated)}</time></p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.description}</p>
+    </div>
+  </header>
+  <div class="wrap page-body cols">
+    <nav aria-label="On this page" class="toc sticky">
+      <p class="toc-title">On this page</p>
+      {d.data === 'skills' ? (
+        <ol class="plain">
+          {skills.map((s) => (
+            <li><a href={`#${s.slug}`}><Image src={asset(skillIcon(s))} alt="" width={56} height={56} loading="lazy" style="width:28px;height:28px;flex-shrink:0" />{s.name}</a></li>
+          ))}
+        </ol>
+      ) : (
+        <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+      )}
+    </nav>
+    <article class="article">
+      {Block && blockFirst && <Block />}
+      <div class:list={['prose', { 'inset box': d.data === 'skills' }]}><Content /></div>
+      {Block && !blockFirst && <Block />}
+      <nav aria-label="More guides" class="pn">
+        {prev ? <a href={href(`/guide/${prev.id}/`)} class="pn-card card"><small>← Previous guide</small><b>{prev.data.title}</b></a> : <span class="pn-spacer"></span>}
+        {next ? <a href={href(`/guide/${next.id}/`)} class="pn-card next card"><small>Next guide →</small><b>{next.data.title}</b></a> : <a href={href('/guide/')} class="pn-card next card"><small>Back to →</small><b>All guides</b></a>}
+      </nav>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .box { padding: 22px 26px; }
+  .article :global(.blk) { display: flex; flex-direction: column; gap: 16px; }
+  .article :global(.blk > h2) { font-family: var(--head); font-size: clamp(22px, 3vw, 28px); line-height: 1.2; letter-spacing: 0.04em; color: var(--gold); scroll-margin-top: 16px; }
+  .article :global(.prose h2) { scroll-margin-top: 16px; }
+  .article :global(.prose + .blk), .article :global(.blk + .prose) { padding-top: 32px; border-top: 1px solid var(--line); }
+</style>

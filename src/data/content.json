@@ -1,0 +1,1158 @@
+{
+ "game": {
+  "name": "THOR: NINE STEPS",
+  "genre": "2D side-scrolling action",
+  "platforms": [
+   "iOS",
+   "Android"
+  ],
+  "developer": "Jarvis Tran",
+  "language": "English",
+  "offline": true,
+  "chapters": 12
+ },
+ "chapters": [
+  {
+   "number": 1,
+   "slug": "thunder-over-midgard",
+   "url": "/chapters/thunder-over-midgard/",
+   "title": "Thunder over Midgard",
+   "story": "A cold storm falls on Raven Bay and the dead walk down from the mountains. Thor comes with empty hands: no weapon yet made can bear his thunder.",
+   "objective": "Cross Raven Bay and find who called the storm",
+   "boss": "Hrim, the Frost Giant",
+   "grantsHammer": false,
+   "skillLearned": "Thunder Pulse",
+   "questGiver": "Astrid",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Timber for Astrid's pier",
+     "count": 3,
+     "silver": 40
+    },
+    {
+     "kind": "rescue",
+     "name": "Trapped villagers",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Three ancient stones",
+     "count": 3,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Fjord Wolf",
+     "count": 3,
+     "silver": 40
+    }
+   ],
+   "foes": [
+    {
+     "id": "draugr_scout",
+     "name": "Draugr Swordsman",
+     "image": "assets/enemies/draugr_scout.png"
+    },
+    {
+     "id": "wolf_fjord",
+     "name": "Fjord Wolf",
+     "image": "assets/enemies/wolf_fjord.png"
+    },
+    {
+     "id": "raven_feral",
+     "name": "Feral Raven",
+     "image": "assets/enemies/raven_feral.png"
+    },
+    {
+     "id": "troll_wood",
+     "name": "Wood Troll",
+     "image": "assets/enemies/troll_wood.png"
+    },
+    {
+     "id": "draugr_guard",
+     "name": "Draugr Shieldbearer",
+     "image": "assets/enemies/draugr_guard.png"
+    },
+    {
+     "id": "ice_wisp",
+     "name": "Ice Wisp",
+     "image": "assets/enemies/ice_wisp.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch01.jpg",
+    "card": "assets/chapters/ch01_card.jpg",
+    "giver": "assets/npcs/ch01_astrid.png"
+   }
+  },
+  {
+   "number": 2,
+   "slug": "the-forging-of-mjolnir",
+   "url": "/chapters/the-forging-of-mjolnir/",
+   "title": "The Forging of Mjölnir",
+   "story": "Under the mountain the dwarf Brokkr will forge a weapon worthy of thunder, but his price is labour: the forge is broken and the mine is full of monsters.",
+   "objective": "Go down into the mines of Svartalfheim and find Brokkr the smith",
+   "boss": "The Forge Golem",
+   "grantsHammer": true,
+   "skillLearned": null,
+   "questGiver": "Brokkr",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Brokkr's toolbox",
+     "count": 1,
+     "silver": 50
+    },
+    {
+     "kind": "rescue",
+     "name": "Trapped miners",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Two rune crystals",
+     "count": 2,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Ore Golem",
+     "count": 2,
+     "silver": 50
+    }
+   ],
+   "foes": [
+    {
+     "id": "mine_spider",
+     "name": "Mine Spider",
+     "image": "assets/enemies/mine_spider.png"
+    },
+    {
+     "id": "gullin_boar",
+     "name": "Gullin Boar",
+     "image": "assets/enemies/gullin_boar.png"
+    },
+    {
+     "id": "dwarf_construct",
+     "name": "Dwarven Sentinel",
+     "image": "assets/enemies/dwarf_construct.png"
+    },
+    {
+     "id": "spark_bat",
+     "name": "Spark Bat",
+     "image": "assets/enemies/spark_bat.png"
+    },
+    {
+     "id": "ore_golem",
+     "name": "Ore Golem",
+     "image": "assets/enemies/ore_golem.png"
+    },
+    {
+     "id": "forge_drone",
+     "name": "Rune Drone",
+     "image": "assets/enemies/forge_drone.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch02.jpg",
+    "card": "assets/chapters/ch02_card.jpg",
+    "giver": "assets/npcs/ch02_brokkr.png"
+   }
+  },
+  {
+   "number": 3,
+   "slug": "the-thief-of-the-hammer",
+   "url": "/chapters/the-thief-of-the-hammer/",
+   "title": "The Thief of the Hammer",
+   "story": "Mjölnir is stolen in the night. The giant Thrym will give it back only for a bride, so Thor goes to the wedding feast under a veil.",
+   "objective": "Slip into Thrym's wedding feast and win Mjölnir back",
+   "boss": "Thrym, King of the Frost Giants",
+   "grantsHammer": true,
+   "skillLearned": "Charged Crush",
+   "questGiver": "Loki (the handmaid)",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Wedding gear for the 'bride'",
+     "count": 4,
+     "silver": 40
+    },
+    {
+     "kind": "rescue",
+     "name": "The Jotun trader's bales",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Three braziers of blessing",
+     "count": 3,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Jötunn Archer",
+     "count": 2,
+     "silver": 60
+    }
+   ],
+   "foes": [
+    {
+     "id": "jotun_guard",
+     "name": "Jötunn Spearman",
+     "image": "assets/enemies/jotun_guard.png"
+    },
+    {
+     "id": "war_boar",
+     "name": "War Boar",
+     "image": "assets/enemies/war_boar.png"
+    },
+    {
+     "id": "jotun_archer",
+     "name": "Jötunn Archer",
+     "image": "assets/enemies/jotun_archer.png"
+    },
+    {
+     "id": "snow_troll",
+     "name": "Snow Troll",
+     "image": "assets/enemies/snow_troll.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch03.jpg",
+    "card": "assets/chapters/ch03_card.jpg",
+    "giver": "assets/npcs/ch03_loki.png"
+   }
+  },
+  {
+   "number": 4,
+   "slug": "the-heart-of-stone",
+   "url": "/chapters/the-heart-of-stone/",
+   "title": "The Heart of Stone",
+   "story": "Hrungnir, the strongest of the giants, with a heart and a head of stone, has named the place and the hour for a duel.",
+   "objective": "Cross the stone highlands to Hrungnir's duelling ground",
+   "boss": "Hrungnir, Heart of Stone",
+   "grantsHammer": false,
+   "skillLearned": null,
+   "questGiver": "Þjálfi",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Thunderstone rune shards",
+     "count": 3,
+     "silver": 40
+    },
+    {
+     "kind": "rescue",
+     "name": "Asgard soldiers buried in clay",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Three border braziers",
+     "count": 3,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Stone Golem",
+     "count": 2,
+     "silver": 70
+    }
+   ],
+   "foes": [
+    {
+     "id": "clay_spawn",
+     "name": "Clay Spawn",
+     "image": "assets/enemies/clay_spawn.png"
+    },
+    {
+     "id": "stone_thrower",
+     "name": "Stone Thrower",
+     "image": "assets/enemies/stone_thrower.png"
+    },
+    {
+     "id": "stone_golem",
+     "name": "Stone Golem",
+     "image": "assets/enemies/stone_golem.png"
+    },
+    {
+     "id": "crag_ram",
+     "name": "Crag Ram",
+     "image": "assets/enemies/crag_ram.png"
+    },
+    {
+     "id": "mountain_troll",
+     "name": "Mountain Troll",
+     "image": "assets/enemies/mountain_troll.png"
+    },
+    {
+     "id": "troll_shaman",
+     "name": "Troll Shaman",
+     "image": "assets/enemies/troll_shaman.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch04.jpg",
+    "card": "assets/chapters/ch04_card.jpg",
+    "giver": "assets/npcs/ch04_thjalfi.png"
+   }
+  },
+  {
+   "number": 5,
+   "slug": "the-citadel-of-illusions",
+   "url": "/chapters/the-citadel-of-illusions/",
+   "title": "The Citadel of Illusions",
+   "story": "In the citadel of Útgarðr nothing is what it seems. Thor is tested by a horn, a cat and an old woman no one has ever thrown.",
+   "objective": "Pass through the illusions of Útgarðr to Elli's hall",
+   "boss": "Elli, Old Age",
+   "grantsHammer": false,
+   "skillLearned": null,
+   "questGiver": "Röskva",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Knotted provision bags",
+     "count": 3,
+     "silver": 40
+    },
+    {
+     "kind": "rescue",
+     "name": "Servants held by illusion",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Three wheels of illusion",
+     "count": 3,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Mirror Guard",
+     "count": 2,
+     "silver": 80
+    }
+   ],
+   "foes": [
+    {
+     "id": "illusion_wolf",
+     "name": "Phantom Wolf",
+     "image": "assets/enemies/illusion_wolf.png"
+    },
+    {
+     "id": "logi_ember",
+     "name": "Ember of Logi",
+     "image": "assets/enemies/logi_ember.png"
+    },
+    {
+     "id": "utgard_courtier",
+     "name": "Útgarðr Courtier",
+     "image": "assets/enemies/utgard_courtier.png"
+    },
+    {
+     "id": "hugi_echo",
+     "name": "Shade of Hugi",
+     "image": "assets/enemies/hugi_echo.png"
+    },
+    {
+     "id": "illusion_cat",
+     "name": "Útgarða-Loki's Cat",
+     "image": "assets/enemies/illusion_cat.png"
+    },
+    {
+     "id": "mirror_guard",
+     "name": "Mirror Guard",
+     "image": "assets/enemies/mirror_guard.png"
+    },
+    {
+     "id": "shadow_seer",
+     "name": "Shadow Seer",
+     "image": "assets/enemies/shadow_seer.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch05.jpg",
+    "card": "assets/chapters/ch05_card.jpg",
+    "giver": "assets/npcs/ch05_roskva.png"
+   }
+  },
+  {
+   "number": 6,
+   "slug": "the-serpent-around-the-world",
+   "url": "/chapters/the-serpent-around-the-world/",
+   "title": "The Serpent Around the World",
+   "story": "Far out past where Hymir dares to row, Thor baits a hook for the serpent that lies around the whole world.",
+   "objective": "Follow the shore to where the Midgard Serpent rises",
+   "boss": "Jörmungandr, the World Serpent",
+   "grantsHammer": false,
+   "skillLearned": null,
+   "questGiver": "Astrid",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Coils of braided line",
+     "count": 3,
+     "silver": 40
+    },
+    {
+     "kind": "rescue",
+     "name": "Sailors swept away",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Three storm lamps on the cliff",
+     "count": 3,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Drowned Draugr",
+     "count": 2,
+     "silver": 90
+    }
+   ],
+   "foes": [
+    {
+     "id": "reef_crab",
+     "name": "Reef Crab",
+     "image": "assets/enemies/reef_crab.png"
+    },
+    {
+     "id": "sea_draugr",
+     "name": "Drowned Draugr",
+     "image": "assets/enemies/sea_draugr.png"
+    },
+    {
+     "id": "gull_wraith",
+     "name": "Gull Wraith",
+     "image": "assets/enemies/gull_wraith.png"
+    },
+    {
+     "id": "ran_net",
+     "name": "Rán's Net",
+     "image": "assets/enemies/ran_net.png"
+    },
+    {
+     "id": "wave_maiden",
+     "name": "Wave Maiden",
+     "image": "assets/enemies/wave_maiden.png"
+    },
+    {
+     "id": "sea_wyrm",
+     "name": "Sea Wyrm",
+     "image": "assets/enemies/sea_wyrm.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch06.jpg",
+    "card": "assets/chapters/ch06_card.jpg",
+    "giver": "assets/npcs/ch06_astrid.png"
+   }
+  },
+  {
+   "number": 7,
+   "slug": "the-death-of-the-light",
+   "url": "/chapters/the-death-of-the-light/",
+   "title": "The Death of the Light",
+   "story": "Baldr, whom nothing could harm, falls to a sprig of mistletoe. Someone put it in blind Höðr's hand.",
+   "objective": "Find who put the mistletoe in Höðr's hand",
+   "boss": "The Devourer of Light",
+   "grantsHammer": false,
+   "skillLearned": null,
+   "questGiver": "Frigg",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Sprigs of mistletoe (proof)",
+     "count": 3,
+     "silver": 40
+    },
+    {
+     "kind": "rescue",
+     "name": "Light elves bound by roots",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Three mirrors",
+     "count": 3,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Root Beast",
+     "count": 2,
+     "silver": 100
+    }
+   ],
+   "foes": [
+    {
+     "id": "mistletoe_husk",
+     "name": "Mistletoe Husk",
+     "image": "assets/enemies/mistletoe_husk.png"
+    },
+    {
+     "id": "light_elf_guard",
+     "name": "Cursed Elf Guard",
+     "image": "assets/enemies/light_elf_guard.png"
+    },
+    {
+     "id": "mirror_moth",
+     "name": "Crystal Moth",
+     "image": "assets/enemies/mirror_moth.png"
+    },
+    {
+     "id": "root_beast",
+     "name": "Root Beast",
+     "image": "assets/enemies/root_beast.png"
+    },
+    {
+     "id": "bog_witch",
+     "name": "Bog Witch",
+     "image": "assets/enemies/bog_witch.png"
+    },
+    {
+     "id": "eclipse_wraith",
+     "name": "Eclipse Wraith",
+     "image": "assets/enemies/eclipse_wraith.png"
+    },
+    {
+     "id": "dokkalfr_archer",
+     "name": "Dökkálfr Archer",
+     "image": "assets/enemies/dokkalfr_archer.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch07.jpg",
+    "card": "assets/chapters/ch07_card.jpg",
+    "giver": "assets/npcs/ch07_frigg.png"
+   }
+  },
+  {
+   "number": 8,
+   "slug": "the-gate-of-the-dead",
+   "url": "/chapters/the-gate-of-the-dead/",
+   "title": "The Gate of the Dead",
+   "story": "Thor goes down the cold road to Niflheim to ask Hel for the one thing she never gives back.",
+   "objective": "Cross Niflheim to the throne of Hel",
+   "boss": "Garmr, Hound of Hel's Gate",
+   "grantsHammer": false,
+   "skillLearned": "Thunder Dash",
+   "questGiver": "Hermóðr",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Memory tokens",
+     "count": 3,
+     "silver": 40
+    },
+    {
+     "kind": "rescue",
+     "name": "Souls that lost their way",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Three soul fires",
+     "count": 3,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Hel Hound",
+     "count": 2,
+     "silver": 110
+    }
+   ],
+   "foes": [
+    {
+     "id": "lost_soul",
+     "name": "Lost Soul",
+     "image": "assets/enemies/lost_soul.png"
+    },
+    {
+     "id": "frost_shade",
+     "name": "Frost Shade",
+     "image": "assets/enemies/frost_shade.png"
+    },
+    {
+     "id": "bone_guard",
+     "name": "Bone Guard",
+     "image": "assets/enemies/bone_guard.png"
+    },
+    {
+     "id": "hel_hound",
+     "name": "Hel Hound",
+     "image": "assets/enemies/hel_hound.png"
+    },
+    {
+     "id": "chain_wraith",
+     "name": "Chain Wraith",
+     "image": "assets/enemies/chain_wraith.png"
+    },
+    {
+     "id": "ganglot",
+     "name": "Ganglöt",
+     "image": "assets/enemies/ganglot.png"
+    },
+    {
+     "id": "hel_legion",
+     "name": "Hel Legionary",
+     "image": "assets/enemies/hel_legion.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch08.jpg",
+    "card": "assets/chapters/ch08_card.jpg",
+    "giver": "assets/npcs/ch08_hermod.png"
+   }
+  },
+  {
+   "number": 9,
+   "slug": "three-winters-without-a-summer",
+   "url": "/chapters/three-winters-without-a-summer/",
+   "title": "Three Winters Without a Summer",
+   "story": "Three winters come with no summer between them. The wolves grow bold, and the people of the valley need a shelter.",
+   "objective": "Bring the villagers to shelter and hold the wolves in the valley",
+   "boss": "Fenrir Unbound",
+   "grantsHammer": false,
+   "skillLearned": "Rage",
+   "questGiver": "Astrid",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Bundles of dry firewood",
+     "count": 3,
+     "silver": 40
+    },
+    {
+     "kind": "rescue",
+     "name": "Villagers trapped in the snow",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Three watch fires",
+     "count": 3,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Winter Wolf",
+     "count": 2,
+     "silver": 120
+    }
+   ],
+   "foes": [
+    {
+     "id": "winter_wolf",
+     "name": "Winter Wolf",
+     "image": "assets/enemies/winter_wolf.png"
+    },
+    {
+     "id": "frozen_draugr",
+     "name": "Frozen Draugr",
+     "image": "assets/enemies/frozen_draugr.png"
+    },
+    {
+     "id": "blizzard_wisp",
+     "name": "Blizzard Wisp",
+     "image": "assets/enemies/blizzard_wisp.png"
+    },
+    {
+     "id": "ice_burrower",
+     "name": "Ice Burrower",
+     "image": "assets/enemies/ice_burrower.png"
+    },
+    {
+     "id": "jarnvidja",
+     "name": "Járnviðja",
+     "image": "assets/enemies/jarnvidja.png"
+    },
+    {
+     "id": "hrimthurs_raider",
+     "name": "Hrímþurs Raider",
+     "image": "assets/enemies/hrimthurs_raider.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch09.jpg",
+    "card": "assets/chapters/ch09_card.jpg",
+    "giver": "assets/npcs/ch09_astrid.png"
+   }
+  },
+  {
+   "number": 10,
+   "slug": "the-fire-of-muspelheim",
+   "url": "/chapters/the-fire-of-muspelheim/",
+   "title": "The Fire of Muspelheim",
+   "story": "The fire of Muspelheim is waking. Surtr rises behind his gate with a sword as long as the bridge.",
+   "objective": "Cross the ash shore to Surtr's gate",
+   "boss": "Surtr, Lord of Muspell",
+   "grantsHammer": false,
+   "skillLearned": "Storm Anchor",
+   "questGiver": "Freyr",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Pressure valves",
+     "count": 3,
+     "silver": 40
+    },
+    {
+     "kind": "rescue",
+     "name": "Captive smith",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Three side furnaces",
+     "count": 3,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Ash Knight",
+     "count": 2,
+     "silver": 130
+    }
+   ],
+   "foes": [
+    {
+     "id": "ember_imp",
+     "name": "Ember Imp",
+     "image": "assets/enemies/ember_imp.png"
+    },
+    {
+     "id": "forge_sentry",
+     "name": "Forge Sentry",
+     "image": "assets/enemies/forge_sentry.png"
+    },
+    {
+     "id": "ash_knight",
+     "name": "Ash Knight",
+     "image": "assets/enemies/ash_knight.png"
+    },
+    {
+     "id": "muspell_son",
+     "name": "Son of Muspell",
+     "image": "assets/enemies/muspell_son.png"
+    },
+    {
+     "id": "lava_giant",
+     "name": "Lava Giant",
+     "image": "assets/enemies/lava_giant.png"
+    },
+    {
+     "id": "sinmara_acolyte",
+     "name": "Acolyte of Sinmara",
+     "image": "assets/enemies/sinmara_acolyte.png"
+    },
+    {
+     "id": "fire_wyrm",
+     "name": "Fire Wyrm",
+     "image": "assets/enemies/fire_wyrm.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch10.jpg",
+    "card": "assets/chapters/ch10_card.jpg",
+    "giver": "assets/npcs/ch10_freyr.png"
+   }
+  },
+  {
+   "number": 11,
+   "slug": "the-fall-of-asgard",
+   "url": "/chapters/the-fall-of-asgard/",
+   "title": "The Fall of Asgard",
+   "story": "Gjallarhorn lies in pieces. The rainbow bridge burns, and Asgard must be led to safety while Thor holds the way.",
+   "objective": "Hold Bifröst until Asgard has been led to safety",
+   "boss": "Loki, Weaver of Illusions",
+   "grantsHammer": false,
+   "skillLearned": "God of Thunder",
+   "questGiver": "Heimdall",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Shards of Gjallarhorn",
+     "count": 3,
+     "silver": 40
+    },
+    {
+     "kind": "rescue",
+     "name": "People of Asgard trapped by fire",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Three mirrors of Loki",
+     "count": 3,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Fire Raider",
+     "count": 2,
+     "silver": 140
+    }
+   ],
+   "foes": [
+    {
+     "id": "fire_invader",
+     "name": "Fire Raider",
+     "image": "assets/enemies/fire_invader.png"
+    },
+    {
+     "id": "hel_legion",
+     "name": "Hel Legionary",
+     "image": "assets/enemies/hel_legion.png"
+    },
+    {
+     "id": "chaos_seer",
+     "name": "Chaos Seer",
+     "image": "assets/enemies/chaos_seer.png"
+    },
+    {
+     "id": "naglfar_boarder",
+     "name": "Naglfar Boarder",
+     "image": "assets/enemies/naglfar_boarder.png"
+    },
+    {
+     "id": "mirror_assassin",
+     "name": "Mirror Assassin",
+     "image": "assets/enemies/mirror_assassin.png"
+    },
+    {
+     "id": "ruin_golem",
+     "name": "Ruin Golem",
+     "image": "assets/enemies/ruin_golem.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch11.jpg",
+    "card": "assets/chapters/ch11_card.jpg",
+    "giver": "assets/npcs/ch11_heimdall.png"
+   }
+  },
+  {
+   "number": 12,
+   "slug": "the-last-nine-steps",
+   "url": "/chapters/the-last-nine-steps/",
+   "title": "The Last Nine Steps",
+   "story": "The serpent comes ashore. Thor will kill it, and then walk nine steps.",
+   "objective": "Reach Jörmungandr. The last nine steps.",
+   "boss": "Jörmungandr, the Midgard Serpent",
+   "grantsHammer": false,
+   "skillLearned": null,
+   "questGiver": "Sif",
+   "sideTasks": [
+    {
+     "kind": "gather",
+     "name": "Family keepsakes",
+     "count": 3,
+     "silver": 40
+    },
+    {
+     "kind": "rescue",
+     "name": "The last survivors",
+     "count": 3,
+     "silver": 60
+    },
+    {
+     "kind": "read",
+     "name": "Three storm torches on the summit",
+     "count": 3,
+     "silver": 0
+    },
+    {
+     "kind": "hunt",
+     "name": "Defeat Venom Draugr",
+     "count": 2,
+     "silver": 150
+    }
+   ],
+   "foes": [
+    {
+     "id": "venom_draugr",
+     "name": "Venom Draugr",
+     "image": "assets/enemies/venom_draugr.png"
+    },
+    {
+     "id": "serpent_spawn",
+     "name": "Serpent Spawn",
+     "image": "assets/enemies/serpent_spawn.png"
+    },
+    {
+     "id": "storm_wraith",
+     "name": "Storm Wraith",
+     "image": "assets/enemies/storm_wraith.png"
+    },
+    {
+     "id": "ruin_jotun",
+     "name": "Ruin Giant",
+     "image": "assets/enemies/ruin_jotun.png"
+    },
+    {
+     "id": "venom_flyer",
+     "name": "Venom Bat",
+     "image": "assets/enemies/venom_flyer.png"
+    },
+    {
+     "id": "hrym_shieldwall",
+     "name": "Hrym's Shieldwall",
+     "image": "assets/enemies/hrym_shieldwall.png"
+    }
+   ],
+   "images": {
+    "art": "assets/chapters/ch12.jpg",
+    "card": "assets/chapters/ch12_card.jpg",
+    "giver": "assets/npcs/ch12_sif.png"
+   }
+  }
+ ],
+ "bosses": [
+  {
+   "chapter": 1,
+   "name": "Hrim, the Frost Giant",
+   "image": "assets/bosses/hrim.png"
+  },
+  {
+   "chapter": 2,
+   "name": "The Forge Golem",
+   "image": "assets/bosses/golem.png"
+  },
+  {
+   "chapter": 3,
+   "name": "Thrym, King of the Frost Giants",
+   "image": "assets/bosses/thrym.png"
+  },
+  {
+   "chapter": 4,
+   "name": "Hrungnir, Heart of Stone",
+   "image": "assets/bosses/hrungnir.png"
+  },
+  {
+   "chapter": 5,
+   "name": "Elli, Old Age",
+   "image": "assets/bosses/elli.png"
+  },
+  {
+   "chapter": 6,
+   "name": "Jörmungandr, the World Serpent",
+   "image": "assets/bosses/jormungandr.png"
+  },
+  {
+   "chapter": 7,
+   "name": "The Devourer of Light",
+   "image": "assets/bosses/eclipse.png"
+  },
+  {
+   "chapter": 8,
+   "name": "Garmr, Hound of Hel's Gate",
+   "image": "assets/bosses/garmr.png"
+  },
+  {
+   "chapter": 9,
+   "name": "Fenrir Unbound",
+   "image": "assets/bosses/fenrir.png"
+  },
+  {
+   "chapter": 10,
+   "name": "Surtr, Lord of Muspell",
+   "image": "assets/bosses/surtr.png"
+  },
+  {
+   "chapter": 11,
+   "name": "Loki, Weaver of Illusions",
+   "image": "assets/bosses/loki.png"
+  },
+  {
+   "chapter": 12,
+   "name": "Jörmungandr, the Midgard Serpent",
+   "image": "assets/bosses/jormungandr.png"
+  }
+ ],
+ "skills": [
+  {
+   "name": "Thunder Pulse",
+   "slug": "thunder-pulse",
+   "what": "Hammer: driven into the ground, a ring of lightning. Bare hands: a thunderclap. Strikes every enemy close by.",
+   "learnedBy": "Defeat Hrim at the end of chapter 1.",
+   "images": {
+    "hammer": "assets/skills/thunder-pulse_hammer_art.png",
+    "fist": "assets/skills/thunder-pulse_fist_art.png"
+   }
+  },
+  {
+   "name": "Charged Crush",
+   "slug": "charged-crush",
+   "what": "Thor leaps and brings thunder down in one crushing blow ahead. Heavy damage; it breaks a guard.",
+   "learnedBy": "The wedding gear task of chapter 3.",
+   "images": {
+    "hammer": "assets/skills/charged-crush_hammer_art.png",
+    "fist": "assets/skills/charged-crush_fist_art.png"
+   }
+  },
+  {
+   "name": "Ground Slam",
+   "slug": "ground-slam",
+   "what": "Only in the air: Thor plunges straight down and a shockwave runs out to both sides.",
+   "learnedBy": "The gathering task of chapter 4.",
+   "images": {
+    "hammer": "assets/skills/ground-slam_hammer_art.png",
+    "fist": "assets/skills/ground-slam_fist_art.png"
+   }
+  },
+  {
+   "name": "Storm Jump",
+   "slug": "storm-jump",
+   "what": "A second jump in mid-air. Always there once learned; it needs no button.",
+   "learnedBy": "Thor has it from the start.",
+   "images": {
+    "hammer": "assets/skills/storm-jump_hammer_art.png",
+    "fist": "assets/skills/storm-jump_fist_art.png"
+   }
+  },
+  {
+   "name": "Chain Lightning",
+   "slug": "chain-lightning",
+   "what": "A bolt leaps through up to 4 of the nearest enemies, a little weaker with each leap.",
+   "learnedBy": "The gathering task of chapter 7.",
+   "images": {
+    "hammer": "assets/skills/chain-lightning_hammer_art.png",
+    "fist": "assets/skills/chain-lightning_fist_art.png"
+   }
+  },
+  {
+   "name": "Thunder Dash",
+   "slug": "thunder-dash",
+   "what": "Thor shoots forward as a streak of lightning, straight through enemies. Nothing can hit him on the way.",
+   "learnedBy": "The gathering task of chapter 8.",
+   "images": {
+    "hammer": "assets/skills/thunder-dash_hammer_art.png",
+    "fist": "assets/skills/thunder-dash_fist_art.png"
+   }
+  },
+  {
+   "name": "Rage",
+   "slug": "rage",
+   "what": "Hits fill the rage meter; when full, tap Rage: for 8 seconds a flame burns round Thor and every blow is 20% stronger.",
+   "learnedBy": "The gathering task of chapter 9.",
+   "images": {
+    "hammer": "assets/skills/rage_hammer_art.png",
+    "fist": "assets/skills/rage_fist_art.png"
+   }
+  },
+  {
+   "name": "Storm Anchor",
+   "slug": "storm-anchor",
+   "what": "With the hammer: Thor is pulled along a tether of lightning to where it is, striking every foe on the way. Bare-handed: he throws a mark of lightning and is pulled to it.",
+   "learnedBy": "The gathering task of chapter 10.",
+   "images": {
+    "hammer": "assets/skills/storm-anchor_hammer_art.png",
+    "fist": "assets/skills/storm-anchor_fist_art.png"
+   }
+  },
+  {
+   "name": "God of Thunder",
+   "slug": "god-of-thunder",
+   "what": "While in Rage, tap Rage again: Thor raises the hammer to the sky and lightning strikes everything around him.",
+   "learnedBy": "The gathering task of chapter 11.",
+   "images": {
+    "hammer": "assets/skills/god-of-thunder_hammer_art.png",
+    "fist": "assets/skills/god-of-thunder_fist_art.png"
+   }
+  }
+ ],
+ "training": [
+  {
+   "name": "Might",
+   "what": "Every blow of fist and hammer hits harder, swung or thrown.",
+   "icon": "assets/icons/upgrade_might.png"
+  },
+  {
+   "name": "Vitality",
+   "what": "Thor can take more before he falls.",
+   "icon": "assets/icons/upgrade_vitality.png"
+  },
+  {
+   "name": "Storm",
+   "what": "Every thunder skill hits harder and is ready again sooner.",
+   "icon": "assets/icons/upgrade_storm.png"
+  },
+  {
+   "name": "Armor",
+   "what": "Iron and hide under the furs: every blow that reaches Thor hurts less.",
+   "icon": "assets/icons/upgrade_armor.png"
+  },
+  {
+   "name": "Lifesteal",
+   "what": "The storm feeds on the fight: part of every hit he lands heals him.",
+   "icon": "assets/icons/upgrade_lifesteal.png"
+  },
+  {
+   "name": "Spirit",
+   "what": "Thunder for his skills and rage for his fury fill faster with every hit.",
+   "icon": "assets/icons/upgrade_spirit.png"
+  }
+ ],
+ "controls": [
+  {
+   "name": "Stick",
+   "what": "walk and climb; pull down to drop under a stair"
+  },
+  {
+   "name": "Attack",
+   "what": "tap again and again; the last blow breaks guards"
+  },
+  {
+   "name": "Jump",
+   "what": "tap; on a ladder, jump off it"
+  },
+  {
+   "name": "Dash",
+   "what": "a quick dodge through a blow"
+  },
+  {
+   "name": "Storm Strike",
+   "what": "lightning onto the nearest foe ahead"
+  },
+  {
+   "name": "Hammer",
+   "what": "throw it; tap again to call it back"
+  },
+  {
+   "name": "Skills 1–4",
+   "what": "each skill learned has its own button"
+  },
+  {
+   "name": "Rage",
+   "what": "when the rage meter is full"
+  },
+  {
+   "name": "Talk",
+   "what": "talk, read, open chests, rest"
+  },
+  {
+   "name": "Pause",
+   "what": "open the menu"
+  },
+  {
+   "name": "Quests",
+   "what": "open the quest log"
+  }
+ ]
+}

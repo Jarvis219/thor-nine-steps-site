@@ -1,0 +1,16 @@
+---
+import { controls } from '../../lib/game';
+---
+<section aria-labelledby="on-screen-controls" class="blk">
+  <h2 id="on-screen-controls">On-screen controls</h2>
+  <ul class="ctl">
+    {controls.map((c) => (
+      <li><span class="key">{c.name}</span><span>{c.what.charAt(0).toUpperCase() + c.what.slice(1)}.</span></li>
+    ))}
+  </ul>
+</section>
+<style>
+  .ctl { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+  .ctl li { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; font-size: 16px; line-height: 1.5; color: var(--soft); }
+  .key { display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--bronze); background: #2a1e14; font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+</style>

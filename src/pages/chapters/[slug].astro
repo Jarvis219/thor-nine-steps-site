@@ -1,0 +1,295 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { asset } from '../../lib/images';
+import { href } from '../../lib/url';
+import { fitTitle } from '../../lib/format';
+import {
+  chapters, bossOf, bossLines, firstSentence, skillsOfChapter, skillIcon, taskMeta, taskIcon, taskCount,
+  huntTarget, chapterByNumber, pad2, type Chapter,
+} from '../../lib/game';
+
+export function getStaticPaths() {
+  return chapters.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+interface Props { c: Chapter }
+const { c } = Astro.props;
+const boss = bossOf(c);
+const line = bossLines[c.number];
+const taught = skillsOfChapter(c);
+const prev = c.number > 1 ? chapterByNumber(c.number - 1) : null;
+const next = c.number < chapters.length ? chapterByNumber(c.number + 1) : null;
+const target = huntTarget(c);
+const totalSilver = c.sideTasks.reduce((sum, t) => sum + t.silver, 0);
+const hasTablets = c.sideTasks.some((t) => t.kind === 'read');
+const hammerText =
+  c.number === 2 ? 'The hammer is forged here.' : 'The hammer is won back here.';
+const title = fitTitle(`Chapter ${c.number}: ${c.title}`, [' — THOR: NINE STEPS', '']);
+const description = `Chapter ${c.number} of THOR: NINE STEPS: ${firstSentence(c.story)} Boss: ${boss.name}. Side tasks, foes and rewards.`;
+const hasGain = c.grantsHammer || taught.length > 0;
+---
+<Base
+  title={title}
+  description={description}
+  path={c.url}
+  active="chapters"
+  crumbs={[{ label: 'Chapters', path: '/chapters/' }, { label: c.title, path: c.url }]}
+  og={`chapter-${pad2(c.number)}`}
+  ogImageAlt={`Chapter ${c.number}: ${c.title}. Boss: ${boss.name}.`}
+>
+  <header class="top">
+    <Pic src={c.images.art} alt={`Painted art for chapter ${c.number}, ${c.title}`} widths={[640, 1200]} sizes="100vw" eager class="fill" />
+    <div class="shade top-shade" aria-hidden="true"></div>
+    <div class="wrap top-in ph-c">
+      <p class="top-n">CHAPTER {c.number}</p>
+      <h1>{c.title}</h1>
+      <p class="top-obj">{c.objective}</p>
+    </div>
+  </header>
+
+  <div class="wrap body">
+    <div class="intro">
+      <section aria-labelledby="story-h" class="st">
+        <h2 id="story-h" class="h2-sm">The story so far</h2>
+        <p>{c.story}</p>
+        <a href={href('/story/')} class="caps-link">Read the whole story →</a>
+      </section>
+      {hasGain && (
+        <section aria-labelledby="gain-h" class="gain inset">
+          <h2 id="gain-h">What Thor gains</h2>
+          {c.grantsHammer && (
+            <div class="gain-row">
+              <Image src={asset('splash.jpg')} alt="" width={220} height={220} fit="cover" loading="lazy" class="gain-img" />
+              <div>
+                <p class="gain-name">Mjölnir</p>
+                <p>{hammerText} Every skill works both with the hammer and with bare hands.</p>
+              </div>
+            </div>
+          )}
+          {taught.map((s) => (
+            <div class="gain-row">
+              <Image src={asset(skillIcon(s))} alt="" width={160} height={160} loading="lazy" class="gain-icon" />
+              <div>
+                <p class="gain-name">{s.name}</p>
+                <p>{s.what}</p>
+                <p class="gain-how">{s.learnedBy} <a href={href(`/guide/skills/#${s.slug}`)}>{s.name} in the skills guide →</a></p>
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+    </div>
+
+    <section aria-labelledby="boss-h" class="boss">
+      <Pic src={c.images.card} alt="" decorative widths={[680]} sizes="100vw" class="fill boss-bg" position="30% 50%" />
+      <div class="shade boss-shade" aria-hidden="true"></div>
+      <div class="boss-glow" aria-hidden="true"></div>
+      <div class="shade boss-sparks" aria-hidden="true"></div>
+      <Image src={asset(boss.image)} alt={`${boss.name}, the boss of chapter ${c.number}`} width={400} loading="lazy" class="boss-img" />
+      <div class="boss-txt">
+        <p class="eyebrow">Boss</p>
+        <h2 id="boss-h">{boss.name}</h2>
+        {line && <p class="boss-line">{line}</p>}
+        <a href={href('/guide/bosses/')}>How boss fights work →</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="tasks-h" class="qp">
+      <Pic src={c.images.art} alt="" decorative widths={[640, 1200]} sizes="100vw" class="fill qp-bg" />
+      <div class="shade qp-shade" aria-hidden="true"></div>
+      <div class="qhead">
+        <div class="giver">
+          <Image src={asset(c.images.giver)} alt={`Portrait of ${c.questGiver}`} loading="lazy" class="pixel" />
+          <div>
+            <h2 id="tasks-h" class="h2-sm">Side tasks</h2>
+            <span class="asked">Asked by <b>{c.questGiver}</b></span>
+          </div>
+        </div>
+        <ul aria-label="Chapter totals" class="totals">
+          <li><b>{c.sideTasks.length}</b>{c.sideTasks.length === 1 ? 'task' : 'tasks'}</li>
+          {totalSilver > 0 && <li><span class="coin" aria-hidden="true"></span><b>{totalSilver}</b>silver in all</li>}
+        </ul>
+      </div>
+      <ul class="quests">
+        {c.sideTasks.map((t) => {
+          const m = taskMeta[t.kind];
+          return (
+            <li style={`--accent:${m.accent};--glow:${m.glow}`}>
+              <span class="q-kind">{m.label}</span>
+              <span class="q-ring"><span><Image src={asset(taskIcon(c, t))} alt="" loading="lazy" /></span></span>
+              <h3>{t.name}</h3>
+              <span class="q-count">
+                <span class="pips" aria-hidden="true">{Array.from({ length: t.count }, () => <i></i>)}</span>
+                <span>{taskCount(t)}</span>
+              </span>
+              <span class="q-reward">
+                {t.silver > 0 ? (
+                  <><span class="coin lg" aria-hidden="true"></span><span>{t.silver} silver</span></>
+                ) : t.kind === 'read' ? (
+                  <><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B9A3FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0"></path></svg><span class="doors">Opens rune doors</span></>
+                ) : (
+                  <span class="sr-only">No silver reward</span>
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="qnotes">
+        {hasTablets && <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B9A3FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V6a6 6 0 0 1 12 0v15z"></path><path d="M12 10v6M9 13h6"></path></svg>Reading every tablet opens the map's rune doors.</span>}
+        <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FE3FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21V5l5-2 5 2v16z"></path><path d="M12 8v8"></path></svg>Foes come back when Thor rests at a rune stone.</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="foes-h" class="foes-sec">
+      <div class="foes-head">
+        <h2 id="foes-h" class="h2-sm">Foes in this chapter</h2>
+        <span>{c.foes.length} foes · Chapter {c.number}</span>
+      </div>
+      <ul class="foes">
+        {c.foes.map((f, i) => {
+          const hunt = target?.id === f.id;
+          return (
+            <li class:list={{ hunt }}>
+              <div class="foe-stage">
+                <span class="foe-floor" aria-hidden="true"></span>
+                <Image src={asset(f.image)} alt={`${f.name}, a foe in chapter ${c.number}`} format="png" loading="lazy" class="pixel" />
+                <span class="foe-no">No. {pad2(i + 1)}</span>
+                {hunt && (
+                  <span class="foe-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>Hunt target</span>
+                )}
+              </div>
+              <div class="foe-name"><h3>{f.name}</h3></div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <nav aria-label="Chapters" class="pn">
+      {prev ? (
+        <a href={href(prev.url)} class="pn-card card"><small>← Chapter {prev.number}</small><b>{prev.title}</b></a>
+      ) : <span class="pn-spacer"></span>}
+      <a href={href('/chapters/')} class="caps-link all">All chapters</a>
+      {next ? (
+        <a href={href(next.url)} class="pn-card next card"><small>Chapter {next.number} →</small><b>{next.title}</b></a>
+      ) : <span class="pn-spacer"></span>}
+    </nav>
+  </div>
+</Base>
+
+<style>
+  .top { position: relative; min-height: 460px; display: flex; align-items: flex-end; overflow: hidden; border-top: 1px solid var(--bronze); border-bottom: 1px solid var(--bronze); }
+  .top-shade { background: linear-gradient(0deg, rgba(11,18,32,0.97) 0%, rgba(11,18,32,0.7) 40%, rgba(11,18,32,0.1) 100%); }
+  .top-in { position: relative; padding-top: clamp(56px, 9vw, 120px); padding-bottom: 48px; display: flex; flex-direction: column; gap: 12px; }
+  .top-n { font-family: var(--head); font-size: 15px; font-weight: 700; letter-spacing: 0.2em; color: var(--gold); }
+  .top h1 { font-family: var(--head); font-size: clamp(34px, 4.6vw, 56px); line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--pale); overflow-wrap: break-word; }
+  .top-obj { font-size: 21px; max-width: 640px; }
+  .body { padding-top: 64px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 64px; }
+
+  .intro { display: flex; flex-wrap: wrap; gap: 32px; }
+  .st { flex: 3 1 420px; display: flex; flex-direction: column; gap: 16px; }
+  .st p { font-size: 20px; line-height: 1.65; }
+  .st a { align-self: flex-start; }
+  .gain { flex: 2 1 320px; display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+  .gain h2 { font-family: var(--head); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .gain-row { display: flex; gap: 20px; align-items: center; }
+  .gain-row > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .gain :global(.gain-img) { width: 110px; height: 110px; object-fit: cover; border-radius: 50%; border: 2px solid var(--bronze); flex-shrink: 0; }
+  .gain :global(.gain-icon) { width: 110px; height: 110px; flex-shrink: 0; filter: drop-shadow(0 0 10px rgba(127,227,255,0.3)); }
+  .gain-row p.gain-name { font-family: var(--head); font-size: 24px; font-weight: 700; line-height: 1.2; color: var(--gold); }
+  .gain-row p { font-size: 16px; line-height: 1.5; }
+  .gain-row p.gain-how { font-size: 15px; color: var(--soft); }
+
+  .boss { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; padding: 48px 56px; background: var(--bg); border: 1px solid var(--bronze); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.5), inset 0 0 0 6px rgba(11,18,32,0.6), inset 0 0 0 7px rgba(242,194,122,0.3); }
+  .boss :global(.boss-bg) { opacity: 0.55; }
+  .boss-shade { background: linear-gradient(90deg, rgba(11,18,32,0.2) 0%, rgba(11,18,32,0.55) 38%, rgba(11,18,32,0.92) 65%, #0b1220 100%), linear-gradient(0deg, rgba(11,18,32,0.9) 0%, rgba(11,18,32,0) 40%); }
+  .boss-glow { position: absolute; left: 40px; bottom: -60px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(255,140,50,0.45) 0%, rgba(255,110,30,0.15) 40%, rgba(255,110,30,0) 70%); }
+  .boss-sparks { background-image: radial-gradient(circle at 12% 30%, rgba(255,170,80,0.9) 0 1.5px, transparent 2.5px), radial-gradient(circle at 22% 18%, rgba(255,190,110,0.8) 0 1px, transparent 2px), radial-gradient(circle at 31% 42%, rgba(255,150,60,0.8) 0 1.5px, transparent 2.5px), radial-gradient(circle at 8% 55%, rgba(255,200,120,0.7) 0 1px, transparent 2px), radial-gradient(circle at 27% 62%, rgba(255,160,70,0.7) 0 1px, transparent 2px), radial-gradient(circle at 36% 24%, rgba(255,180,90,0.6) 0 1px, transparent 2px); }
+  .boss :global(.boss-img) { position: relative; width: 260px; height: 360px; object-fit: contain; display: block; flex-shrink: 0; filter: drop-shadow(0 16px 30px rgba(0,0,0,0.75)) drop-shadow(0 0 24px rgba(255,140,50,0.25)); }
+  .boss-txt { position: relative; flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px; }
+  .boss-txt h2 { font-family: var(--head); font-size: clamp(30px, 6.5vw, 40px); line-height: 1.15; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold); overflow-wrap: break-word; }
+  .boss-line { font-size: 22px; font-style: italic; }
+  .boss-txt a { align-self: flex-start; font-size: 16px; padding: 8px 0; }
+
+  .qp { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 28px; padding: 40px 40px 32px; background: var(--bg-3); border: 1px solid var(--bronze); border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,0.45), inset 0 0 0 6px rgba(14,21,38,0.7), inset 0 0 0 7px rgba(242,194,122,0.25); }
+  .qp :global(.qp-bg) { opacity: 0.22; }
+  .qp-shade { background: radial-gradient(ellipse at 50% 0%, rgba(242,194,122,0.14) 0%, rgba(14,21,38,0) 55%), linear-gradient(180deg, rgba(14,21,38,0.55) 0%, rgba(14,21,38,0.92) 70%); }
+  .qhead { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  .giver { display: flex; gap: 18px; align-items: center; }
+  .giver :global(img) { width: 80px; height: 80px; object-fit: cover; object-position: 50% 0; border-radius: 50%; border: 2px solid var(--bronze); background: var(--bg); box-shadow: 0 0 0 5px var(--bg-3), 0 0 24px rgba(242,194,122,0.35); }
+  .giver > div { display: flex; flex-direction: column; gap: 2px; }
+  .giver h2 { line-height: 1.15; }
+  .asked { font-size: 16px; color: var(--soft); }
+  .asked b { font-family: var(--head); font-weight: 700; color: var(--pale); }
+  .totals { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .totals li { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(11,18,32,0.75); border: 1px solid #3a4560; font-size: 15px; }
+  .totals b { font-family: var(--head); font-size: 18px; font-weight: 700; color: var(--gold); }
+  .coin { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f4f1ea, #9aa4b5 70%); border: 1px solid #c8cfda; flex-shrink: 0; }
+  .coin.lg { width: 18px; height: 18px; box-shadow: 0 0 8px rgba(220,228,240,0.4); }
+  .quests { position: relative; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .quests li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 18px 18px; text-align: center; overflow: hidden; background: linear-gradient(180deg, #1f2840 0%, #141c2e 100%); border: 1px solid var(--bronze); border-radius: 16px; box-shadow: 0 16px 34px rgba(0,0,0,0.4), inset 0 0 0 4px rgba(20,28,46,0.7), inset 0 0 0 5px rgba(242,194,122,0.22); }
+  .quests li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--accent); }
+  .q-kind { font-family: var(--head); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .q-ring { width: 84px; height: 84px; border-radius: 50%; padding: 3px; background: linear-gradient(160deg, #f2c27a, #8a5e2c); box-shadow: 0 0 0 5px #141c2e, 0 0 28px var(--glow); }
+  .q-ring > span { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #2a3858, #0b1220); }
+  .q-ring :global(img) { width: 52px; height: 52px; object-fit: contain; display: block; }
+  .quests h3 { font-family: var(--head); font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--pale); overflow-wrap: anywhere; }
+  .q-count { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 15px; color: var(--soft); }
+  .pips { display: flex; gap: 6px; }
+  .pips i { width: 10px; height: 10px; transform: rotate(45deg); border: 1px solid var(--accent); background: rgba(11,18,32,0.8); }
+  .q-reward { margin-top: auto; width: 100%; min-height: 37px; padding-top: 12px; border-top: 1px solid rgba(184,135,74,0.35); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--gold); }
+  .doors { color: #b9a3ff; }
+  .qnotes { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; padding-top: 20px; border-top: 1px solid rgba(184,135,74,0.35); font-size: 15px; color: var(--soft); }
+  .qnotes span { display: inline-flex; align-items: center; gap: 8px; }
+  .qnotes svg { flex-shrink: 0; }
+
+  .foes-sec { display: flex; flex-direction: column; gap: 24px; }
+  .foes-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .foes-head span { font-family: var(--head); font-size: 14px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .foes { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .foes li { --b: #3a3a40; --g: rgba(127,227,255,0.16); position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--b); border-radius: 16px; background: var(--bg); box-shadow: 0 16px 36px rgba(0,0,0,0.4); }
+  .foes li.hunt { --b: #ff9a62; --g: rgba(255,154,98,0.32); box-shadow: 0 0 0 1px rgba(255,154,98,0.4), 0 16px 36px rgba(0,0,0,0.45), 0 0 30px rgba(255,154,98,0.2); }
+  .foe-stage { position: relative; height: 220px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 26px; background: radial-gradient(ellipse at 50% 70%, var(--g) 0%, rgba(11,18,32,0) 62%), linear-gradient(180deg, #121a2c 0%, #0b1220 100%); }
+  .foe-floor { position: absolute; left: 50%; bottom: 18px; width: 150px; max-width: 80%; height: 18px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.75), rgba(0,0,0,0) 70%); }
+  .foe-stage :global(img) { position: relative; height: 168px; width: 90%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
+  .foe-no { position: absolute; left: 14px; top: 12px; font-family: var(--head); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #9a968e; }
+  .foe-tag { position: absolute; right: 12px; top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(6,10,20,0.85); border: 1px solid #ff9a62; font-family: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff9a62; }
+  .foe-name { padding: 14px 16px; border-top: 1px solid var(--b); background: linear-gradient(180deg, #1f2840, #161e31); text-align: center; }
+  .foe-name h3 { font-family: var(--head); font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: 0.04em; color: var(--pale); }
+
+  .pn .pn-card { flex-basis: 260px; padding: 18px 22px; }
+  .pn .pn-card b { font-size: 18px; }
+  .all { align-self: center; padding: 12px 16px; }
+
+  @media (max-width: 900px) {
+    .st { align-items: center; text-align: center; }
+    .st a { align-self: center; }
+    .foes-head { flex-direction: column; align-items: center; text-align: center; }
+    .foes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .foe-stage { height: 180px; }
+    .foe-stage :global(img) { height: 132px; }
+    .qp { padding: 28px 18px 24px; }
+    .qhead { flex-direction: column; text-align: center; }
+    .giver { flex-direction: column; }
+    .giver > div { align-items: center; }
+    .totals { justify-content: center; }
+    .quests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .boss { padding: 28px 20px 32px; flex-direction: column; align-items: stretch; text-align: center; }
+    .boss :global(.boss-img) { width: 100%; height: 280px; object-position: center bottom; }
+    .boss-txt { flex: 0 0 auto; align-items: center; }
+    .boss-txt a { align-self: center; }
+    .gain-row { flex-direction: column; text-align: center; }
+    .foe-tag { position: static; align-self: center; margin-bottom: 4px; order: 3; }
+    .foes li.hunt .foe-stage { flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 8px; }
+  }
+  @media (max-width: 400px) {
+    .quests { gap: 10px; }
+    .quests li { padding: 18px 10px 14px; }
+    .foe-name { padding: 12px 8px; }
+    .foe-name h3 { font-size: 15px; }
+  }
+</style>

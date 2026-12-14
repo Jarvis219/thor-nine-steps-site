@@ -1,0 +1,114 @@
+---
+import { Image, Picture } from 'astro:assets';
+import { asset } from '../lib/images';
+import { href } from '../lib/url';
+import { bossOf, firstSentence, shortName, type Chapter } from '../lib/game';
+interface Props { chapter: Chapter; eager?: boolean; heading?: 'h2' | 'h3' }
+const { chapter: c, eager = false, heading: H = 'h3' } = Astro.props;
+const boss = bossOf(c);
+const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%'][(c.number - 1) % 6];
+---
+<a href={href(c.url)} class="cc card">
+  <Picture
+    src={asset(c.images.art)}
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={[1200]}
+    sizes="1150px"
+    alt={`Chapter ${c.number} art: ${c.title}`}
+    loading={eager ? 'eager' : 'lazy'}
+    class="fill"
+    style={`object-position:${focus}`}
+  />
+  <div class="shade cc-shade" aria-hidden="true"></div>
+  <Image src={asset(boss.image)} alt="" width={264} loading="lazy" class="cc-boss" />
+  <div class="cc-top">
+    <span class="disc" aria-hidden="true">{c.number}</span>
+    <span class="cc-n">Chapter {c.number}</span>
+  </div>
+  <div class="cc-txt">
+    <H class="cc-title">{c.title}</H>
+    <span class="cc-line">{firstSentence(c.story)}</span>
+    <span class="cc-bossname">Boss · <span>{shortName(c.boss)}</span></span>
+  </div>
+</a>
+
+<style>
+  .cc {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    border: 1px solid var(--bronze);
+    border-radius: 16px;
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 0 4px rgba(11, 18, 32, 0.6), inset 0 0 0 5px rgba(242, 194, 122, 0.3);
+  }
+  .cc-shade {
+    background: linear-gradient(0deg, #060a14 0%, rgba(6, 10, 20, 0.92) 28%, rgba(6, 10, 20, 0.25) 58%, rgba(6, 10, 20, 0.55) 100%);
+  }
+  .cc-boss {
+    position: absolute;
+    right: -18px;
+    bottom: 170px;
+    height: 230px;
+    width: auto;
+    max-width: 92%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
+  }
+  .cc-top {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cc-n {
+    font-family: var(--head);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pale);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  }
+  .cc-txt {
+    position: relative;
+    padding: 0 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cc-title {
+    font-family: var(--head);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
+    color: var(--gold);
+  }
+  .cc-line {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--soft);
+  }
+  .cc-bossname {
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(184, 135, 74, 0.5);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .cc-bossname span {
+    color: var(--cyan);
+  }
+</style>

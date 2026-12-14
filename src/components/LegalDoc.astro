@@ -1,0 +1,51 @@
+---
+/** Shared layout of the Privacy Policy and Terms of Service: band, sticky table of contents, numbered sections. */
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+import { formatDate } from '../lib/format';
+export interface Section { title: string; html: string; highlight?: boolean }
+interface Props { title: string; metaTitle: string; description: string; path: string; sections: Section[] }
+const { title, metaTitle, description, path, sections } = Astro.props;
+---
+<Base
+  title={metaTitle}
+  description={description}
+  path={path}
+  crumbs={[{ label: 'Policies', path: '/policy/' }, { label: title, path }]}
+>
+  <header class="band">
+    <div class="wrap band-in ph-c">
+      <div class="orn" aria-hidden="true"><span></span></div>
+      <h1>{title}</h1>
+      <p class="meta">{site.name} · Last updated: <time datetime={site.legalUpdated}>{formatDate(site.legalUpdated)}</time></p>
+    </div>
+  </header>
+  <div class="wrap page-body cols">
+    <nav aria-label="On this page" class="toc sticky noprint">
+      <p class="toc-title">On this page</p>
+      <ol>{sections.map((s, i) => <li><a href={`#s${i + 1}`}>{s.title}</a></li>)}</ol>
+    </nav>
+    <article class="article doc">
+      {sections.map((s, i) => (
+        <section id={`s${i + 1}`} aria-labelledby={`s${i + 1}-h`} class:list={{ inset: s.highlight, hl: s.highlight }}>
+          <h2 id={`s${i + 1}-h`}><span>{i + 1}.</span> {s.title}</h2>
+          <div set:html={s.html} />
+        </section>
+      ))}
+      <p class="also noprint"><slot /></p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .doc { gap: 36px; line-height: 1.7; }
+  .doc section { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 16px; }
+  .doc h2 { font-family: var(--head); font-size: 22px; line-height: 1.3; letter-spacing: 0.03em; color: var(--gold); }
+  .doc h2 span { color: var(--bronze); }
+  .doc .hl { padding: 24px 28px; }
+  .doc .hl h2 span { color: var(--cyan); }
+  .doc .hl :global(p) { font-size: 19px; }
+  .doc section :global(div) { display: flex; flex-direction: column; gap: 12px; overflow-wrap: break-word; }
+  .also { padding-top: 24px; border-top: 1px solid var(--line); font-size: 16px; color: var(--muted); }
+  @media (max-width: 900px) { .cols { gap: 28px; } }
+</style>

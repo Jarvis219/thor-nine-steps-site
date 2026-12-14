@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { asset } from '../../lib/images';
+import { training } from '../../lib/game';
+---
+<section aria-labelledby="thors-strengths" class="blk">
+  <h2 id="thors-strengths">Thor's strengths</h2>
+  <ul class="tr">
+    {training.map((t) => (
+      <li>
+        <Image src={asset(t.icon)} alt="" width={128} height={128} loading="lazy" />
+        <div><h3>{t.name}</h3><p>{t.what}</p></div>
+      </li>
+    ))}
+  </ul>
+</section>
+<style>
+  .tr { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 12px; }
+  .tr li { display: flex; align-items: center; gap: 16px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; }
+  .tr :global(img) { width: 64px; height: 64px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(242,194,122,0.3)); }
+  .tr h3 { font-family: var(--head); font-size: 19px; letter-spacing: 0.03em; color: var(--gold); }
+  .tr p { font-size: 16px; line-height: 1.5; color: var(--soft); }
+</style>

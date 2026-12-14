@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { href } from '../../lib/url';
+import { formatDate, isoDate } from '../../lib/format';
+const posts = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const tags = ['Announcement', 'Update', 'Devlog'];
+const slug = (t: string) => t.toLowerCase();
+// Tag filter without JavaScript: radio buttons + :has().
+const css = tags
+  .map((t) => {
+    const has = posts.some((p) => (p.data.tags as string[]).includes(t));
+    return `.list:has(#tag-${slug(t)}:checked) .post:not([data-tags~="${slug(t)}"]){display:none}` + (has ? '' : `.list:has(#tag-${slug(t)}:checked) .empty{display:block}`);
+  })
+  .join('');
+const description = 'Release news, update notes and development diaries for THOR: NINE STEPS, the Norse myth action game for iOS and Android.';
+---
+<Base
+  title="News and Updates — THOR: NINE STEPS"
+  description={description}
+  path="/news/"
+  active="news"
+  og="news"
+  ogImageAlt="News and Updates. THOR: NINE STEPS."
+  crumbs={[{ label: 'News', path: '/news/' }]}
+>
+  <header class="band">
+    <div class="wrap band-in ph-c">
+      <div class="orn" aria-hidden="true"><span></span></div>
+      <h1>News and Updates</h1>
+      <p class="lede">{description}</p>
+    </div>
+  </header>
+  <div class="wrap page-body list">
+    <div class="bar">
+      <fieldset class="filter">
+        <legend class="sr-only">Filter by tag</legend>
+        {['All', ...tags].map((t, i) => (
+          <>
+            <input type="radio" name="tag" id={`tag-${slug(t)}`} class="sr-only" checked={i === 0} />
+            <label for={`tag-${slug(t)}`}>{t}</label>
+          </>
+        ))}
+      </fieldset>
+      <a href={href('/feed.xml')} class="rss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>RSS feed</a>
+    </div>
+    {posts.map((p, i) => (
+      <a href={href(`/news/${p.id}/`)} class="post card" data-tags={p.data.tags.map(slug).join(' ')}>
+        <div class="post-img"><Pic src={p.data.image} alt={p.data.imageAlt} widths={[640, 1200]} sizes="(max-width: 900px) 100vw, 560px" position={p.data.imagePosition} eager={i === 0} class="fill" /></div>
+        <div class="post-txt">
+          <div class="post-meta">{p.data.tags.map((t) => <span class="tag">{t}</span>)}<time datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time></div>
+          <h2>{p.data.title}</h2>
+          <p>{p.data.description}</p>
+          <span class="go">Read the post →</span>
+        </div>
+      </a>
+    ))}
+    <p class="empty">No posts with this tag yet.</p>
+    <style is:inline set:html={css}></style>
+  </div>
+</Base>
+
+<style>
+  .list { display: flex; flex-direction: column; gap: 32px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+  .filter { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter label { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid #3a4560; background: var(--bg-2); color: var(--soft); font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+  .filter input:checked + label { border-color: var(--gold); background: #2a1e14; color: var(--gold); }
+  .filter input:focus-visible + label { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  .rss { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; padding: 8px 0; }
+  .post { display: flex; flex-wrap: wrap; overflow: hidden; background: var(--panel); border: 1px solid var(--bronze); border-radius: 16px; color: var(--text); text-decoration: none; box-shadow: 0 18px 40px rgba(0,0,0,0.4); }
+  .post-img { position: relative; flex: 1 1 420px; min-height: 260px; }
+  .post-txt { flex: 1 1 380px; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(24px, 4vw, 40px); }
+  .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
+  .post h2 { font-family: var(--head); font-size: clamp(22px, 3vw, 30px); font-weight: 700; line-height: 1.2; color: var(--gold); overflow-wrap: break-word; }
+  .post p { font-size: 17px; line-height: 1.6; color: var(--soft); }
+  .go { margin-top: 6px; font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .empty { display: none; padding: 40px; text-align: center; border: 1px dashed #3a4560; border-radius: 16px; color: var(--muted); }
+  @media (max-width: 900px) { .bar { justify-content: center; } .filter { justify-content: center; } }
+</style>

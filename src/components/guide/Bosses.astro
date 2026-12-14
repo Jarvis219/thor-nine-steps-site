@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { asset } from '../../lib/images';
+import { href } from '../../lib/url';
+import { bosses, bossLines, chapterByNumber } from '../../lib/game';
+---
+<section aria-labelledby="the-twelve-bosses" class="blk">
+  <h2 id="the-twelve-bosses">The twelve bosses</h2>
+  <ol class="bl">
+    {bosses.map((b) => {
+      const c = chapterByNumber(b.chapter);
+      return (
+        <li>
+          <a href={href(c.url)} class="card">
+            <Image src={asset(b.image)} alt="" width={164} loading="lazy" />
+            <span>
+              <small>Chapter {c.number} · {c.title}</small>
+              <b>{b.name}</b>
+              {bossLines[b.chapter] && <i>{bossLines[b.chapter]}</i>}
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ol>
+</section>
+<style>
+  .bl { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 12px; }
+  .bl a { display: flex; align-items: center; gap: 16px; height: 100%; padding: 12px 16px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; color: var(--text); text-decoration: none; }
+  .bl :global(img) { width: 64px; height: 84px; object-fit: cover; object-position: 50% 12%; flex-shrink: 0; border-radius: 32px 32px 8px 8px; background: radial-gradient(circle at 50% 30%, #2a3550, #0b1220 75%); border: 1px solid var(--line-2); }
+  .bl span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .bl small { font-size: 13px; letter-spacing: 0.04em; color: var(--muted); }
+  .bl b { font-family: var(--head); font-size: 17px; line-height: 1.25; color: var(--gold); }
+  .bl i { font-size: 15px; color: var(--soft); }
+</style>

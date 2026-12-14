@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+import { href } from '../lib/url';
+import { formatDate } from '../lib/format';
+import { noEmailLine } from '../lib/contact';
+const cards = [
+  { title: 'Privacy Policy', text: 'In the game: no accounts, no ads, no analytics, no tracking. Your save stays on your device. This website only counts page views, without cookies.', link: '/privacy/', go: 'Read the Privacy Policy →' },
+  { title: 'Terms of Service', text: 'A personal licence to play; the game and its art belong to their maker.', link: '/terms/', go: 'Read the Terms of Service →' },
+  { title: 'Videos, streams and fan content', text: 'Record, stream and share your play. Fan art is welcome.', link: '/policy/#fan-content', go: 'Read the fan content rules →' },
+];
+---
+<Base
+  title="Policies — THOR: NINE STEPS"
+  description="The policies of THOR: NINE STEPS in one place: privacy, terms of service, and the rules for videos, streams and fan content."
+  path="/policy/"
+  crumbs={[{ label: 'Policies', path: '/policy/' }]}
+>
+  <header class="band">
+    <div class="wrap band-in ph-c">
+      <div class="orn" aria-hidden="true"><span></span></div>
+      <h1>Policies</h1>
+      <p class="lede">The rules of THOR: NINE STEPS in one place. The short version: the game collects nothing about you, and you are welcome to share your play.</p>
+    </div>
+  </header>
+  <div class="wrap page-body body">
+    <ul class="cards">
+      {cards.map((c) => (
+        <li>
+          <a href={href(c.link)} class="pc card inset">
+            <h2>{c.title}</h2>
+            <p>{c.text}</p>
+            <span>{c.go}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <section id="fan-content" aria-labelledby="fan-h" class="fan">
+      <h2 id="fan-h">Videos, streams and fan content</h2>
+      <p class="meta">Last updated: <time datetime={site.legalUpdated}>{formatDate(site.legalUpdated)}</time></p>
+      <ul>
+        <li>You may record, stream and share your play of THOR: NINE STEPS, and you may earn money from those videos and streams.</li>
+        <li>You may make fan art and write about the game. Please do not sell goods that use the game's art or logo without asking first.</li>
+        <li>Do not present your content as official, and do not share the game's files.</li>
+      </ul>
+      <p>Questions: {site.supportEmail ? <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> : noEmailLine}</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .body { display: flex; flex-direction: column; gap: 56px; }
+  .cards { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px; }
+  .pc { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 28px; color: var(--text); text-decoration: none; }
+  .pc h2 { font-family: var(--head); font-size: 21px; line-height: 1.25; letter-spacing: 0.03em; color: var(--gold); }
+  .pc p { font-size: 16px; line-height: 1.55; color: var(--soft); flex-grow: 1; }
+  .pc span { margin-top: 8px; font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .fan { max-width: 720px; display: flex; flex-direction: column; gap: 14px; line-height: 1.7; scroll-margin-top: 16px; }
+  .fan h2 { font-family: var(--head); font-size: clamp(22px, 3vw, 28px); line-height: 1.25; letter-spacing: 0.04em; color: var(--gold); }
+  .fan .meta { font-size: 15px; color: var(--muted); }
+  .fan ul { padding-left: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .fan li::marker { color: var(--bronze); }
+</style>

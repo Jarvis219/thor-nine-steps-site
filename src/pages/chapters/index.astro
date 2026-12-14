@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import ChapterCard from '../../components/ChapterCard.astro';
+import { chapters } from '../../lib/game';
+---
+<Base
+  title="All 12 Chapters — THOR: NINE STEPS"
+  description="From Raven Bay to Ragnarök: the twelve chapters of THOR: NINE STEPS, with each chapter's story, boss, side tasks and the skill it teaches."
+  path="/chapters/"
+  active="chapters"
+  crumbs={[{ label: 'Chapters', path: '/chapters/' }]}
+  og="chapters"
+>
+  <div class="wrap body">
+    <header class="ph ph-c">
+      <h1>Twelve Chapters, Nine Realms</h1>
+      <p>Thor's road runs through twelve chapters, each a map of its own with a boss at the end of it. Play them in order; a chapter opens when the one before it is done.</p>
+    </header>
+    <ul class="grid">
+      {chapters.map((c, i) => <li><ChapterCard chapter={c} heading="h2" eager={i < 3} /></li>)}
+    </ul>
+    <section aria-labelledby="how-h" class="how">
+      <h2 id="how-h" class="h2c">How chapters work</h2>
+      <ul>
+        <li>Each chapter is one long map: fight through it, rest at rune stones, and take the Bifröst gate at its end to the boss's arena.</li>
+        <li>Every map has four side tasks: something to gather for the person who asks, people to dig out of the rubble, ancient tablets to read, and one kind of foe to hunt.</li>
+        <li>The story map (in the pause menu) shows each chapter's finished side tasks as a tally, such as 3/4.</li>
+        <li>A chapter you have reached can be played again from its start; what you finished stays finished.</li>
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .body { padding-top: 24px; padding-bottom: 112px; }
+  .ph { display: flex; flex-direction: column; gap: 16px; max-width: 720px; }
+  .ph h1 { font-family: var(--head); font-size: clamp(32px, 4vw, 48px); line-height: 1.15; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gold); }
+  .ph p { font-size: 20px; }
+  .grid { margin-top: 48px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 24px; }
+  .how { margin-top: 72px; padding: clamp(24px, 5vw, 36px) clamp(20px, 5vw, 40px); background: var(--bg-2); border: 1px solid var(--bronze); border-radius: 16px; box-shadow: inset 0 0 0 5px var(--bg-2), inset 0 0 0 6px rgba(242,194,122,0.25); }
+  .how h2 { margin-bottom: 20px; font-family: var(--head); font-size: 26px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+  .how ul { padding: 0 0 0 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); column-gap: 48px; row-gap: 14px; font-size: 17px; }
+</style>

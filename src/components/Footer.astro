@@ -1,0 +1,163 @@
+---
+import { Image } from 'astro:assets';
+import { asset } from '../lib/images';
+import { href } from '../lib/url';
+import { site } from '../config/site';
+import StoreBadges from './StoreBadges.astro';
+const cols = [
+  { title: 'Game', links: [['Chapters', '/chapters/'], ['Story', '/story/'], ['Guide', '/guide/'], ['News', '/news/']] },
+  { title: 'Help', links: [['Support', '/support/'], ['FAQ', '/support/#faq']] },
+  { title: 'Legal', links: [['Policies', '/policy/'], ['Privacy Policy', '/privacy/'], ['Terms of Service', '/terms/']] },
+];
+---
+<footer class="ft noprint">
+  <Image src={asset('chapters/ch12.jpg')} alt="" aria-hidden="true" class="fill ft-bg" width={960} quality={45} loading="lazy" />
+  <div class="shade ft-shade" aria-hidden="true"></div>
+  <div class="ft-orn" aria-hidden="true"><span></span><i></i><span></span></div>
+  <div class="wrap ft-in">
+    <div class="ft-brand">
+      <Image src={asset('logo.png')} alt={site.name} width={440} loading="lazy" class="ft-logo" />
+      <StoreBadges />
+    </div>
+    <nav aria-label="Footer" class="ft-nav">
+      {cols.map((c) => (
+        <div>
+          <h2>{c.title}</h2>
+          {c.links.map(([label, path]) => <a href={href(path)}>{label}</a>)}
+        </div>
+      ))}
+    </nav>
+  </div>
+  <div class="wrap ft-bar">
+    <span>© {site.copyrightYear} {site.developer}</span>
+  </div>
+</footer>
+
+<style>
+  .ft {
+    position: relative;
+    overflow: hidden;
+    background: #080d18;
+    border-top: 1px solid var(--bronze);
+  }
+  .ft-bg {
+    object-position: 50% 35%;
+    opacity: 0.28;
+    filter: saturate(0.8);
+  }
+  .ft-shade {
+    background: linear-gradient(180deg, rgba(8, 13, 24, 0.55) 0%, rgba(8, 13, 24, 0.85) 45%, #080d18 100%),
+      radial-gradient(ellipse at 50% 0%, rgba(127, 227, 255, 0.12) 0%, rgba(8, 13, 24, 0) 60%);
+  }
+  .ft-orn {
+    position: absolute;
+    left: 50%;
+    top: -1px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ft-orn span {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(242, 194, 122, 0), #f2c27a);
+  }
+  .ft-orn span:last-child {
+    background: linear-gradient(90deg, #f2c27a, rgba(242, 194, 122, 0));
+  }
+  .ft-orn i {
+    width: 12px;
+    height: 12px;
+    margin-top: -6px;
+    transform: rotate(45deg);
+    background: var(--bg);
+    border: 1px solid var(--gold);
+    box-shadow: 0 0 12px rgba(242, 194, 122, 0.5);
+  }
+  .ft-in {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    justify-content: space-between;
+    padding-top: 64px;
+    padding-bottom: 32px;
+  }
+  .ft-brand {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 340px;
+  }
+  .ft-logo {
+    display: block;
+    width: 220px;
+    height: auto;
+    filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.7));
+  }
+  .ft-brand :global(.badges) {
+    gap: 10px;
+  }
+  .ft-nav {
+    flex: 2 1 480px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+    gap: 32px;
+  }
+  .ft-nav div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 16px;
+  }
+  .ft-nav h2 {
+    margin-bottom: 4px;
+    font-family: var(--head);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .ft-nav a {
+    color: var(--soft);
+    text-decoration: none;
+  }
+  .ft-nav a:hover {
+    color: var(--cyan);
+    text-decoration: underline;
+  }
+  .ft-bar {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 20px;
+    padding-bottom: 32px;
+    border-top: 1px solid #2b2a2c;
+    font-size: 14px;
+    color: #bdb091;
+  }
+  @media (max-width: 900px) {
+    .ft-brand {
+      max-width: none;
+      align-items: center;
+      text-align: center;
+    }
+    .ft-brand :global(.badges) {
+      justify-content: center;
+    }
+    .ft-nav {
+      text-align: center;
+    }
+    .ft-nav div {
+      align-items: center;
+    }
+    .ft-bar {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+</style>

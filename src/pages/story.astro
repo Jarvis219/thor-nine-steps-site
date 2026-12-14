@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { asset } from '../lib/images';
+import { href } from '../lib/url';
+import { chapters, uniqueBosses, bossLines, chapterByNumber } from '../lib/game';
+
+const acts = [
+  { id: 'act-1', n: 'I', name: 'The storm', range: [1, 3] },
+  { id: 'act-2', n: 'II', name: 'Trials', range: [4, 6] },
+  { id: 'act-3', n: 'III', name: 'The dark', range: [7, 9] },
+  { id: 'act-4', n: 'IV', name: 'Ragnarök', range: [10, 12] },
+].map((a) => ({ ...a, chapters: chapters.filter((c) => c.number >= a.range[0] && c.number <= a.range[1]) }));
+---
+<Base
+  title="The Story — Thor, the Nine Realms and Ragnarök"
+  description="The story of THOR: NINE STEPS: how Thor wins and loses Mjölnir, who stands against him across the Nine Realms, and the nine steps at the end."
+  path="/story/"
+  active="story"
+  og="story"
+  ogImageAlt="The Story: Thor, the Nine Realms and Ragnarök. THOR: NINE STEPS."
+  crumbs={[{ label: 'Story', path: '/story/' }]}
+>
+  <header class="top">
+    <Pic src="splash.jpg" alt="Mjölnir stands on a rock under a bolt of lightning" widths={[800, 1400, 1920]} sizes="100vw" eager class="fill" position="50% 45%" />
+    <div class="shade top-shade" aria-hidden="true"></div>
+    <div class="wrap top-in">
+      <div class="orn" aria-hidden="true"><span></span></div>
+      <h1>The Story</h1>
+      <p class="spoiler"><b>Spoiler note.</b> This page tells the outline of the whole game.</p>
+    </div>
+  </header>
+
+  <div class="body">
+    {acts.map((a) => (
+      <section aria-labelledby={`${a.id}-h`} class="act">
+        <div class="col">
+          <p class="eyebrow">Chapters {a.range[0]}–{a.range[1]}</p>
+          <h2 id={`${a.id}-h`} class="h2">Act {a.n} — {a.name}</h2>
+        </div>
+        <ul class="wrap pics">
+          {a.chapters.map((c) => (
+            <li>
+              <a href={href(c.url)} class="card">
+                <Pic src={c.images.art} alt={`Painted art for chapter ${c.number}, ${c.title}`} widths={[480, 800]} sizes="(max-width: 700px) 100vw, 360px" />
+                <span><small>Chapter {c.number}</small><b>{c.title}</b></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="col text">
+          {a.chapters.map((c) => <p>{c.story}</p>)}
+        </div>
+      </section>
+    ))}
+
+    <section aria-labelledby="who-h" class="wrap who">
+      <h2 id="who-h" class="h2 h2c">Who is who</h2>
+      <ul class="people">
+        <li class="p">
+          <div class="p-img"><Image src={asset('thor.png')} alt="Thor, red-bearded, in furs" width={240} loading="lazy" /></div>
+          <div><h3>Thor</h3><p>Starts bare-handed, in a storm over Midgard.</p></div>
+        </li>
+        {uniqueBosses.map((b) => {
+          const c = chapterByNumber(b.chapter);
+          return (
+            <li class="p">
+              <div class="p-img"><Image src={asset(b.image)} alt={b.name} width={240} loading="lazy" /></div>
+              <div>
+                <h3>{b.name}</h3>
+                <p>{bossLines[b.chapter]}</p>
+                <a href={href(c.url)}>Chapter {c.number}: {c.title}</a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <h3 class="sub">The people who ask for help</h3>
+      <ul class="people givers">
+        {chapters.map((c) => {
+          const gather = c.sideTasks.find((t) => t.kind === 'gather');
+          return (
+            <li class="p">
+              <div class="p-img sm"><Image src={asset(c.images.giver)} alt={`Portrait of ${c.questGiver}`} loading="lazy" class="pixel" /></div>
+              <div>
+                <h4>{c.questGiver}</h4>
+                {gather && <p>Asks Thor for: {gather.name}.</p>}
+                <a href={href(c.url)}>Chapter {c.number}: {c.title}</a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section aria-labelledby="myths-h" class="col myths">
+      <h2 id="myths-h" class="h2">The myths behind the game</h2>
+      <p>THOR: NINE STEPS retells stories from the Norse myths: the forging of Mjölnir, the theft of the hammer by Thrym, the duel with Hrungnir, the contests in Útgarðr, the fishing for the Midgard Serpent, the death of Baldr, and Ragnarök, where Thor kills the serpent and walks nine steps before its venom takes him. The myths are old and belong to everyone; this telling, its designs and its art are original.</p>
+      <p><a href={href('/chapters/')} class="caps-link">See all twelve chapters →</a></p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .top { position: relative; min-height: 420px; display: flex; align-items: flex-end; overflow: hidden; border-top: 1px solid var(--bronze); border-bottom: 1px solid var(--bronze); }
+  .top-shade { background: linear-gradient(0deg, rgba(11,18,32,0.97) 0%, rgba(11,18,32,0.6) 45%, rgba(11,18,32,0.2) 100%); }
+  .top-in { position: relative; padding-top: clamp(72px, 12vw, 160px); padding-bottom: 48px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+  .top h1 { font-family: var(--head); font-size: clamp(36px, 6vw, 60px); line-height: 1.1; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); text-shadow: 0 2px 20px rgba(0,0,0,0.7); }
+  .spoiler { padding: 8px 18px; border-radius: 999px; background: rgba(6,10,20,0.8); border: 1px solid var(--line-2); font-size: 15px; color: var(--soft); }
+  .spoiler b { font-family: var(--head); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); margin-right: 6px; }
+  .body { padding: 72px 0 112px; display: flex; flex-direction: column; gap: 80px; }
+  .col { width: 100%; max-width: 768px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; gap: 12px; }
+  .act { display: flex; flex-direction: column; gap: 28px; }
+  .pics { padding-top: 0; padding-bottom: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; }
+  .pics a { position: relative; display: block; overflow: hidden; border: 1px solid var(--bronze); border-radius: 14px; color: var(--text); text-decoration: none; box-shadow: 0 14px 32px rgba(0,0,0,0.35); }
+  .pics :global(img) { width: 100%; aspect-ratio: 5 / 3; object-fit: cover; display: block; }
+  .pics span { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; padding: 36px 18px 14px; background: linear-gradient(0deg, rgba(6,10,20,0.95), rgba(6,10,20,0)); }
+  .pics small { font-family: var(--head); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); }
+  .pics b { font-family: var(--head); font-size: 18px; line-height: 1.25; color: var(--gold); }
+  .text { gap: 18px; font-size: 19px; line-height: 1.75; }
+  .who { display: flex; flex-direction: column; gap: 28px; }
+  .people { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 16px; }
+  .p { display: flex; align-items: center; gap: 18px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 14px; }
+  .p-img { width: 96px; height: 120px; flex-shrink: 0; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; border-radius: 48px 48px 10px 10px; border: 1px solid var(--line-2); background: radial-gradient(circle at 50% 30%, #2a3550, #0b1220 75%); }
+  .p-img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; }
+  .p-img.sm { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--bronze); background: var(--bg); }
+  .p-img.sm :global(img) { object-position: 50% 0; }
+  .p > div:last-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .p h3, .p h4 { font-family: var(--head); font-size: 18px; line-height: 1.25; letter-spacing: 0.03em; color: var(--gold); }
+  .p p { font-size: 16px; line-height: 1.5; color: var(--soft); }
+  .p a { font-size: 15px; }
+  .sub { margin-top: 20px; font-family: var(--head); font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .myths { gap: 18px; font-size: 19px; line-height: 1.75; }
+  @media (max-width: 900px) { .col:not(.text):not(.myths) { align-items: center; text-align: center; } .sub { text-align: center; } }
+</style>

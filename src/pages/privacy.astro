@@ -1,0 +1,28 @@
+---
+import LegalDoc, { type Section } from '../components/LegalDoc.astro';
+import { site } from '../config/site';
+import { contactHtml } from '../lib/contact';
+import { href } from '../lib/url';
+
+const sections: Section[] = [
+  { title: 'Who we are', html: `<p>${site.name} ("the Game") is made by ${site.developer} ("we", "us"). This policy covers the Game and this website. Contact: ${contactHtml()}</p>` },
+  { title: 'The short version', highlight: true, html: `<p>The Game does not collect, store on any server, sell or share personal information. It has no accounts, no advertising, no analytics and no tracking, and it works without an internet connection.</p><p>This website sets no cookies and has no forms or advertising. It uses Vercel Web Analytics to count page views in aggregate (see section 5).</p>` },
+  { title: 'What stays on your device', html: `<p>The Game saves your progress (chapter, items, upgrades and settings such as volume) in its own storage on your device. This data never leaves your device through the Game, and it is deleted when you uninstall the Game or choose "New game".</p>` },
+  { title: 'App stores and the engine', html: `<p>You download the Game through Apple's App Store or Google Play. Those stores may collect information under their own privacy policies (for example purchase records or crash reports you agree to share with the developer through the store). The Game is built with the Unity engine; see Unity's privacy policy at <a href="https://unity.com/legal/privacy-policy" rel="noopener">unity.com/legal/privacy-policy</a>.</p>` },
+  { title: 'This website', html: `<p>This website is hosted by Vercel and uses Vercel Web Analytics. It gives us aggregated page-view statistics: which pages are visited and how often, together with general information such as the referring site, the country, and the type of browser and device.</p><p>Vercel Web Analytics is cookieless. It sets no cookies on your device, does not follow you across other websites and uses no advertising identifiers. See Vercel's privacy policy at <a href="https://vercel.com/legal/privacy-policy" rel="noopener">vercel.com/legal/privacy-policy</a>.</p><p>The website has no accounts, no forms, no advertising and no other third-party scripts. Its fonts and pictures are served from the site itself.</p>` },
+  { title: 'If you write to us', html: `<p>If you e-mail support, we receive your e-mail address and whatever you include. We use it only to answer you, and we delete it when the matter is closed, at the latest after 12 months.</p>` },
+  { title: 'Children', html: `<p>The Game collects no personal information from anyone, including children under 13 (or the minimum age in your country).</p>` },
+  { title: 'Your rights', html: `<p>Because we hold no personal data from the Game, there is nothing to access, correct or delete on our side. For data held by an app store, contact that store. For support e-mails, write to us and we will delete them on request.</p>` },
+  { title: 'Changes', html: `<p>If the Game ever starts handling personal data, we will update this policy and the date above before that version is released.</p>` },
+  { title: 'Contact', html: `<p>${contactHtml()}</p>` },
+];
+---
+<LegalDoc
+  title="Privacy Policy"
+  metaTitle="Privacy Policy — THOR: NINE STEPS"
+  description="THOR: NINE STEPS collects no personal data: no accounts, no ads, no analytics in the game. Read the full privacy policy for the game and this website."
+  path="/privacy/"
+  sections={sections}
+>
+  See also: <a href={href('/terms/')}>Terms of Service</a> · <a href={href('/support/')}>Support</a> · <a href={href('/policy/')}>All policies</a>
+</LegalDoc>

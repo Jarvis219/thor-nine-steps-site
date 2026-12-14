@@ -1,0 +1,537 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import ChapterCard from '../components/ChapterCard.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import { asset } from '../lib/images';
+import { href } from '../lib/url';
+import { ogUrl } from '../lib/og-keys';
+import { site } from '../config/site';
+import { formatDate, isoDate } from '../lib/format';
+import { videoGameLd, webSiteLd } from '../lib/jsonld';
+import { chapters, uniqueBosses, bossLines, chapterByNumber, skills, skillIcon, totalFoes, bosses } from '../lib/game';
+
+const title = 'THOR: NINE STEPS — Norse Myth Action Game for Mobile';
+const description =
+  'Play Thor through twelve chapters of Norse myth: forge Mjölnir, fight giants and gods, and walk the last nine steps. A 2D action game for iOS and Android.';
+
+const heroWidths = [640, 960, 1440, 1920];
+const heroAvif = await getImage({ src: asset('hero.jpg'), widths: heroWidths, format: 'avif' });
+
+const stops = [
+  { n: 1, label: 'Raven Bay', alt: 'Raven Bay burning under the storm' },
+  { n: 2, label: 'Dwarf forges of Svartalfheim', alt: 'The dwarf forges of Svartalfheim' },
+  { n: 3, label: "Frost giants' halls", alt: "The frost giants' halls" },
+  { n: 8, label: 'The gate of Hel', alt: 'The road down to the gate of Hel' },
+  { n: 11, label: 'Burning bridge of Asgard', alt: 'The burning bridge of Asgard' },
+  { n: 12, label: 'The World Serpent', alt: 'The shore where the World Serpent waits' },
+].map((s) => ({ ...s, chapter: chapterByNumber(s.n) }));
+
+const bossList = uniqueBosses.map((b) => ({ ...b, ch: chapterByNumber(b.chapter), line: bossLines[b.chapter] }));
+const defaultBoss = 3;
+const bossCss = bossList
+  .map((b) => `.bs:has(#boss-${b.chapter}:checked) [data-b="${b.chapter}"]{display:flex}.bs:has(#boss-${b.chapter}:checked) img[data-b="${b.chapter}"]{display:block}`)
+  .join('');
+
+const gallery = [
+  ['screens/boss_thrym.jpg', 'Thor faces Thrym, King of the Frost Giants, among falling ice'],
+  ['screens/ch02_forge.jpg', 'Thor fights through the dwarf forge under the mountain'],
+  ['screens/boss_fenrir.jpg', 'Thor battles the wolf Fenrir in the snow'],
+  ['screens/ch05_citadel.jpg', 'Thor crosses the Citadel of Illusions in Útgarðr'],
+  ['screens/boss_loki.jpg', 'Thor fights Loki, Weaver of Illusions'],
+  ['screens/story_map.jpg', "The story map with each chapter's side-task tally"],
+];
+const galleryFull = await Promise.all(
+  gallery.map(async ([src]) => (await getImage({ src: asset(src), format: 'webp', quality: 82 })).src),
+);
+
+const posts = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+
+const steps = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+const stats = [
+  [chapters.length, 'Chapters'],
+  [bosses.length, 'Boss arenas'],
+  [skills.length, 'Thunder skills'],
+  [totalFoes, 'Named foes'],
+];
+const comingNote = site.releaseDate ? `Coming ${formatDate(site.releaseDate)} to iOS and Android.` : 'Coming soon to iOS and Android.';
+const storesLive = site.appStoreUrl && site.googlePlayUrl;
+---
+<Base
+  title={title}
+  description={description}
+  path="/"
+  active="game"
+  jsonLd={[videoGameLd(description, ogUrl('home')), webSiteLd()]}
+  preload={{ srcset: heroAvif.srcSet.attribute, sizes: '100vw', type: 'image/avif' }}
+>
+  <!-- HERO -->
+  <section aria-label="Intro" class="hero">
+    <Pic src="hero.jpg" alt="Thor raises Mjölnir into the lightning on a cliff above a stormy fjord" widths={heroWidths} sizes="100vw" eager class="fill hero-img" />
+    <div class="shade hero-shade" aria-hidden="true"></div>
+    <div class="hero-fade" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div class="hero-col">
+        <Image src={asset('logo.png')} alt={site.name} widths={[480, 960]} sizes="(max-width: 600px) 300px, 480px" loading="eager" class="hero-logo" />
+        <h1>Nine steps. One god. The end of the world.</h1>
+        <p class="hero-p">Fight through twelve chapters of Norse myth as Thor — forge Mjölnir, outwit giants and gods, and walk the last nine steps to face the Midgard Serpent.</p>
+        <div id="get"><StoreBadges size="lg" /></div>
+        {!storesLive && <p class="hero-note">{comingNote}</p>}
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" aria-labelledby="story-h" class="story">
+    <Pic src="splash.jpg" alt="" decorative widths={[800, 1400]} sizes="(max-width: 768px) 100vw, 72vw" class="story-img" position="50% 40%" />
+    <div class="shade story-shade" aria-hidden="true"></div>
+    <div class="wrap story-in">
+      <div class="story-col">
+        <div class="orn" aria-hidden="true"><span></span></div>
+        <h2 id="story-h" class="story-h">The story</h2>
+        <p><span class="dropcap">A</span> storm with cold, strange lightning falls on Midgard. Monsters pour down from the mountains, and the fjord village of Raven Bay burns. Thor answers the call, bare-handed: his hammer has not even been forged yet.</p>
+        <p>From the dwarf forges of Svartalfheim to the frost giants' halls, the gate of Hel and the burning bridge of Asgard, every realm is breaking. At the end of the road waits the World Serpent, and nine final steps that every god knows by heart.</p>
+      </div>
+      <div class="road-wrap">
+        <div class="road" aria-hidden="true"></div>
+        <ol aria-label="Thor's road" class="stops">
+          {stops.map((s) => (
+            <li>
+              <a href={href(s.chapter.url)}>
+                <span class="stop-ring">
+                  <Image src={asset(s.chapter.images.art)} alt={s.alt} width={208} height={208} fit="cover" loading="lazy" />
+                  <span class="stop-n"><span class="sr-only">Chapter </span>{s.n}</span>
+                </span>
+                <span class="stop-label">{s.label}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <a href={href('/story/')} class="caps-link story-link">Read the whole story →</a>
+    </div>
+  </section>
+
+  <!-- CHAPTERS -->
+  <section aria-labelledby="ch-h" class="chs">
+    <div class="wrap sechead">
+      <div>
+        <p class="eyebrow">From Raven Bay to Ragnarök</p>
+        <h2 id="ch-h" class="h2">Twelve chapters, Nine Realms</h2>
+      </div>
+      <a href={href('/chapters/')} class="caps-link">All chapters →</a>
+    </div>
+    <div class="row" role="region" aria-label="Chapters, scroll sideways" tabindex="0">
+      <ul>
+        {chapters.map((c) => <li><ChapterCard chapter={c} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- BOSSES -->
+  <section aria-labelledby="boss-h" class="bs">
+    {bossList.map((b) => (
+      <Pic src={b.ch.images.art} alt="" decorative widths={[1200]} sizes="100vw" class="fill bs-bg" data-b={b.chapter} />
+    ))}
+    <div class="shade bs-shade" aria-hidden="true"></div>
+    <div class="wrap bs-in">
+      <div class="bs-head">
+        <span aria-hidden="true"></span>
+        <h2 id="boss-h">Gods and giants · {bossList.length} bosses</h2>
+      </div>
+      {bossList.map((b) => (
+        <div class="bs-panel" data-b={b.chapter}>
+          <div class="bs-txt">
+            <p class="bs-ch">Chapter {b.chapter} · {b.ch.title}</p>
+            <h3>{b.name}</h3>
+            <div class="orn solid wide" aria-hidden="true"><span></span></div>
+            <p class="bs-line">{b.line}</p>
+            <a href={href(b.ch.url)} class="pill bs-go">See the chapter →<span class="sr-only">: {b.ch.title}</span></a>
+          </div>
+          <div class="bs-stage">
+            <div class="bs-halo" aria-hidden="true"></div>
+            <div class="bs-floor" aria-hidden="true"></div>
+            <Image src={asset(b.image)} alt={`${b.name}, boss of chapter ${b.chapter}`} width={400} loading="lazy" />
+          </div>
+        </div>
+      ))}
+      <fieldset class="bs-thumbs">
+        <legend class="sr-only">Choose a boss</legend>
+        {bossList.map((b) => (
+          <>
+            <input type="radio" name="boss" id={`boss-${b.chapter}`} class="sr-only" checked={b.chapter === defaultBoss} />
+            <label for={`boss-${b.chapter}`}>
+              <Image src={asset(b.image)} alt="" width={164} loading="lazy" />
+              <span class="sr-only">{b.name}, chapter </span><span class="bs-num">{b.chapter}</span>
+            </label>
+          </>
+        ))}
+      </fieldset>
+    </div>
+    <style is:inline set:html={bossCss}></style>
+  </section>
+
+  <!-- FEATURES -->
+  <section aria-labelledby="feat-h" class="feat">
+    <div class="wrap">
+      <h2 id="feat-h" class="h2 tc">Features</h2>
+      <div class="bento">
+        <article class="s2">
+          <div class="duo">
+            <figure><Pic src="skills/chain-lightning_hammer_art.png" alt="Thor strikes a line of draugr with Chain Lightning from Mjölnir" widths={[480]} sizes="(max-width: 600px) 50vw, 360px" class="duo-img" /><figcaption class="tag gold">With the hammer</figcaption></figure>
+            <figure><Pic src="skills/chain-lightning_fist_art.png" alt="Thor casts the same Chain Lightning bare-handed" widths={[480]} sizes="(max-width: 600px) 50vw, 360px" class="duo-img" /><figcaption class="tag gold">Bare-handed</figcaption></figure>
+          </div>
+          <div class="ft-txt"><h3>Hammer or fists</h3><p>Throw Mjölnir and call it back, or fight bare-handed — every skill has both forms.</p></div>
+        </article>
+        <article class="r2">
+          <div class="icons-wrap">
+            <ul class="icons">
+              {skills.map((s) => (
+                <li><Image src={asset(skillIcon(s))} alt="" width={144} height={144} loading="lazy" /><span>{s.name}</span></li>
+              ))}
+            </ul>
+          </div>
+          <div class="ft-txt"><h3>Nine thunder skills</h3><p>Chain Lightning, Thunder Dash, Storm Anchor, God of Thunder… each trained up to an awakened third rank.</p></div>
+        </article>
+        <article>
+          <Pic src="screens/boss_devourer_of_light.jpg" alt="Thor fights the Devourer of Light under an eclipsed sun" widths={[480, 800]} sizes="(max-width: 600px) 100vw, 360px" class="ft-img" />
+          <div class="ft-txt"><h3>Twelve boss arenas</h3><p>Every boss fights on ground of its own, with falling ice, lava vents, lightning and venom.</p></div>
+        </article>
+        <article>
+          <Pic src="screens/story_map.jpg" alt="The story map, showing each chapter and its side-task tally" widths={[480, 800]} sizes="(max-width: 600px) 100vw, 360px" class="ft-img" />
+          <div class="ft-txt"><h3>Replay any chapter</h3><p>Finished chapters stay open on the story map; go back for the side tasks you missed.</p></div>
+        </article>
+        <article>
+          <Pic src="screens/boss_thrym.jpg" alt="The on-screen stick and skill buttons during the Thrym fight" widths={[480, 800]} sizes="(max-width: 600px) 100vw, 360px" class="ft-img" position="100% 100%" />
+          <div class="ft-txt"><h3>Made for touch</h3><p>Landscape controls built for thumbs, with auto-targeting, and gamepad support.</p></div>
+        </article>
+        <article>
+          <Pic src="title_screen.jpg" alt="The title screen: Thor rests a hand on a glowing rune stone" widths={[480, 800]} sizes="(max-width: 600px) 100vw, 360px" class="ft-img" position="60% 40%" />
+          <div class="ft-txt"><h3>Play offline</h3><p>No account, no ads, no data collected. Your progress stays on your device.</p></div>
+        </article>
+        <article class="g">
+          <div class="collage">
+            <Image src={asset('chapters/ch01.jpg')} alt="Raven Bay, a fjord village under a storm" width={400} height={640} fit="cover" loading="lazy" />
+            <Image src={asset('chapters/ch05.jpg')} alt="The citadel of Útgarðr" width={400} height={640} fit="cover" loading="lazy" />
+            <Image src={asset('chapters/ch10.jpg')} alt="The burning realm of Muspelheim" width={400} height={640} fit="cover" loading="lazy" />
+          </div>
+          <div class="ft-txt"><h3>Hand-painted Norse world</h3><p>Fjords, forges, frozen halls and burning skies, painted layer by layer.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section aria-labelledby="gal-h" class="wrap gal">
+    <h2 id="gal-h" class="h2 tc">Gallery</h2>
+    <ul>
+      {gallery.map(([src, alt], i) => (
+        <li><a href={galleryFull[i]} aria-label={`Open the full-size screenshot: ${alt}`}><Pic src={src} alt={alt} widths={[480, 800]} sizes="(max-width: 700px) 100vw, 360px" /></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" aria-labelledby="news-h" class="news">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 id="news-h" class="h2">Latest news</h2>
+        <a href={href('/news/')} class="caps-link">All news →</a>
+      </div>
+      <div class="news-grid">
+        {posts.map((p) => (
+          <a href={href(`/news/${p.id}/`)} class="nc card">
+            <div class="nc-img">
+              <Pic src={p.data.image} alt={p.data.imageAlt} widths={[480, 800]} sizes="(max-width: 700px) 100vw, 540px" position={p.data.imagePosition} />
+              <span class="tag">{p.data.tags[0]}</span>
+            </div>
+            <div class="nc-txt">
+              <time datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.description}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section id="learn" aria-labelledby="learn-h" class="learn">
+    <div class="wrap">
+      <div class="learn-head cc-center">
+        <div class="orn" aria-hidden="true"><span></span></div>
+        <h2 id="learn-h" class="h2">Learn the game</h2>
+      </div>
+      <div class="learn-grid">
+        <a href={href('/guide/getting-started/')} class="lc card">
+          <div class="lc-img"><Pic src="title_screen.jpg" alt="Thor rests a hand on a glowing rune stone" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 360px" position="60% 35%" /><div aria-hidden="true"></div></div>
+          <div class="lc-medal" aria-hidden="true"><div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2C27A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V5l5-2 5 2v16z"></path><path d="M12 7v10M12 9l-3 3M12 9l3 3"></path></svg></div></div>
+          <div class="lc-txt"><span class="lc-k">Guide</span><h3>Getting Started</h3><p>Maps, rune stones, the hammer, skills, silver and the story map.</p><span class="lc-go">Read the guide →</span></div>
+        </a>
+        <a href={href('/guide/skills/')} class="lc card">
+          <div class="lc-img"><Pic src="skills/chain-lightning_hammer_art.png" alt="Thor sends Chain Lightning through a line of draugr" widths={[480]} sizes="360px" position="30% 50%" /><div aria-hidden="true"></div></div>
+          <div class="lc-medal" aria-hidden="true"><div><Image src={asset('skills/god-of-thunder_hammer_icon.png')} alt="" width={124} height={124} loading="lazy" /></div></div>
+          <div class="lc-txt"><span class="lc-k">Guide</span><h3>The Nine Thunder Skills</h3><p>What each skill does with the hammer and bare-handed, and which chapter teaches it.</p><span class="lc-go">See all skills →</span></div>
+        </a>
+        <a href={href('/chapters/')} class="lc card">
+          <div class="lc-img"><Pic src="chapters/ch06.jpg" alt="The open sea where Thor fishes for the World Serpent" widths={[600, 1200]} sizes="(max-width: 700px) 100vw, 520px" position="45% 50%" /><div aria-hidden="true"></div></div>
+          <div class="lc-medal" aria-hidden="true"><div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2C27A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg></div></div>
+          <div class="lc-txt"><span class="lc-k">Chapters</span><h3>All 12 Chapters</h3><p>Each chapter's story, boss, side tasks and the skill it teaches.</p><span class="lc-go">Browse chapters →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section aria-labelledby="cta-h" class="cta">
+    <Pic src="chapters/ch12.jpg" alt="" decorative widths={[1200]} sizes="100vw" class="fill cta-bg" />
+    <Image src={asset('bosses/jormungandr.png')} alt="" aria-hidden="true" width={400} loading="lazy" class="cta-serpent" />
+    <div class="shade cta-shade" aria-hidden="true"></div>
+    <div class="wrap cta-in">
+      <div class="cta-col cc-center">
+        <p class="cta-k">Chapter 12 · {chapterByNumber(12).title}</p>
+        <Image src={asset('logo.png')} alt={site.name} widths={[400, 800]} sizes="400px" loading="lazy" class="cta-logo" />
+        <h2 id="cta-h">Answer the storm.</h2>
+        <dl class="stats">
+          {stats.map(([n, label]) => <div><dt>{label}</dt><dd>{n}</dd></div>)}
+        </dl>
+        <StoreBadges size="lg" />
+        <p class="cta-help">Need help? Visit <a href={href('/support/')}>Support</a> or read the <a href={href('/support/#faq')}>FAQ</a>.</p>
+      </div>
+      <div class="stair" aria-hidden="true">
+        <div class="stair-glow"></div>
+        {steps.map((s, i) => <div class="step" style={`height:${(i + 1) * 18}px`}>{s}</div>)}
+        <div class="stair-top">
+          <Image src={asset('thor.png')} alt="" width={460} loading="lazy" class="stair-thor" />
+          <div class="step last">IX</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tc { text-align: left; }
+  .sechead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .sechead > div { display: flex; flex-direction: column; gap: 12px; }
+
+  /* Hero */
+  .hero { position: relative; min-height: 720px; display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--bronze); }
+  .hero :global(.hero-img) { object-position: 70% 30%; }
+  .hero-shade { background: linear-gradient(90deg, rgba(11,18,32,0.96) 0%, rgba(11,18,32,0.85) 34%, rgba(11,18,32,0.2) 62%, rgba(11,18,32,0) 80%); }
+  .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(0deg, #0b1220, rgba(11,18,32,0)); }
+  .hero-in { position: relative; padding-top: max(96px, calc(560px - 70vw)); padding-bottom: clamp(56px, 9vw, 112px); }
+  .hero-col { max-width: 540px; display: flex; flex-direction: column; gap: 24px; }
+  .hero :global(.hero-logo) { width: 100%; max-width: 480px; height: auto; display: block; }
+  .hero h1 { font-family: var(--head); font-weight: 700; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold); }
+  .hero-p { font-size: 20px; max-width: 500px; }
+  #get { margin-top: 8px; scroll-margin-top: 120px; }
+  .hero-note { font-size: 15px; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* Story */
+  .story { position: relative; overflow: hidden; background: var(--bg); }
+  .story :global(.story-img) { position: absolute; top: 0; right: 0; width: 72%; height: 100%; object-fit: cover; }
+  .story-shade { background: linear-gradient(90deg, #0b1220 0%, #0b1220 30%, rgba(11,18,32,0.75) 48%, rgba(11,18,32,0.15) 72%, rgba(11,18,32,0.45) 100%), linear-gradient(0deg, #0b1220 0%, rgba(11,18,32,0.85) 30%, rgba(11,18,32,0) 55%), linear-gradient(180deg, #0b1220 0%, rgba(11,18,32,0) 14%); }
+  .story-in { position: relative; padding-top: clamp(56px, 9vw, 120px); padding-bottom: 96px; }
+  .story-col { max-width: 560px; display: flex; flex-direction: column; gap: 20px; }
+  .story-col p { font-size: 19px; }
+  .story-h { font-family: var(--head); font-size: clamp(30px, 6.5vw, 40px); line-height: 1.15; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+  .dropcap { float: left; margin: 6px 10px 0 0; font-family: var(--head); font-size: 64px; line-height: 0.85; font-weight: 700; color: var(--gold); }
+  .road-wrap { margin-top: 72px; position: relative; }
+  .road { position: absolute; left: 6%; right: 6%; top: 54px; height: 2px; background: linear-gradient(90deg, rgba(184,135,74,0) 0%, #b8874a 8%, #f2c27a 50%, #7fe3ff 92%, rgba(127,227,255,0) 100%); box-shadow: 0 0 12px rgba(242,194,122,0.4); }
+  .stops { position: relative; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 12px; }
+  .stops a { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; color: var(--text); text-decoration: none; }
+  .stops a:hover { color: var(--cyan); }
+  .stop-ring { position: relative; width: 104px; height: 104px; border-radius: 50%; padding: 3px; background: linear-gradient(160deg, #f2c27a, #8a5e2c); box-shadow: 0 0 0 6px var(--bg), 0 10px 24px rgba(0,0,0,0.6); }
+  .stop-ring :global(img) { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .stop-n { position: absolute; right: -4px; bottom: -4px; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; background: var(--bg); border: 1px solid var(--bronze); display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 12px; font-weight: 700; color: var(--gold); }
+  .stop-label { max-width: 150px; font-family: var(--head); font-size: 14px; font-weight: 700; line-height: 1.3; letter-spacing: 0.03em; }
+  .story-link { margin-top: 40px; }
+
+  /* Chapters row */
+  .chs { background: radial-gradient(ellipse at 50% 0%, #1f2b45 0%, #141c2e 55%, #0b1220 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(56px, 9vw, 96px) 0 64px; }
+  .row { margin-top: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(24px, calc((100vw - 1120px) / 2 + 24px)); scrollbar-color: #b8874a #141c2e; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 64px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 64px), transparent 100%); }
+  .row ul { display: flex; gap: 24px; width: max-content; margin: 0; padding: 32px max(24px, calc((100vw - 1120px) / 2 + 24px)) 40px; list-style: none; }
+  .row li { flex: 0 0 300px; width: 300px; scroll-snap-align: start; }
+
+  /* Bosses */
+  .bs { position: relative; overflow: hidden; background: var(--ink); border-bottom: 1px solid var(--bronze); }
+  .bs :global(.bs-bg) { opacity: 0.42; display: none; }
+  .bs-shade { background: linear-gradient(90deg, #060a14 0%, rgba(6,10,20,0.82) 38%, rgba(6,10,20,0.35) 70%, rgba(6,10,20,0.75) 100%), linear-gradient(0deg, #060a14 0%, rgba(6,10,20,0) 45%, rgba(6,10,20,0) 75%, #060a14 100%); }
+  .bs-in { position: relative; padding-top: clamp(56px, 9vw, 96px); padding-bottom: 72px; }
+  .bs-head { display: flex; align-items: center; gap: 14px; }
+  .bs-head span { width: 40px; height: 1px; background: var(--bronze); }
+  .bs-head h2 { font-family: var(--head); font-size: 16px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+  .bs-panel { display: none; flex-wrap: wrap-reverse; align-items: center; gap: 24px; }
+  .bs-txt { min-width: 0; max-width: 100%; flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; padding: 24px 0; }
+  .bs-ch { font-family: var(--head); font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); }
+  .bs-txt h3 { font-family: var(--head); font-size: clamp(36px, 4.4vw, 60px); line-height: 1.05; letter-spacing: 0.03em; text-transform: uppercase; color: var(--pale); text-shadow: 0 2px 24px rgba(0,0,0,0.6); overflow-wrap: break-word; }
+  .bs-line { max-width: 460px; font-size: 24px; line-height: 1.45; font-style: italic; }
+  .bs-go { align-self: flex-start; margin-top: 8px; }
+  .bs-stage { flex: 1 1 380px; position: relative; display: flex; justify-content: center; align-items: flex-end; height: 500px; }
+  .bs-halo { position: absolute; left: 50%; bottom: 30px; width: 420px; max-width: 100%; height: 420px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(242,194,122,0.3) 0%, rgba(127,227,255,0.1) 45%, rgba(6,10,20,0) 70%); }
+  .bs-floor { position: absolute; left: 50%; bottom: 8px; width: 340px; max-width: 100%; height: 40px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.7), rgba(0,0,0,0) 70%); }
+  .bs-stage :global(img) { position: relative; height: 480px; width: 100%; max-width: 440px; object-fit: contain; object-position: bottom; display: block; filter: drop-shadow(0 12px 32px rgba(0,0,0,0.65)); }
+  .bs-thumbs { margin: 32px 0 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .bs-thumbs label { position: relative; display: block; width: 82px; height: 108px; overflow: hidden; cursor: pointer; border-radius: 41px 41px 10px 10px; border: 1px solid var(--line-2); background: radial-gradient(circle at 50% 30%, #2a3550, #0b1220 75%); transition: transform 0.2s ease; }
+  .bs-thumbs label :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; filter: brightness(0.6) saturate(0.7); }
+  .bs-num { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 0; text-align: center; background: rgba(6,10,20,0.85); font-family: var(--head); font-size: 12px; font-weight: 700; color: var(--gold); }
+  .bs-thumbs input:checked + label { border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(242,194,122,0.25), 0 8px 24px rgba(242,194,122,0.25); transform: translateY(-6px); }
+  .bs-thumbs input:checked + label :global(img) { filter: none; }
+  .bs-thumbs input:focus-visible + label { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  /* Features */
+  .feat { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(56px, 9vw, 104px) 0; }
+  .feat .h2 { margin-bottom: 40px; }
+  .bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .bento article { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--bronze); border-radius: 16px; overflow: hidden; }
+  .s2 { grid-column: span 2; }
+  .r2 { grid-row: span 2; }
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--bg-3); border-bottom: 1px solid var(--line-2); }
+  .duo figure { position: relative; }
+  .duo :global(.duo-img) { width: 100%; aspect-ratio: 480 / 226; object-fit: cover; display: block; }
+  .duo figcaption { position: absolute; left: 12px; bottom: 10px; padding: 3px 10px; letter-spacing: 0.08em; white-space: nowrap; }
+  .ft-txt { display: flex; flex-direction: column; gap: 8px; padding: 20px 24px 24px; }
+  .ft-txt h3 { font-family: var(--head); font-size: 20px; letter-spacing: 0.03em; color: var(--gold); }
+  .ft-txt p { font-size: 16px; line-height: 1.55; }
+  .bento :global(.ft-img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--line-2); }
+  .icons-wrap { flex-grow: 1; display: flex; align-items: center; justify-content: center; padding: 32px 20px; background: radial-gradient(circle at 50% 50%, rgba(127,227,255,0.14), rgba(26,34,53,0) 70%), var(--bg-3); border-bottom: 1px solid var(--line-2); }
+  .icons { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; }
+  .icons li { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 84px; }
+  .icons :global(img) { width: 72px; height: 72px; display: block; filter: drop-shadow(0 0 10px rgba(127,227,255,0.25)); }
+  .icons span { font-size: 12px; line-height: 1.25; text-align: center; color: var(--soft); }
+  .collage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line-2); }
+  .collage :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+
+  /* Gallery */
+  .gal { padding-top: clamp(56px, 9vw, 104px); padding-bottom: clamp(56px, 9vw, 104px); }
+  .gal .h2 { margin-bottom: 32px; }
+  .gal ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+  .gal a { display: block; border-radius: 10px; }
+  .gal :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 10px; border: 1px solid var(--line-2); transition: border-color 0.2s ease; }
+  .gal a:hover :global(img) { border-color: var(--gold); }
+
+  /* News */
+  .news { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(56px, 9vw, 96px) 0; }
+  .news .sechead { margin-bottom: 32px; }
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px; }
+  .nc { display: flex; flex-direction: column; overflow: hidden; background: var(--panel); border: 1px solid var(--bronze); border-radius: 14px; color: var(--text); text-decoration: none; box-shadow: 0 14px 32px rgba(0,0,0,0.35); }
+  .nc-img { position: relative; }
+  .nc-img :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .nc-img .tag { position: absolute; left: 16px; top: 16px; padding: 4px 12px; }
+  .nc-txt { display: flex; flex-direction: column; gap: 10px; padding: 24px 28px 28px; }
+  .nc-txt time { font-size: 14px; letter-spacing: 0.06em; color: var(--muted); }
+  .nc-txt h3 { font-family: var(--head); font-size: 22px; font-weight: 700; line-height: 1.3; color: var(--gold); }
+  .nc-txt p { font-size: 16px; line-height: 1.55; }
+
+  /* Learn */
+  .learn { background: radial-gradient(ellipse at 50% 0%, #1a2440 0%, #0b1220 65%); border-bottom: 1px solid var(--line); padding: clamp(56px, 9vw, 104px) 0; }
+  .learn-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+  .learn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; }
+  .lc { position: relative; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(180deg, #1a2235, #121a2c); border: 1px solid var(--bronze); border-radius: 16px; color: var(--text); text-decoration: none; box-shadow: 0 18px 40px rgba(0,0,0,0.4), inset 0 0 0 4px rgba(11,18,32,0.5), inset 0 0 0 5px rgba(242,194,122,0.22); }
+  .lc-img { position: relative; height: 210px; }
+  .lc-img :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lc-img div { position: absolute; inset: 0; background: linear-gradient(0deg, #1a2235 0%, rgba(26,34,53,0.2) 55%, rgba(26,34,53,0) 100%); }
+  .lc-medal { position: absolute; left: 24px; top: 174px; width: 68px; height: 68px; border-radius: 50%; padding: 3px; background: linear-gradient(160deg, #f2c27a, #8a5e2c); box-shadow: 0 0 0 5px #1a2235, 0 0 24px rgba(127,227,255,0.25); }
+  .lc-medal div { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #24314f, #0b1220); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .lc-medal :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lc-txt { display: flex; flex-direction: column; gap: 8px; padding: 46px 26px 26px; flex-grow: 1; }
+  .lc-k { font-family: var(--head); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); }
+  .lc-txt h3 { font-family: var(--head); font-size: 23px; font-weight: 700; line-height: 1.2; color: var(--gold); }
+  .lc-txt p { font-size: 16px; line-height: 1.55; flex-grow: 1; }
+  .lc-go { margin-top: 10px; padding-top: 14px; border-top: 1px solid rgba(184,135,74,0.45); font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+
+  /* Final CTA */
+  .cta { position: relative; overflow: hidden; border-top: 1px solid var(--bronze); background: var(--ink); }
+  .cta :global(.cta-bg) { opacity: 0.5; }
+  .cta :global(.cta-serpent) { position: absolute; right: -60px; top: -20px; height: 115%; width: auto; max-width: none; opacity: 0.35; filter: brightness(0.7) saturate(0.8); }
+  .cta-shade { background: linear-gradient(90deg, #060a14 0%, rgba(6,10,20,0.88) 40%, rgba(6,10,20,0.35) 75%, rgba(6,10,20,0.6) 100%), linear-gradient(0deg, #060a14 0%, rgba(6,10,20,0) 30%); }
+  .cta-in { position: relative; padding-top: clamp(56px, 9vw, 96px); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px; }
+  .cta-col { min-width: 0; max-width: 100%; flex: 1 1 320px; display: flex; flex-direction: column; gap: 22px; padding-bottom: clamp(24px, 6vw, 96px); }
+  .cta-k { font-family: var(--head); font-size: 15px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); }
+  .cta :global(.cta-logo) { width: 100%; max-width: 400px; height: auto; display: block; }
+  .cta h2 { font-family: var(--head); font-size: clamp(36px, 4vw, 52px); line-height: 1.1; letter-spacing: 0.05em; text-transform: uppercase; color: var(--pale); text-shadow: 0 2px 20px rgba(0,0,0,0.6); }
+  .stats { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr)); gap: 8px; max-width: 520px; }
+  .stats div { display: flex; flex-direction: column-reverse; gap: 2px; padding: 12px 18px; border-left: 1px solid var(--bronze); }
+  .stats dd { margin: 0; font-family: var(--head); font-size: 34px; font-weight: 700; line-height: 1.1; color: var(--gold); }
+  .stats dt { font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+  .cta-help { font-size: 16px; color: var(--soft); }
+  .stair { flex: 0 1 auto; margin: 0 auto; position: relative; display: flex; align-items: flex-end; }
+  .stair-glow { position: absolute; right: 20px; bottom: 140px; width: 380px; max-width: 100%; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(127,227,255,0.22), rgba(242,194,122,0.1) 45%, rgba(6,10,20,0) 70%); }
+  .step { position: relative; width: 34px; display: flex; justify-content: center; padding-top: 6px; background: linear-gradient(180deg, #2a3248, #10172a); border-top: 2px solid #c99a5b; box-shadow: 0 -8px 16px rgba(127,227,255,0.16); font-family: var(--head); font-size: 11px; font-weight: 700; color: var(--muted); }
+  .stair-top { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .stair :global(.stair-thor) { width: 230px; height: auto; display: block; margin-bottom: -6px; filter: drop-shadow(0 10px 24px rgba(0,0,0,0.7)); }
+  .step.last { width: 190px; height: 168px; padding-top: 8px; border-top-color: var(--gold); box-shadow: 0 -10px 24px rgba(127,227,255,0.3); font-size: 13px; color: var(--gold); }
+
+  @media (max-width: 900px) {
+    .tc { text-align: center; }
+    .sechead { flex-direction: column; align-items: center; text-align: center; }
+    .sechead > div { align-items: center; }
+    .bs-head { justify-content: center; }
+    .bs-txt, .cc-center { align-items: center; text-align: center; }
+    .bs-go { align-self: center; }
+    .cta-col :global(.badges) { justify-content: center; }
+    .stats { width: 100%; margin: 0 auto; }
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .r2 { grid-row: auto; grid-column: span 2; }
+    .g { grid-column: span 2; }
+    .collage { aspect-ratio: 21 / 8; }
+    .icons { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px 6px; }
+    .icons li { width: auto; }
+    .icons :global(img) { width: 56px; height: 56px; }
+    .story-in { text-align: center; }
+    .story-col { margin: 0 auto; align-items: center; max-width: 600px; }
+    .dropcap { float: none; display: inline; font: inherit; margin: 0; color: inherit; }
+    .story :global(.story-img) { object-position: 50% 30% !important; }
+    .stops { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 36px; }
+  }
+  @media (max-width: 768px) {
+    .hero-shade, .story-shade { background: linear-gradient(0deg, #0b1220 0%, rgba(11,18,32,0.9) 45%, rgba(11,18,32,0.55) 100%); }
+    .hero { min-height: 0; }
+    .hero :global(.hero-img) { object-position: 68% 20%; }
+    .story :global(.story-img) { width: 100%; opacity: 0.5; }
+    .road { display: none; }
+    .bs-stage { height: 380px; }
+    .bs-stage :global(img) { height: 360px; }
+    .bs-thumbs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 8px 4px 12px; }
+    .bs-thumbs label { flex: 0 0 auto; }
+  }
+  @media (min-width: 601px) and (max-width: 900px) {
+    .hero-shade { background: linear-gradient(0deg, #0b1220 0%, rgba(11,18,32,0.92) 38%, rgba(11,18,32,0.35) 70%, rgba(11,18,32,0.1) 100%); }
+    .hero :global(.hero-img) { object-position: 70% 18%; }
+    .hero { min-height: 0; }
+    .hero-in { padding: 420px 48px 88px; }
+    .hero-col { max-width: 600px; margin: 0 auto; align-items: center; text-align: center; gap: 22px; }
+    .hero :global(.hero-logo) { max-width: 420px; }
+    .hero h1 { font-size: 34px; line-height: 1.25; }
+    .hero-p { max-width: 560px; font-size: 19px; }
+    .hero-col :global(.badges) { justify-content: center; }
+  }
+  @media (max-width: 600px) {
+    .bento { grid-template-columns: minmax(0, 1fr); }
+    .s2, .r2, .g { grid-column: auto; }
+    .collage { aspect-ratio: 16 / 9; }
+    .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; }
+    .icons :global(img) { width: 64px; height: 64px; }
+    .hero-in { padding: max(96px, calc(640px - 70vw)) 20px 72px; }
+    .hero-col { gap: 20px; align-items: center; text-align: center; }
+    .hero :global(.hero-logo) { max-width: 300px; }
+    .hero h1 { font-size: 24px; line-height: 1.35; letter-spacing: 0.05em; max-width: 320px; }
+    .hero-p { font-size: 17px; line-height: 1.65; color: var(--soft); }
+    #get { width: 100%; margin-top: 4px; }
+    .hero-col :global(.badges), .cta-col :global(.badges) { width: 100%; flex-direction: column; align-items: stretch; gap: 12px; }
+    .hero-col :global(.badge), .cta-col :global(.badge) { width: 100%; align-items: center; }
+    .step { width: 20px; font-size: 9px; }
+    .step.last { width: 128px; height: 120px; }
+    .stair :global(.stair-thor) { width: 150px; }
+    .row li { flex-basis: 280px; width: 280px; }
+    .duo figcaption { left: 6px; bottom: 6px; padding: 2px 7px; font-size: 9px; letter-spacing: 0.04em; }
+    .cta-k { letter-spacing: 0.12em; font-size: 13px; }
+  }
+  @media (max-width: 420px) {
+    .stops { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

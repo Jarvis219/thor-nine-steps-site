@@ -1,0 +1,83 @@
+/**
+ * Typed access to src/data/content.json (exported from the game by tools/export_web.py).
+ * Everything shown about chapters, bosses, skills, foes, side tasks, training and controls comes from here.
+ */
+import raw from '../data/content.json';
+
+export type TaskKind = 'gather' | 'rescue' | 'read' | 'hunt';
+export interface SideTask { kind: TaskKind; name: string; count: number; silver: number }
+export interface Foe { id: string; name: string; image: string }
+export interface Chapter {
+  number: number; slug: string; url: string; title: string; story: string; objective: string; boss: string;
+  grantsHammer: boolean; skillLearned: string | null; questGiver: string;
+  sideTasks: SideTask[]; foes: Foe[]; images: { art: string; card: string; giver: string };
+}
+export interface Boss { chapter: number; name: string; image: string }
+export interface Skill { name: string; slug: string; what: string; learnedBy: string; images: { hammer: string; fist: string } }
+export interface Training { name: string; what: string; icon: string }
+export interface Control { name: string; what: string }
+
+export const chapters = raw.chapters as Chapter[];
+export const bosses = raw.bosses as Boss[];
+export const skills = raw.skills as Skill[];
+export const training = raw.training as Training[];
+export const controls = raw.controls as Control[];
+
+/** Boss lines from the web brief (landing copy), by chapter. Chapter 12 has no line in the brief. */
+export const bossLines: Record<number, string> = {
+  1: 'The first giant down the mountain.',
+  2: 'Iron and stone that will not stop.',
+  3: 'He stole the hammer and wants a bride.',
+  4: 'A giant with a whetstone and a grudge.',
+  5: 'No one has ever thrown her.',
+  6: 'The first meeting, out on the open sea.',
+  7: 'It swallowed the sun.',
+  8: "The hound at Hel's gate.",
+  9: 'The wolf no chain can hold.',
+  10: 'A mountain of fire with a burning sword.',
+  11: 'Never where the blow lands.',
+};
+
+export const pad2 = (n: number) => String(n).padStart(2, '0');
+export const chapterByNumber = (n: number) => chapters.find((c) => c.number === n)!;
+export const bossOf = (c: Chapter) => bosses.find((b) => b.chapter === c.number)!;
+/** "Hrim, the Frost Giant" -> "Hrim" (used on cards). */
+export const shortName = (name: string) => name.split(',')[0].trim();
+export const firstSentence = (text: string) => {
+  const m = text.match(/^.*?[.!?](?=\s|$)/);
+  return m ? m[0] : text;
+};
+
+/** The eleven distinct bosses (Jörmungandr guards chapters 6 and 12; the first meeting is listed). */
+export const uniqueBosses: Boss[] = bosses.filter((b, i) => bosses.findIndex((o) => o.image === b.image) === i);
+
+/** Chapter a skill is learned in, read from its own "learnedBy" sentence; null when it is not tied to one. */
+export const skillChapter = (s: Skill): Chapter | null => {
+  const m = s.learnedBy.match(/chapter (\d+)/i);
+  return m ? chapterByNumber(Number(m[1])) ?? null : null;
+};
+/** Skills a chapter teaches: its skillLearned plus any skill whose learnedBy names the chapter. */
+export const skillsOfChapter = (c: Chapter): Skill[] =>
+  skills.filter((s) => s.name === c.skillLearned || skillChapter(s)?.number === c.number);
+
+export const skillIcon = (s: Skill, form: 'hammer' | 'fist' = 'hammer') => `skills/${s.slug}_${form}_icon.png`;
+
+export const taskMeta: Record<TaskKind, { label: string; verb: string; icon: string; accent: string; glow: string }> = {
+  gather: { label: 'Gather', verb: 'to find', icon: 'item', accent: '#F2C27A', glow: 'rgba(242,194,122,0.35)' },
+  rescue: { label: 'Rescue', verb: 'to free', icon: 'rescue', accent: '#7FE3FF', glow: 'rgba(127,227,255,0.3)' },
+  read: { label: 'Tablets', verb: 'to read', icon: 'tablet', accent: '#B9A3FF', glow: 'rgba(185,163,255,0.3)' },
+  hunt: { label: 'Hunt', verb: 'to defeat', icon: 'hunt', accent: '#FF9A62', glow: 'rgba(255,154,98,0.3)' },
+};
+export const taskIcon = (c: Chapter, t: SideTask) => `icons/ch${pad2(c.number)}_${taskMeta[t.kind].icon}.png`;
+export const taskCount = (t: SideTask) => `${t.count} ${taskMeta[t.kind].verb}`;
+
+/** The foe a chapter's hunt task names ("Defeat Ore Golem" -> Ore Golem), if it is one of the chapter's foes. */
+export const huntTarget = (c: Chapter): Foe | null => {
+  const hunt = c.sideTasks.find((t) => t.kind === 'hunt');
+  if (!hunt) return null;
+  const name = hunt.name.replace(/^Defeat\s+/i, '').trim().toLowerCase();
+  return c.foes.find((f) => f.name.toLowerCase() === name) ?? null;
+};
+
+export const totalFoes = new Set(chapters.flatMap((c) => c.foes.map((f) => f.id))).size;
+export const chapterHref = (c: Chapter) => c.url;

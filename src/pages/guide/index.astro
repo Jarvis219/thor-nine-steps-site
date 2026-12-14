@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { asset } from '../../lib/images';
+import { href } from '../../lib/url';
+const guides = (await getCollection('guide')).sort((a, b) => a.data.order - b.data.order);
+const description = 'Learn THOR: NINE STEPS: controls, the nine thunder skills, training with silver and rune shards, side tasks, and how to beat the bosses.';
+---
+<Base
+  title="Game Guide — THOR: NINE STEPS"
+  description={description}
+  path="/guide/"
+  active="guide"
+  og="guide"
+  crumbs={[{ label: 'Guide', path: '/guide/' }]}
+>
+  <header class="band">
+    <Pic src="title_screen.jpg" alt="" decorative widths={[640, 1200, 1920]} sizes="100vw" eager class="fill" position="60% 35%" />
+    <div class="shade" aria-hidden="true"></div>
+    <div class="wrap band-in ph-c">
+      <div class="orn" aria-hidden="true"><span></span></div>
+      <h1>Game Guide</h1>
+      <p class="lede">{description}</p>
+    </div>
+  </header>
+  <div class="wrap page-body">
+    <ul class="grid">
+      {guides.map((g, i) => (
+        <li>
+          <a href={href(`/guide/${g.id}/`)} class="gc card">
+            <div class="gc-img">
+              {g.data.imageIcon ? (
+                <div class="gc-icon"><Image src={asset(g.data.image)} alt="" width={240} height={240} loading="lazy" /></div>
+              ) : (
+                <Pic src={g.data.image} alt="" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 360px" position={g.data.imagePosition} eager={i < 3} />
+              )}
+              <span class="disc" aria-hidden="true">{i + 1}</span>
+            </div>
+            <div class="gc-txt">
+              <h2>{g.data.title}</h2>
+              <p>{g.data.description}</p>
+              <span class="go">Read →</span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .grid { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 24px; }
+  .gc { height: 100%; display: flex; flex-direction: column; overflow: hidden; background: var(--panel); border: 1px solid var(--bronze); border-radius: 16px; color: var(--text); text-decoration: none; box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+  .gc-img { position: relative; aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line-2); }
+  .gc-img :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gc-icon { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 50%, rgba(242,194,122,0.25), #0e1526 65%); }
+  .gc-icon :global(img) { width: 120px; height: 120px; display: block; filter: drop-shadow(0 0 18px rgba(242,194,122,0.4)); }
+  .gc .disc { position: absolute; left: 16px; top: 16px; width: 40px; height: 40px; font-size: 16px; box-shadow: none; }
+  .gc-txt { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; flex-grow: 1; }
+  .gc h2 { font-family: var(--head); font-size: 21px; font-weight: 700; line-height: 1.25; color: var(--gold); }
+  .gc p { font-size: 16px; line-height: 1.55; color: var(--soft); flex-grow: 1; }
+  .go { margin-top: 8px; font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+</style>

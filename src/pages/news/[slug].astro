@@ -1,0 +1,93 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
+import { href, abs } from '../../lib/url';
+import { fitTitle, formatDate, isoDate, releaseText } from '../../lib/format';
+import { articleLd } from '../../lib/jsonld';
+import { ogUrl } from '../../lib/og-keys';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('news')).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, prev: all[i - 1] ?? null, next: all[i + 1] ?? null } }));
+}
+const { entry, prev, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const path = `/news/${entry.id}/`;
+const modified = d.updated ?? d.date;
+const title = fitTitle(d.title, [' — THOR: NINE STEPS News', ' — THOR: NINE STEPS', ' — News', '']);
+const og = `news-${entry.id}`;
+const u = encodeURIComponent(abs(path));
+const t = encodeURIComponent(d.title);
+const share = [
+  ['X', `https://twitter.com/intent/tweet?url=${u}&text=${t}`],
+  ['Facebook', `https://www.facebook.com/sharer/sharer.php?u=${u}`],
+  ['Reddit', `https://www.reddit.com/submit?url=${u}&title=${t}`],
+];
+---
+<Base
+  title={title}
+  description={d.description}
+  path={path}
+  active="news"
+  ogType="article"
+  og={og}
+  ogImageAlt={`${d.title}. News and Updates, THOR: NINE STEPS.`}
+  article={{ published: d.date.toISOString(), modified: modified.toISOString() }}
+  crumbs={[{ label: 'News', path: '/news/' }, { label: d.title, path }]}
+  jsonLd={[articleLd({ headline: d.title, description: d.description, path, image: ogUrl(og), published: d.date.toISOString(), modified: modified.toISOString() })]}
+>
+  <article>
+    <header class="head ph-c">
+      <div class="meta">{d.tags.map((tag) => <span class="tag">{tag}</span>)}<time datetime={isoDate(d.date)}>{formatDate(d.date)}</time></div>
+      <h1>{d.title}</h1>
+      <p>{d.description}</p>
+    </header>
+    <figure class="wrap hero">
+      <Pic src={d.image} alt={d.imageAlt} widths={[640, 1200, 1920]} sizes="(max-width: 1120px) 100vw, 1072px" eager position={d.imagePosition} />
+    </figure>
+    <div class="col">
+      <div class="prose post dropcap">
+        <Content />
+        {d.showRelease && <p>Release: {releaseText()}.</p>}
+      </div>
+      {d.figure && (
+        <figure class="duo">
+          {d.figure.images.map((im) => <Pic src={im.src} alt={im.alt} widths={[480]} sizes="(max-width: 720px) 50vw, 330px" />)}
+          <figcaption>{d.figure.caption}</figcaption>
+        </figure>
+      )}
+      <div class="foot">
+        <div>Tags: {d.tags.map((tag) => <a href={href('/news/')} class="tag">{tag}</a>)}</div>
+        <div>Share: {share.map(([label, url]) => <a href={url} rel="noopener nofollow" target="_blank">{label}<span class="sr-only"> (opens in a new tab)</span></a>)}</div>
+      </div>
+      <nav aria-label="More posts" class="more">
+        <a href={href('/news/')} class="back">← Back to all news</a>
+        <div class="more-cards">
+          {prev && <a href={href(`/news/${prev.id}/`)} class="pn-card card"><small>← Previous post</small><b>{prev.data.title}</b></a>}
+          {next && <a href={href(`/news/${next.id}/`)} class="pn-card next card"><small>Next post →</small><b>{next.data.title}</b></a>}
+        </div>
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .head { max-width: 820px; margin: 0 auto; padding: clamp(32px, 6vw, 64px) 24px 32px; display: flex; flex-direction: column; gap: 16px; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 15px; color: var(--muted); }
+  .head h1 { font-family: var(--head); font-size: clamp(32px, 6vw, 54px); line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--gold); overflow-wrap: break-word; }
+  .head p { font-size: clamp(18px, 2.4vw, 22px); line-height: 1.55; color: var(--soft); }
+  .hero :global(img) { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; display: block; border-radius: 16px; border: 1px solid var(--bronze); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+  .col { max-width: 720px; margin: 0 auto; padding: clamp(40px, 6vw, 64px) 24px clamp(64px, 9vw, 112px); display: flex; flex-direction: column; gap: 24px; }
+  .duo { margin: 8px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .duo :global(img) { width: 100%; aspect-ratio: 480 / 226; object-fit: cover; display: block; border-radius: 12px; border: 1px solid var(--line-2); }
+  .duo figcaption { grid-column: 1 / -1; font-size: 14px; color: var(--muted); text-align: center; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+  .foot div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .more { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+  .back { align-self: center; font-family: var(--head); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 12px 0; }
+  .more-cards { display: flex; flex-wrap: wrap; gap: 12px; flex: 1 1 320px; justify-content: flex-end; }
+  .more .pn-card { flex: 0 1 320px; }
+  @media (max-width: 900px) { .meta { justify-content: center; } }
+</style>

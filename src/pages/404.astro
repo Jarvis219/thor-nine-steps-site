@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { href } from '../lib/url';
+const links = [['Home', '/'], ['Chapters', '/chapters/'], ['Guide', '/guide/'], ['Support', '/support/']];
+---
+<Base
+  title="Page Not Found — THOR: NINE STEPS"
+  description="This page does not exist. Go back to the landing page, the chapters, the guide or support of THOR: NINE STEPS."
+  path="/404.html"
+  noindex
+>
+  <div class="nf">
+    <Pic src="splash.jpg" alt="" decorative widths={[800, 1400, 1920]} sizes="100vw" eager class="fill nf-img" position="50% 45%" />
+    <div class="shade nf-shade" aria-hidden="true"></div>
+    <div class="nf-in">
+      <p class="nf-n" aria-hidden="true">404</p>
+      <h1>The road ends here</h1>
+      <div class="orn solid" aria-hidden="true"><span></span></div>
+      <p class="nf-p">Even Heimdall cannot see this page. Try one of these instead.</p>
+      <nav aria-label="Ways back">
+        {links.map(([label, path]) => <a href={href(path)} class="pill">{label}</a>)}
+      </nav>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .nf { position: relative; overflow: hidden; min-height: 680px; display: flex; align-items: center; justify-content: center; border-top: 1px solid var(--bronze); }
+  .nf :global(.nf-img) { filter: brightness(0.45) saturate(0.8); }
+  .nf-shade { background: radial-gradient(ellipse at 50% 55%, rgba(11,18,32,0.35) 0%, rgba(11,18,32,0.85) 60%, #0b1220 100%); }
+  .nf-in { position: relative; max-width: 720px; padding: 96px 24px; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; }
+  .nf-n { font-family: var(--head); font-size: clamp(88px, 18vw, 160px); font-weight: 700; line-height: 0.9; letter-spacing: 0.08em; color: transparent; -webkit-text-stroke: 1.5px rgba(242,194,122,0.7); text-shadow: 0 0 40px rgba(127,227,255,0.25); }
+  .nf h1 { font-family: var(--head); font-size: clamp(30px, 5.5vw, 48px); line-height: 1.15; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); text-shadow: 0 2px 20px rgba(0,0,0,0.7); }
+  .nf .orn::before, .nf .orn::after { width: 56px; }
+  .nf-p { font-size: 20px; color: var(--soft); }
+  .nf nav { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 12px; width: 100%; max-width: 640px; }
+  .nf .pill { min-height: 52px; padding: 0 18px; background: rgba(26,34,53,0.85); }
+  .nf .pill:hover { color: var(--gold); box-shadow: 0 0 24px rgba(242,194,122,0.25); }
+</style>
