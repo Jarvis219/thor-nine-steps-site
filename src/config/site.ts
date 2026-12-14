@@ -22,6 +22,11 @@ export const site = {
   googlePlayUrl: null as string | null,
   /** Release date as "YYYY-MM-DD". null = "Coming soon". */
   releaseDate: null as string | null,
+  /**
+   * The release model (game D127): the first chapters are free, one in-app purchase opens the rest.
+   * The price is set in the stores and shown there in the player's currency; it is not printed on the site.
+   */
+  freeChapters: 3,
   /** Country whose law governs the Terms of Service, e.g. "Vietnam". null = neutral wording. */
   country: null as string | null,
 

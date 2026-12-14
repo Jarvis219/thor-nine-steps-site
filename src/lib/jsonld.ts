@@ -33,6 +33,13 @@ export const videoGameLd = (description: string, image: string) => ({
   applicationCategory: 'Game',
   playMode: 'SinglePlayer',
   inLanguage: 'en',
+  isAccessibleForFree: true,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+    description: `Free to download; the first ${site.freeChapters} chapters are free, one in-app purchase opens the rest.`,
+  },
   author: org(),
   publisher: org(),
   ...(site.releaseDate ? { datePublished: site.releaseDate } : {}),

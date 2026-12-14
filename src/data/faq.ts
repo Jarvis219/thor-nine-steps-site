@@ -1,9 +1,15 @@
 /**
  * Support FAQ. Every entry here is shown on /support/ and goes into the FAQPage JSON-LD.
- * The brief's last question ("Are there ads or purchases?") has no answer yet: add it here once the
- * release model is decided.
+ * The release model (free first chapters, one purchase, no ads) follows the game: `site.freeChapters`.
  */
+import { site } from '../config/site';
+
+const free = site.freeChapters;
 export const faq: { q: string; a: string }[] = [
+  { q: 'Is the game free? Are there ads?', a: `The download and the first ${free} chapters are free. One in-app purchase, "Full Game", opens chapters ${free + 1} to 12 for good. There are no ads and no other purchases.` },
+  { q: 'What does the full game cost?', a: 'The price is shown in the game, on the "The Road to Ragnarök" screen, in your own currency before you buy. It is a single purchase, not a subscription.' },
+  { q: 'I bought the full game. How do I get it back on a new device?', a: 'Sign in to the same App Store or Google Play account and open the game while online: it finds the purchase by itself. If it does not, open "The Road to Ragnarök" on the title screen and tap "Restore purchase". Your save does not move with it.' },
+  { q: 'Can I get a refund?', a: 'Purchases are handled by Apple or Google, so refunds follow their rules: ask through the App Store ("Report a Problem") or Google Play ("Request a refund"). After a refund, chapters 4 to 12 are locked again.' },
   { q: 'Where is my progress saved?', a: 'On your device only. The game saves automatically when you rest at a rune stone, finish a task or leave a map. There are no cloud saves.' },
   { q: 'I changed phones. Can I move my save?', a: 'Not yet. Saves stay on the device they were made on. Deleting the app deletes the save.' },
   { q: 'How do I start over?', a: 'On the title screen choose "New game", then tap again to confirm. This erases the current save.' },
@@ -13,5 +19,5 @@ export const faq: { q: string; a: string }[] = [
   { q: 'Can I turn off vibration or screen shake?', a: 'Yes, both have a switch in Settings.' },
   { q: 'Can I play with a controller?', a: 'Yes. Any gamepad your device supports works, and the on-screen buttons can be turned off in Settings.' },
   { q: 'The sound is too loud or too quiet.', a: 'Settings has separate sliders for master volume, music and sound effects.' },
-  { q: 'Does the game need the internet?', a: 'No. It plays fully offline and never connects to a server.' },
+  { q: 'Does the game need the internet?', a: 'No. It plays fully offline. Only buying or restoring the full game needs a connection, and that goes through the App Store or Google Play, not through a server of ours.' },
 ];

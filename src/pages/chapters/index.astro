@@ -1,4 +1,5 @@
 ---
+import { site } from '../../config/site';
 import Base from '../../layouts/Base.astro';
 import ChapterCard from '../../components/ChapterCard.astro';
 import { chapters } from '../../lib/game';
@@ -26,6 +27,7 @@ import { chapters } from '../../lib/game';
         <li>Every map has four side tasks: something to gather for the person who asks, people to dig out of the rubble, ancient tablets to read, and one kind of foe to hunt.</li>
         <li>The story map (in the pause menu) shows each chapter's finished side tasks as a tally, such as 3/4.</li>
         <li>A chapter you have reached can be played again from its start; what you finished stays finished.</li>
+        <li>Chapters 1 to {site.freeChapters} are free. Chapter {site.freeChapters + 1} onward needs the full game: one purchase, no ads.</li>
       </ul>
     </section>
   </div>
