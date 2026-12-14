@@ -547,6 +547,9 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   /* Hero */
   .hero { position: relative; min-height: 720px; display: flex; align-items: center; overflow: hidden; border-bottom: 1px solid var(--bronze); }
   .hero :global(.hero-img) { object-position: 70% 30%; }
+  /* Wider than the painting is at this height (about 1475 px), it is cut top and bottom: keep its top, where the
+     hammer is raised (owner: on a large screen the hammer's head was cut off), and let the rocks at his feet go. */
+  @media (min-width: 1475px) { .hero :global(.hero-img) { object-position: 70% 0%; } }
   .hero-shade { background: linear-gradient(90deg, rgba(11,18,32,0.96) 0%, rgba(11,18,32,0.85) 34%, rgba(11,18,32,0.2) 62%, rgba(11,18,32,0) 80%); }
   .hero-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(0deg, #0b1220, rgba(11,18,32,0)); }
   .hero-in { position: relative; padding-top: max(96px, calc(560px - 70vw)); padding-bottom: clamp(56px, 9vw, 112px); }
