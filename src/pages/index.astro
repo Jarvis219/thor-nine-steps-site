@@ -31,9 +31,14 @@ const stops = [
 
 const bossList = uniqueBosses.map((b) => ({ ...b, ch: chapterByNumber(b.chapter), line: bossLines[b.chapter] }));
 const defaultBoss = 3;
-const bossCss = bossList
-  .map((b) => `.bs:has(#boss-${b.chapter}:checked) [data-b="${b.chapter}"]{display:flex}.bs:has(#boss-${b.chapter}:checked) img[data-b="${b.chapter}"]{display:block}`)
-  .join('');
+// One rule set per boss: the checked radio shows its panel (cross-fade) and its background picture.
+const bossShow = (n: number) => `.bs-panel[data-b="${n}"]{opacity:1;visibility:visible;transform:none;transition-delay:0s}`;
+const bossCss =
+  bossList
+    .map((b) => `.bs:has(#boss-${b.chapter}:checked) ${bossShow(b.chapter)}.bs:has(#boss-${b.chapter}:checked) .bs-panel[data-b="${b.chapter}"] .bs-stage img,.bs:has(#boss-${b.chapter}:checked) img.bs-bg[data-b="${b.chapter}"]{display:block}`)
+    .join('') +
+  // Browsers without :has() show the default boss.
+  `@supports not selector(:has(a)){${bossShow(defaultBoss)}.bs-panel[data-b="${defaultBoss}"] .bs-stage img{display:block}}`;
 
 const gallery = [
   ['screens/boss_thrym.jpg', 'Thor faces Thrym, King of the Frost Giants, among falling ice'],
@@ -154,7 +159,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   </section>
 
   <!-- BOSSES -->
-  <section aria-labelledby="boss-h" class="bs">
+  <section aria-labelledby="boss-h" class="bs" data-bosses>
     {bossList.map((b) => (
       <Pic src={b.ch.images.art} alt="" decorative widths={[1200]} sizes="100vw" class="fill bs-bg" data-b={b.chapter} />
     ))}
@@ -164,6 +169,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
         <span aria-hidden="true"></span>
         <h2 id="boss-h">Gods and giants · {bossList.length} bosses</h2>
       </div>
+      <div class="bs-panels">
       {bossList.map((b) => (
         <div class="bs-panel" data-b={b.chapter}>
           <div class="bs-txt">
@@ -180,6 +186,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
           </div>
         </div>
       ))}
+      </div>
       <fieldset class="bs-thumbs">
         <legend class="sr-only">Choose a boss</legend>
         {bossList.map((b) => (
@@ -192,6 +199,10 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
           </>
         ))}
       </fieldset>
+      <button type="button" class="car-arrow car-auto bs-auto" data-boss-auto aria-pressed="false" aria-label="Pause the boss slide" hidden>
+        <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg>
+        <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg>
+      </button>
     </div>
     <style is:inline set:html={bossCss}></style>
   </section>
@@ -344,6 +355,62 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
 </Base>
 
 <script>
+  /**
+   * Shared autoplay for the landing page's two slides (chapters carousel, boss section): calls step() every
+   * 5 s. It waits while the pointer is over one of the areas, while one has keyboard focus, while the tab is
+   * hidden or the watched element is out of view, for 12 s after the visitor uses it (hold()), and while the
+   * pause button is pressed. It never runs under prefers-reduced-motion. `phase` delays each (re)start so
+   * two slides do not switch in the same instant.
+   */
+  function autoplay(o: {
+    areas: HTMLElement[]; watch: HTMLElement; button: HTMLButtonElement; name: string;
+    step: () => void; phase?: number; onRun?: (running: boolean) => void;
+  }) {
+    const AUTO_MS = 5000;
+    const HOLD_MS = 12000;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = false;
+    let hover = false;
+    let focused = false;
+    let inView = false;
+    let holdUntil = 0;
+    let timer = 0;
+    let running = false;
+    const canRun = () => !reduce.matches && !paused && !hover && !focused && inView && !document.hidden;
+    const tick = () => { o.step(); timer = window.setTimeout(tick, AUTO_MS); };
+    const schedule = () => {
+      window.clearTimeout(timer);
+      const run = canRun();
+      if (run !== running) { running = run; o.onRun?.(run); }
+      if (!run) return;
+      timer = window.setTimeout(tick, Math.max(AUTO_MS + (o.phase ?? 0), holdUntil - Date.now()));
+    };
+    const sync = () => {
+      o.button.hidden = reduce.matches;
+      o.button.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      o.button.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} the ${o.name}`);
+      schedule();
+    };
+    o.button.addEventListener('click', () => { paused = !paused; sync(); });
+    reduce.addEventListener('change', sync);
+    for (const el of o.areas) {
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
+      el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; schedule(); } });
+      // Keyboard focus only: a mouse click on a control must not hold the slide still.
+      el.addEventListener('focusin', (e) => { focused = (e.target as HTMLElement).matches(':focus-visible'); schedule(); });
+      el.addEventListener('focusout', () => { focused = false; schedule(); });
+    }
+    document.addEventListener('visibilitychange', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; schedule(); }, { threshold: 0.4 }).observe(o.watch);
+    } else {
+      inView = true;
+    }
+    o.onRun?.(false);
+    sync();
+    return { hold: () => { holdUntil = Date.now() + HOLD_MS; schedule(); } };
+  }
+
   // Chapters carousel (progressive enhancement: without this script the cards are a scrollable row).
   const car = document.querySelector<HTMLElement>('[data-carousel]');
   const ctl = document.querySelector<HTMLElement>('[data-carousel-controls]');
@@ -395,52 +462,17 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     render();
     car.classList.add('on');
 
-    // Autoplay: next chapter every 5 s. It waits while the pointer is over the carousel, while it has
-    // keyboard focus, while the tab is hidden or the carousel is out of view, for a while after the visitor
-    // uses it, and while the pause button is pressed. It never runs under prefers-reduced-motion.
-    const AUTO_MS = 5000;
-    const HOLD_MS = 12000;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const autoBtn = ctl.querySelector<HTMLButtonElement>('[data-auto]')!;
-    let paused = false;
-    let hover = false;
-    let focused = false;
-    let inView = false;
-    let holdUntil = 0;
-    let timer = 0;
-    const canRun = () => !reduce.matches && !paused && !hover && !focused && inView && !document.hidden;
-    const schedule = () => {
-      window.clearTimeout(timer);
-      const run = canRun();
+    const auto = autoplay({
+      areas: [car, ctl],
+      watch: car,
+      button: ctl.querySelector<HTMLButtonElement>('[data-auto]')!,
+      name: 'carousel',
+      step: () => go(cur + 1),
       // Announce chapter changes to screen readers only when the visitor makes them.
-      count.setAttribute('aria-live', run ? 'off' : 'polite');
-      if (!run) return;
-      timer = window.setTimeout(() => { go(cur + 1); schedule(); }, Math.max(AUTO_MS, holdUntil - Date.now()));
-    };
+      onRun: (run) => count.setAttribute('aria-live', run ? 'off' : 'polite'),
+    });
     /** A change made by the visitor: move, then leave the carousel alone for a while. */
-    const pick = (i: number) => { holdUntil = Date.now() + HOLD_MS; go(i); schedule(); };
-    const syncAuto = () => {
-      autoBtn.hidden = reduce.matches;
-      autoBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      autoBtn.setAttribute('aria-label', paused ? 'Play the carousel' : 'Pause the carousel');
-      schedule();
-    };
-    autoBtn.addEventListener('click', () => { paused = !paused; syncAuto(); });
-    reduce.addEventListener('change', syncAuto);
-    for (const el of [car, ctl]) {
-      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
-      el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; schedule(); } });
-      // Keyboard focus only: a mouse click on a control must not hold the carousel still.
-      el.addEventListener('focusin', (e) => { focused = (e.target as HTMLElement).matches(':focus-visible'); schedule(); });
-      el.addEventListener('focusout', () => { focused = false; schedule(); });
-    }
-    document.addEventListener('visibilitychange', schedule);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; schedule(); }, { threshold: 0.4 }).observe(car);
-    } else {
-      inView = true;
-    }
-    syncAuto();
+    const pick = (i: number) => { go(i); auto.hold(); };
 
     ctl.querySelector('[data-prev]')!.addEventListener('click', () => pick(cur - 1));
     ctl.querySelector('[data-next]')!.addEventListener('click', () => pick(cur + 1));
@@ -464,6 +496,42 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) pick(cur + (dx < 0 ? 1 : -1));
     }, { passive: true });
     window.addEventListener('hashchange', () => { const h = fromHash(); if (h !== null) pick(h); });
+  }
+
+  // Boss section: the radio/CSS picker advances by itself (without this script it is the plain picker).
+  const bs = document.querySelector<HTMLElement>('[data-bosses]');
+  if (bs) {
+    const radios = Array.from(bs.querySelectorAll<HTMLInputElement>('input[name="boss"]'));
+    const thumbs = bs.querySelector<HTMLElement>('.bs-thumbs')!;
+    /** Lets the next boss's big picture load before its turn, so the cross-fade has something to show. */
+    const warm = () => {
+      const at = radios.findIndex((r) => r.checked);
+      const next = radios[(at + 1) % radios.length].id.replace('boss-', '');
+      bs.querySelector(`.bs-panel[data-b="${next}"]`)?.setAttribute('data-warm', '');
+    };
+    const bossAuto = autoplay({
+      areas: [bs],
+      watch: bs,
+      button: bs.querySelector<HTMLButtonElement>('[data-boss-auto]')!,
+      name: 'boss slide',
+      phase: 2500,
+      step: () => {
+        const at = radios.findIndex((r) => r.checked);
+        const next = radios[(at + 1) % radios.length];
+        // Checking the radio moves neither keyboard focus nor the page.
+        next.checked = true;
+        warm();
+        // On phones the thumbnails are a sideways strip: keep the current one in it (the strip only).
+        requestAnimationFrame(() => {
+          if (thumbs.scrollWidth <= thumbs.clientWidth) return;
+          const label = next.nextElementSibling as HTMLElement;
+          thumbs.scrollTo({ left: label.offsetLeft - (thumbs.clientWidth - label.offsetWidth) / 2, behavior: 'smooth' });
+        });
+      },
+    });
+    // "change" fires only for the visitor's own choice, not for the automatic one.
+    radios.forEach((r) => r.addEventListener('change', () => { warm(); bossAuto.hold(); }));
+    warm();
   }
 
   // Gallery lightbox (without this script each picture is a plain link to the full-size file).
@@ -571,7 +639,14 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   .bs-head { display: flex; align-items: center; gap: 14px; }
   .bs-head span { width: 40px; height: 1px; background: var(--bronze); }
   .bs-head h2 { font-family: var(--head); font-size: 16px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
-  .bs-panel { display: none; flex-wrap: wrap-reverse; align-items: center; gap: 24px; }
+  /* All eleven panels share one grid cell, so the section is always as tall as the longest name needs and
+     the thumbnails never move. The checked radio's panel fades and slides in (rules in the inline style). */
+  .bs-panels { display: grid; }
+  .bs-panel { grid-area: 1 / 1; min-width: 0; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 24px; opacity: 0; visibility: hidden; transform: translateX(16px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s; }
+  /* A hidden panel's big picture is not loaded until its turn is next (data-warm, set by the script). */
+  .bs-panel .bs-stage :global(img) { display: none; }
+  .bs-panel[data-warm] .bs-stage :global(img) { display: block; }
+  .bs .bs-auto { margin: 20px auto 0; }
   .bs-txt { min-width: 0; max-width: 100%; flex: 1 1 320px; display: flex; flex-direction: column; gap: 18px; padding: 24px 0; }
   .bs-ch { font-family: var(--head); font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); }
   .bs-txt h3 { font-family: var(--head); font-size: clamp(36px, 4.4vw, 60px); line-height: 1.05; letter-spacing: 0.03em; text-transform: uppercase; color: var(--pale); text-shadow: 0 2px 24px rgba(0,0,0,0.6); overflow-wrap: break-word; }
