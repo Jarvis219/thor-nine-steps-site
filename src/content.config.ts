@@ -17,9 +17,14 @@ const news = defineCollection({
     imagePosition: z.string().default('50% 50%'),
     tags: z.array(z.enum(['Announcement', 'Update', 'Devlog'])).min(1),
     /** Optional pair of pictures shown inside the post, with a caption. */
-    figure: z.object({ images: z.array(z.object({ src: z.string(), alt: z.string() })), caption: z.string() }).optional(),
-    /** Adds the "Release: <date | coming soon>" line from src/config/site.ts at the end of the post. */
-    showRelease: z.boolean().default(false),
+    figure: z
+      .object({
+        images: z.array(z.object({ src: z.string(), alt: z.string() })),
+        caption: z.string(),
+        /** The figure goes after this many paragraphs of the text. */
+        after: z.number().default(2),
+      })
+      .optional(),
   }),
 });
 

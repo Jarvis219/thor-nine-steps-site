@@ -57,11 +57,11 @@ const hasGain = c.grantsHammer || taught.length > 0;
       </section>
       {hasGain && (
         <section aria-labelledby="gain-h" class="gain inset">
-          <h2 id="gain-h">What Thor gains</h2>
           {c.grantsHammer && (
             <div class="gain-row">
-              <Image src={asset('splash.jpg')} alt="" width={220} height={220} fit="cover" loading="lazy" class="gain-img" />
+              <Image src={asset('splash.jpg')} alt="" width={400} loading="lazy" class="gain-img" />
               <div>
+                <h2 id="gain-h">What Thor gains</h2>
                 <p class="gain-name">Mjölnir</p>
                 <p>{hammerText} Every skill works both with the hammer and with bare hands.</p>
               </div>
@@ -71,6 +71,7 @@ const hasGain = c.grantsHammer || taught.length > 0;
             <div class="gain-row">
               <Image src={asset(skillIcon(s))} alt="" width={160} height={160} loading="lazy" class="gain-icon" />
               <div>
+                {!c.grantsHammer && <h2 id="gain-h">What Thor gains</h2>}
                 <p class="gain-name">{s.name}</p>
                 <p>{s.what}</p>
                 <p class="gain-how">{s.learnedBy} <a href={href(`/guide/skills/#${s.slug}`)}>{s.name} in the skills guide →</a></p>
@@ -192,11 +193,11 @@ const hasGain = c.grantsHammer || taught.length > 0;
   .st { flex: 3 1 420px; display: flex; flex-direction: column; gap: 16px; }
   .st p { font-size: 20px; line-height: 1.65; }
   .st a { align-self: flex-start; }
-  .gain { flex: 2 1 320px; display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+  .gain { flex: 2 1 320px; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 24px; }
   .gain h2 { font-family: var(--head); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .gain-row { display: flex; gap: 20px; align-items: center; }
   .gain-row > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-  .gain :global(.gain-img) { width: 110px; height: 110px; object-fit: cover; border-radius: 50%; border: 2px solid var(--bronze); flex-shrink: 0; }
+  .gain :global(.gain-img) { width: 110px; height: 110px; object-fit: cover; object-position: 50% 62%; border-radius: 50%; border: 2px solid var(--bronze); flex-shrink: 0; }
   .gain :global(.gain-icon) { width: 110px; height: 110px; flex-shrink: 0; filter: drop-shadow(0 0 10px rgba(127,227,255,0.3)); }
   .gain-row p.gain-name { font-family: var(--head); font-size: 24px; font-weight: 700; line-height: 1.2; color: var(--gold); }
   .gain-row p { font-size: 16px; line-height: 1.5; }
@@ -254,10 +255,10 @@ const hasGain = c.grantsHammer || taught.length > 0;
   .foe-stage { position: relative; height: 220px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 26px; background: radial-gradient(ellipse at 50% 70%, var(--g) 0%, rgba(11,18,32,0) 62%), linear-gradient(180deg, #121a2c 0%, #0b1220 100%); }
   .foe-floor { position: absolute; left: 50%; bottom: 18px; width: 150px; max-width: 80%; height: 18px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.75), rgba(0,0,0,0) 70%); }
   .foe-stage :global(img) { position: relative; height: 168px; width: 90%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
-  .foe-no { position: absolute; left: 14px; top: 12px; font-family: var(--head); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #9a968e; }
+  .foe-no { position: absolute; left: 14px; top: 12px; font-family: var(--head); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #8e8a82; }
   .foe-tag { position: absolute; right: 12px; top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(6,10,20,0.85); border: 1px solid #ff9a62; font-family: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff9a62; }
   .foe-name { padding: 14px 16px; border-top: 1px solid var(--b); background: linear-gradient(180deg, #1f2840, #161e31); text-align: center; }
-  .foe-name h3 { font-family: var(--head); font-size: 17px; font-weight: 700; line-height: 1.3; letter-spacing: 0.04em; color: var(--pale); }
+  .foe-name h3 { font-family: var(--head); font-size: 17px; font-weight: 700; line-height: 1.6; letter-spacing: 0.04em; color: var(--pale); }
 
   .pn .pn-card { flex-basis: 260px; padding: 18px 22px; }
   .pn .pn-card b { font-size: 18px; }
@@ -282,7 +283,6 @@ const hasGain = c.grantsHammer || taught.length > 0;
     .boss :global(.boss-img) { width: 100%; height: 280px; object-position: center bottom; }
     .boss-txt { flex: 0 0 auto; align-items: center; }
     .boss-txt a { align-self: center; }
-    .gain-row { flex-direction: column; text-align: center; }
     .foe-tag { position: static; align-self: center; margin-bottom: 4px; order: 3; }
     .foes li.hunt .foe-stage { flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 8px; }
   }

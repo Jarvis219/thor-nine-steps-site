@@ -85,7 +85,8 @@ const og = `guide-${entry.id}`;
 </Base>
 
 <style>
-  .box { padding: 22px 26px; }
+  .box { padding: 22px 26px 22px 20px; font-size: 18px; line-height: 1.6; }
+  .box :global(ul) { padding-left: 24px; gap: 10px; }
   .article :global(.blk) { display: flex; flex-direction: column; gap: 16px; }
   .article :global(.blk > h2) { font-family: var(--head); font-size: clamp(22px, 3vw, 28px); line-height: 1.2; letter-spacing: 0.04em; color: var(--gold); scroll-margin-top: 16px; }
   .article :global(.prose h2) { scroll-margin-top: 16px; }

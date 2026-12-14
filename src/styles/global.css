@@ -308,13 +308,10 @@ a.card:hover {
 }
 .badge.lg {
   width: 180px;
+  height: 54px;
   min-height: 54px;
-}
-.badge.lg small {
-  font-size: 12px;
-}
-.badge.lg b {
-  font-size: 17px;
+  align-items: center;
+  text-align: center;
 }
 a.badge:hover {
   border-color: var(--gold);
@@ -338,7 +335,7 @@ a.badge:hover {
 }
 .crumb li + li::before {
   content: '›';
-  margin: 0 8px;
+  margin: 0 10px;
 }
 
 /* Page header band (guide, news, policy pages) */

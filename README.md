@@ -1,7 +1,8 @@
 # THOR: NINE STEPS — website
 
 The public website of the mobile game THOR: NINE STEPS. A static [Astro](https://astro.build) site: no client
-framework, one tiny script for the mobile menu, content in Markdown and JSON.
+framework, content in Markdown and JSON. Small vanilla scripts enhance the mobile menu, the chapters carousel and
+the gallery lightbox on the landing page; every page reads and links without JavaScript.
 
 ## Run and build
 

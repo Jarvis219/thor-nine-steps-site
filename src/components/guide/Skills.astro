@@ -18,7 +18,7 @@ import { skills, skillIcon, skillChapter } from '../../lib/game';
         <figure><Pic src={s.images.fist} alt={`${s.name} bare-handed`} widths={[480]} sizes="(max-width: 700px) 50vw, 355px" /><figcaption class="tag gold">Bare-handed</figcaption></figure>
       </div>
       <p class="sk-what">{s.what}</p>
-      <p class="sk-how"><span>How to learn</span>{s.learnedBy} {ch && <a href={href(ch.url)}>Chapter {ch.number}: {ch.title} →</a>}</p>
+      <p class="sk-how"><span>How to learn</span>{s.learnedBy} {ch && <a href={href(ch.url)}>Chapter {ch.number}<span class="sr-only">: {ch.title}</span> →</a>}</p>
     </section>
   );
 })}

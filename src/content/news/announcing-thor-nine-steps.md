@@ -13,7 +13,7 @@ figure:
     - src: skills/thunder-dash_fist_art.png
       alt: The same skill bare-handed
   caption: Thunder Dash, with the hammer and bare-handed.
-showRelease: true
+  after: 2
 ---
 
 THOR: NINE STEPS is a side-scrolling action game for iOS and Android. You play Thor, starting bare-handed in a storm over Midgard, and follow him across the Nine Realms to the Midgard Serpent.
@@ -24,4 +24,4 @@ Thor fights with the hammer Mjölnir or with his fists, and learns seven thunder
 
 The game plays offline with touch controls or a gamepad.
 
-See the [chapters](/chapters/), read the [story](/story/), or learn how it plays in the [guide](/guide/).
+Release: {release}. See the [chapters](/chapters/), read the [story](/story/), or learn how it plays in the [guide](/guide/).

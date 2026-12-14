@@ -1,22 +1,22 @@
 ---
 /**
- * Store buttons. With a store URL in src/config/site.ts each becomes a link; while it is null the badge is a
- * plain "Coming soon" label. (No official badge artwork is bundled: these are text badges in the site's style.)
+ * Store buttons, as text badges in the design's style (no official badge artwork is bundled).
+ * With a store URL in src/config/site.ts a badge links to the store; while it is null it says "Coming soon"
+ * and, like in the design, points at the "Get the game" block on the landing page.
  */
 import { site } from '../config/site';
-interface Props { size?: 'sm' | 'lg'; class?: string }
-const { size = 'sm', class: cls } = Astro.props;
+import { href } from '../lib/url';
+interface Props { size?: 'sm' | 'lg'; link?: string; class?: string }
+const { size = 'sm', link = href('/#get'), class: cls } = Astro.props;
 const stores = [
   { url: site.appStoreUrl, live: 'Download on the', soon: 'Coming soon on the', name: 'App Store' },
   { url: site.googlePlayUrl, live: 'Get it on', soon: 'Coming soon on', name: 'Google Play' },
 ];
 ---
 <div class:list={['badges', cls]}>
-  {stores.map((s) =>
-    s.url ? (
-      <a class:list={['badge', size]} href={s.url} rel="noopener"><small>{s.live}</small><b>{s.name}</b></a>
-    ) : (
-      <span class:list={['badge', size]}><small>{s.soon}</small><b>{s.name}</b></span>
-    ),
-  )}
+  {stores.map((s) => (
+    <a class:list={['badge', size]} href={s.url ?? link} rel={s.url ? 'noopener' : undefined}>
+      <small>{s.url ? s.live : s.soon}</small><b>{s.name}</b>
+    </a>
+  ))}
 </div>

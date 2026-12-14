@@ -81,7 +81,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
         <Image src={asset('logo.png')} alt={site.name} widths={[480, 960]} sizes="(max-width: 600px) 300px, 480px" loading="eager" class="hero-logo" />
         <h1>Nine steps. One god. The end of the world.</h1>
         <p class="hero-p">Fight through twelve chapters of Norse myth as Thor — forge Mjölnir, outwit giants and gods, and walk the last nine steps to face the Midgard Serpent.</p>
-        <div id="get"><StoreBadges size="lg" /></div>
+        <div id="get"><StoreBadges size="lg" link="#get" /></div>
         {!storesLive && <p class="hero-note">{comingNote}</p>}
       </div>
     </div>
@@ -127,10 +127,25 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
       </div>
       <a href={href('/chapters/')} class="caps-link">All chapters →</a>
     </div>
-    <div class="row" role="region" aria-label="Chapters, scroll sideways" tabindex="0">
-      <ul>
-        {chapters.map((c) => <li><ChapterCard chapter={c} /></li>)}
+    <div class="car" data-carousel role="region" aria-roledescription="carousel" aria-label="Chapters" tabindex="0">
+      <ul class="car-track">
+        {chapters.map((c) => (
+          <li class="car-slide">
+            <ChapterCard chapter={c} />
+            <button type="button" class="car-pick" tabindex="-1" aria-label={`Show chapter ${c.number}: ${c.title}`} hidden></button>
+          </li>
+        ))}
       </ul>
+    </div>
+    <div class="wrap car-ctl" data-carousel-controls hidden>
+      <button type="button" class="car-arrow" data-prev aria-label="Previous chapter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+      <div class="car-mid">
+        <span class="car-count" data-count aria-live="polite">01 / {chapters.length}</span>
+        <div class="car-dots">
+          {chapters.map((c, i) => <button type="button" data-dot aria-label={`Chapter ${c.number}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+        </div>
+      </div>
+      <button type="button" class="car-arrow" data-next aria-label="Next chapter"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
     </div>
   </section>
 
@@ -232,7 +247,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     <h2 id="gal-h" class="h2 tc">Gallery</h2>
     <ul>
       {gallery.map(([src, alt], i) => (
-        <li><a href={galleryFull[i]} aria-label={`Open the full-size screenshot: ${alt}`}><Pic src={src} alt={alt} widths={[480, 800]} sizes="(max-width: 700px) 100vw, 360px" /></a></li>
+        <li><a href={galleryFull[i]} data-lightbox aria-label={`Open the full-size screenshot: ${alt}`}><Pic src={src} alt={alt} widths={[480, 800]} sizes="(max-width: 700px) 100vw, 360px" /></a></li>
       ))}
     </ul>
   </section>
@@ -302,7 +317,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
         <dl class="stats">
           {stats.map(([n, label]) => <div><dt>{label}</dt><dd>{n}</dd></div>)}
         </dl>
-        <StoreBadges size="lg" />
+        <StoreBadges size="lg" link="#get" />
         <p class="cta-help">Need help? Visit <a href={href('/support/')}>Support</a> or read the <a href={href('/support/#faq')}>FAQ</a>.</p>
       </div>
       <div class="stair" aria-hidden="true">
@@ -315,7 +330,111 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
       </div>
     </div>
   </section>
+
+  <dialog class="lb" data-lightbox-dialog aria-label="Screenshot">
+    <img alt="" width="1280" height="720" />
+    <button type="button" class="lb-x" data-close aria-label="Close">×</button>
+    <button type="button" class="lb-nav lb-prev" data-prev aria-label="Previous screenshot">‹</button>
+    <button type="button" class="lb-nav lb-next" data-next aria-label="Next screenshot">›</button>
+  </dialog>
 </Base>
+
+<script>
+  // Chapters carousel (progressive enhancement: without this script the cards are a scrollable row).
+  const car = document.querySelector<HTMLElement>('[data-carousel]');
+  const ctl = document.querySelector<HTMLElement>('[data-carousel-controls]');
+  if (car && ctl) {
+    const slides = Array.from(car.querySelectorAll<HTMLElement>('.car-slide'));
+    const dots = Array.from(ctl.querySelectorAll<HTMLElement>('[data-dot]'));
+    const count = ctl.querySelector<HTMLElement>('[data-count]')!;
+    const n = slides.length;
+    const half = Math.floor(n / 2);
+    const STEP = 324; // 300px card + 24px gap
+    let cur = 0;
+    const fromHash = () => {
+      const m = location.hash.match(/^#chapter-(\d+)$/);
+      return m && +m[1] >= 1 && +m[1] <= n ? +m[1] - 1 : null;
+    };
+    const offset = (i: number) => ((((i - cur + half) % n) + n) % n) - half;
+    const render = () => {
+      slides.forEach((s, i) => {
+        const d = offset(i);
+        const on = d === 0;
+        const before = s.dataset.d === undefined ? d : Number(s.dataset.d);
+        // A slide that wraps from one end to the other must not fly across the stage.
+        if (Math.abs(d - before) > half) {
+          s.style.transition = 'none';
+          requestAnimationFrame(() => requestAnimationFrame(() => (s.style.transition = '')));
+        }
+        s.dataset.d = String(d);
+        s.style.transform = `translateX(${d * STEP}px) scale(${on ? 1.06 : 0.86})`;
+        s.style.opacity = on ? '1' : Math.abs(d) === 1 ? '0.6' : '0.35';
+        s.style.filter = on ? 'none' : 'saturate(0.6) brightness(0.75)';
+        s.style.boxShadow = on ? '0 0 0 2px #F2C27A, 0 0 48px rgba(242,194,122,0.35)' : 'none';
+        s.style.zIndex = on ? '2' : '1';
+        s.querySelector<HTMLElement>('.car-pick')!.hidden = on;
+        const link = s.querySelector('a')!;
+        if (on) link.removeAttribute('tabindex');
+        else link.setAttribute('tabindex', '-1');
+        if (on) s.removeAttribute('aria-hidden');
+        else s.setAttribute('aria-hidden', Math.abs(d) > 2 ? 'true' : 'false');
+        dots[i].setAttribute('aria-current', on ? 'true' : 'false');
+      });
+      count.textContent = `${String(cur + 1).padStart(2, '0')} / ${n}`;
+    };
+    const go = (i: number) => {
+      cur = ((i % n) + n) % n;
+      render();
+    };
+    cur = fromHash() ?? 0;
+    car.scrollLeft = 0;
+    car.classList.add('on');
+    ctl.hidden = false;
+    render();
+    ctl.querySelector('[data-prev]')!.addEventListener('click', () => go(cur - 1));
+    ctl.querySelector('[data-next]')!.addEventListener('click', () => go(cur + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    slides.forEach((s, i) => s.querySelector('.car-pick')!.addEventListener('click', () => go(i)));
+    car.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    });
+    let x0: number | null = null;
+    let y0 = 0;
+    car.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    car.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      const dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    window.addEventListener('hashchange', () => { const h = fromHash(); if (h !== null) go(h); });
+  }
+
+  // Gallery lightbox (without this script each picture is a plain link to the full-size file).
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+  const shots = Array.from(document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]'));
+  if (dlg && shots.length && typeof dlg.showModal === 'function') {
+    const big = dlg.querySelector('img')!;
+    let at = 0;
+    const show = (i: number) => {
+      at = (i + shots.length) % shots.length;
+      big.src = shots[at].href;
+      big.alt = shots[at].querySelector('img')?.alt ?? '';
+    };
+    shots.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); show(i); dlg.showModal(); }));
+    dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+    dlg.querySelector('[data-prev]')!.addEventListener('click', () => show(at - 1));
+    dlg.querySelector('[data-next]')!.addEventListener('click', () => show(at + 1));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    });
+    dlg.addEventListener('close', () => shots[at].focus());
+  }
+</script>
 
 <style>
   .tc { text-align: left; }
@@ -356,10 +475,25 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   .story-link { margin-top: 40px; }
 
   /* Chapters row */
-  .chs { background: radial-gradient(ellipse at 50% 0%, #1f2b45 0%, #141c2e 55%, #0b1220 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(56px, 9vw, 96px) 0 64px; }
-  .row { margin-top: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(24px, calc((100vw - 1120px) / 2 + 24px)); scrollbar-color: #b8874a #141c2e; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 64px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 64px), transparent 100%); }
-  .row ul { display: flex; gap: 24px; width: max-content; margin: 0; padding: 32px max(24px, calc((100vw - 1120px) / 2 + 24px)) 40px; list-style: none; }
-  .row li { flex: 0 0 300px; width: 300px; scroll-snap-align: start; }
+  .chs { background: radial-gradient(ellipse at 50% 0%, #1f2b45 0%, #141c2e 55%, #0b1220 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(56px, 9vw, 96px) 0 80px; }
+  /* Without JavaScript: a scrollable, snapping row of the twelve cards. */
+  .car { margin-top: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(24px, calc((100vw - 1120px) / 2 + 24px)); scrollbar-color: #b8874a #141c2e; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 64px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 64px), transparent 100%); }
+  .car-track { display: flex; gap: 24px; width: max-content; margin: 0; padding: 32px max(24px, calc((100vw - 1120px) / 2 + 24px)) 40px; list-style: none; }
+  .car-slide { position: relative; flex: 0 0 300px; width: 300px; scroll-snap-align: start; border-radius: 16px; }
+  .car-pick { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; border: 0; border-radius: 16px; cursor: pointer; }
+  /* With JavaScript (class .on): the design's centred carousel. */
+  .car.on { position: relative; overflow: hidden; padding: 48px 0 56px; scroll-snap-type: none; -webkit-mask-image: none; mask-image: none; touch-action: pan-y; }
+  .car.on .car-track { display: block; position: relative; width: auto; height: 460px; padding: 0; }
+  .car.on .car-slide { position: absolute; left: 50%; top: 0; margin-left: -150px; transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease; }
+  .car-ctl { margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 20px; }
+  .car-ctl[hidden] { display: none; }
+  .car-arrow { width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--bronze); background: var(--panel); color: var(--gold); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+  .car-arrow:hover { border-color: var(--gold); }
+  .car-mid { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+  .car-count { font-family: var(--head); font-size: 15px; font-weight: 700; letter-spacing: 0.16em; color: var(--gold); }
+  .car-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .car-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: #3a4560; cursor: pointer; transition: width 0.3s ease; }
+  .car-dots button[aria-current='true'] { width: 28px; background: var(--gold); }
 
   /* Bosses */
   .bs { position: relative; overflow: hidden; background: var(--ink); border-bottom: 1px solid var(--bronze); }
@@ -417,6 +551,15 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   .gal a { display: block; border-radius: 10px; }
   .gal :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 10px; border: 1px solid var(--line-2); transition: border-color 0.2s ease; }
   .gal a:hover :global(img) { border-color: var(--gold); }
+
+  .lb { padding: 0; border: 1px solid var(--bronze); border-radius: 12px; background: var(--ink); max-width: min(1280px, calc(100vw - 32px)); overflow: visible; }
+  .lb::backdrop { background: rgba(6, 10, 20, 0.88); }
+  .lb img { display: block; width: 100%; height: auto; max-height: calc(100vh - 48px); object-fit: contain; border-radius: 12px; }
+  .lb button { position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--bronze); background: var(--panel); color: var(--gold); font-size: 24px; line-height: 1; cursor: pointer; }
+  .lb-x { right: 8px; top: 8px; }
+  .lb-nav { top: 50%; margin-top: -22px; }
+  .lb-prev { left: 8px; }
+  .lb-next { right: 8px; }
 
   /* News */
   .news { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(56px, 9vw, 96px) 0; }
@@ -527,12 +670,13 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
     .hero h1 { font-size: 24px; line-height: 1.35; letter-spacing: 0.05em; max-width: 320px; }
     .hero-p { font-size: 17px; line-height: 1.65; color: var(--soft); }
     #get { width: 100%; margin-top: 4px; }
-    .hero-col :global(.badges), .cta-col :global(.badges) { width: 100%; flex-direction: column; align-items: stretch; gap: 12px; }
-    .hero-col :global(.badge), .cta-col :global(.badge) { width: 100%; align-items: center; }
+    .hero-col :global(.badges) { width: 100%; flex-direction: column; align-items: stretch; gap: 12px; }
+    .hero-col :global(.badge) { width: 100%; flex: 0 0 auto; }
+    .cta-col :global(.badges) { width: 100%; }
+    .cta-col :global(.badge) { width: 100%; flex: 1 1 150px; }
     .step { width: 20px; font-size: 9px; }
     .step.last { width: 128px; height: 120px; }
     .stair :global(.stair-thor) { width: 150px; }
-    .row li { flex-basis: 280px; width: 280px; }
     .duo figcaption { left: 6px; bottom: 6px; padding: 2px 7px; font-size: 9px; letter-spacing: 0.04em; }
     .cta-k { letter-spacing: 0.12em; font-size: 13px; }
   }
