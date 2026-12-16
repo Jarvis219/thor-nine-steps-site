@@ -146,6 +146,7 @@ const hasGain = c.grantsHammer || taught.length > 0;
       <div class="qnotes">
         {hasTablets && <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B9A3FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V6a6 6 0 0 1 12 0v15z"></path><path d="M12 10v6M9 13h6"></path></svg>Reading every tablet opens the map's rune doors.</span>}
         <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7FE3FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21V5l5-2 5 2v16z"></path><path d="M12 8v8"></path></svg>Foes come back when Thor rests at a rune stone.</span>
+        <span>The way on opens when every task here is done.</span>
       </div>
     </section>
 
@@ -239,14 +240,14 @@ const hasGain = c.grantsHammer || taught.length > 0;
   .totals b { font-family: var(--head); font-size: 18px; font-weight: 700; color: var(--gold); }
   .coin { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f4f1ea, #9aa4b5 70%); border: 1px solid #c8cfda; flex-shrink: 0; }
   .coin.lg { width: 18px; height: 18px; box-shadow: 0 0 8px rgba(220,228,240,0.4); }
-  .quests { position: relative; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .quests li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 18px 18px; text-align: center; overflow: hidden; background: linear-gradient(180deg, #1f2840 0%, #141c2e 100%); border: 1px solid var(--bronze); border-radius: 16px; box-shadow: 0 16px 34px rgba(0,0,0,0.4), inset 0 0 0 4px rgba(20,28,46,0.7), inset 0 0 0 5px rgba(242,194,122,0.22); }
+  .quests { position: relative; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .quests li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 12px 18px; text-align: center; overflow: hidden; background: linear-gradient(180deg, #1f2840 0%, #141c2e 100%); border: 1px solid var(--bronze); border-radius: 16px; box-shadow: 0 16px 34px rgba(0,0,0,0.4), inset 0 0 0 4px rgba(20,28,46,0.7), inset 0 0 0 5px rgba(242,194,122,0.22); }
   .quests li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--accent); }
   .q-kind { font-family: var(--head); font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
   .q-ring { width: 84px; height: 84px; border-radius: 50%; padding: 3px; background: linear-gradient(160deg, #f2c27a, #8a5e2c); box-shadow: 0 0 0 5px #141c2e, 0 0 28px var(--glow); }
   .q-ring > span { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #2a3858, #0b1220); }
   .q-ring :global(img) { width: 52px; height: 52px; object-fit: contain; display: block; }
-  .quests h3 { font-family: var(--head); font-size: 18px; font-weight: 700; line-height: 1.25; color: var(--pale); overflow-wrap: anywhere; }
+  .quests h3 { font-family: var(--head); font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--pale); overflow-wrap: anywhere; }
   .q-count { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 15px; color: var(--soft); }
   .pips { display: flex; gap: 6px; }
   .pips i { width: 10px; height: 10px; transform: rotate(45deg); border: 1px solid var(--accent); background: rgba(11,18,32,0.8); }
@@ -288,6 +289,7 @@ const hasGain = c.grantsHammer || taught.length > 0;
     .giver > div { align-items: center; }
     .totals { justify-content: center; }
     .quests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quests li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
   @media (max-width: 600px) {
     .boss { padding: 28px 20px 32px; flex-direction: column; align-items: stretch; text-align: center; }

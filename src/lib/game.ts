@@ -4,7 +4,7 @@
  */
 import raw from '../data/content.json';
 
-export type TaskKind = 'gather' | 'rescue' | 'read' | 'hunt';
+export type TaskKind = 'gather' | 'rescue' | 'read' | 'hunt' | 'chests';
 export interface SideTask { kind: TaskKind; name: string; count: number; silver: number }
 export interface Foe { id: string; name: string; image: string }
 export interface Chapter {
@@ -73,6 +73,7 @@ export const taskMeta: Record<TaskKind, { label: string; verb: string; icon: str
   rescue: { label: 'Rescue', verb: 'to free', icon: 'rescue', accent: '#7FE3FF', glow: 'rgba(127,227,255,0.3)' },
   read: { label: 'Tablets', verb: 'to read', icon: 'tablet', accent: '#B9A3FF', glow: 'rgba(185,163,255,0.3)' },
   hunt: { label: 'Hunt', verb: 'to defeat', icon: 'hunt', accent: '#FF9A62', glow: 'rgba(255,154,98,0.3)' },
+  chests: { label: 'Chests', verb: 'to open', icon: 'chest', accent: '#E8B64C', glow: 'rgba(232,182,76,0.3)' },
 };
 export const taskIcon = (c: Chapter, t: SideTask) => `icons/ch${pad2(c.number)}_${taskMeta[t.kind].icon}.png`;
 export const taskCount = (t: SideTask) => `${t.count} ${taskMeta[t.kind].verb}`;

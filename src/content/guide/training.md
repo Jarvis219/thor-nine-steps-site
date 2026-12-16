@@ -3,7 +3,7 @@ title: 'Training: Silver and Rune Shards'
 description: 'What Might, Vitality, Storm, Armor, Lifesteal and Spirit do in THOR: NINE STEPS, and where silver and rune shards come from.'
 order: 4
 date: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
 image: icons/upgrade_might.png
 imageIcon: true
 data: training

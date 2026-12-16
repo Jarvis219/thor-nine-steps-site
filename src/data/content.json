@@ -47,6 +47,12 @@
      "name": "Defeat Fjord Wolf",
      "count": 3,
      "silver": 40
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 6,
+     "silver": 80
     }
    ],
    "foes": [
@@ -122,6 +128,12 @@
      "name": "Defeat Ore Golem",
      "count": 2,
      "silver": 50
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 4,
+     "silver": 80
     }
    ],
    "foes": [
@@ -197,6 +209,12 @@
      "name": "Defeat Jötunn Archer",
      "count": 2,
      "silver": 60
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 4,
+     "silver": 80
     }
    ],
    "foes": [
@@ -236,7 +254,7 @@
    "objective": "Cross the stone highlands to Hrungnir's duelling ground",
    "boss": "Hrungnir, Heart of Stone",
    "grantsHammer": false,
-   "skillLearned": null,
+   "skillLearned": "Thunder Dash",
    "questGiver": "Þjálfi",
    "sideTasks": [
     {
@@ -262,6 +280,12 @@
      "name": "Defeat Stone Golem",
      "count": 2,
      "silver": 70
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 6,
+     "silver": 80
     }
    ],
    "foes": [
@@ -337,6 +361,12 @@
      "name": "Defeat Mirror Guard",
      "count": 2,
      "silver": 80
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 5,
+     "silver": 80
     }
    ],
    "foes": [
@@ -391,7 +421,7 @@
    "objective": "Follow the shore to where the Midgard Serpent rises",
    "boss": "Jörmungandr, the World Serpent",
    "grantsHammer": false,
-   "skillLearned": null,
+   "skillLearned": "Rage",
    "questGiver": "Astrid",
    "sideTasks": [
     {
@@ -417,6 +447,12 @@
      "name": "Defeat Drowned Draugr",
      "count": 2,
      "silver": 90
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 5,
+     "silver": 80
     }
    ],
    "foes": [
@@ -492,6 +528,12 @@
      "name": "Defeat Root Beast",
      "count": 2,
      "silver": 100
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 5,
+     "silver": 80
     }
    ],
    "foes": [
@@ -546,7 +588,7 @@
    "objective": "Cross Niflheim to the throne of Hel",
    "boss": "Garmr, Hound of Hel's Gate",
    "grantsHammer": false,
-   "skillLearned": "Thunder Dash",
+   "skillLearned": "Storm Anchor",
    "questGiver": "Hermóðr",
    "sideTasks": [
     {
@@ -572,6 +614,12 @@
      "name": "Defeat Hel Hound",
      "count": 2,
      "silver": 110
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 5,
+     "silver": 80
     }
    ],
    "foes": [
@@ -626,7 +674,7 @@
    "objective": "Bring the villagers to shelter and hold the wolves in the valley",
    "boss": "Fenrir Unbound",
    "grantsHammer": false,
-   "skillLearned": "Rage",
+   "skillLearned": null,
    "questGiver": "Astrid",
    "sideTasks": [
     {
@@ -652,6 +700,12 @@
      "name": "Defeat Winter Wolf",
      "count": 2,
      "silver": 120
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 6,
+     "silver": 80
     }
    ],
    "foes": [
@@ -701,7 +755,7 @@
    "objective": "Cross the ash shore to Surtr's gate",
    "boss": "Surtr, Lord of Muspell",
    "grantsHammer": false,
-   "skillLearned": "Storm Anchor",
+   "skillLearned": "God of Thunder",
    "questGiver": "Freyr",
    "sideTasks": [
     {
@@ -727,6 +781,12 @@
      "name": "Defeat Ash Knight",
      "count": 2,
      "silver": 130
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 5,
+     "silver": 80
     }
    ],
    "foes": [
@@ -781,7 +841,7 @@
    "objective": "Hold Bifröst until Asgard has been led to safety",
    "boss": "Loki, Weaver of Illusions",
    "grantsHammer": false,
-   "skillLearned": "God of Thunder",
+   "skillLearned": null,
    "questGiver": "Heimdall",
    "sideTasks": [
     {
@@ -807,6 +867,12 @@
      "name": "Defeat Fire Raider",
      "count": 2,
      "silver": 140
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 5,
+     "silver": 80
     }
    ],
    "foes": [
@@ -882,6 +948,12 @@
      "name": "Defeat Venom Draugr",
      "count": 2,
      "silver": 150
+    },
+    {
+     "kind": "chests",
+     "name": "Open every chest",
+     "count": 5,
+     "silver": 80
     }
    ],
    "foes": [
@@ -989,7 +1061,7 @@
   {
    "name": "Thunder Pulse",
    "slug": "thunder-pulse",
-   "what": "Hammer: driven into the ground, a ring of lightning. Bare hands: a thunderclap. Strikes every enemy close by.",
+   "what": "Hammer: driven into the ground, a ring of lightning. Bare hands: a thunderclap. Strikes every enemy close by. Awakened: a second, wider ring follows.",
    "learnedBy": "Defeat Hrim at the end of chapter 1.",
    "images": {
     "hammer": "assets/skills/thunder-pulse_hammer_art.png",
@@ -999,8 +1071,8 @@
   {
    "name": "Charged Crush",
    "slug": "charged-crush",
-   "what": "Thor leaps and brings thunder down in one crushing blow ahead. Heavy damage; it breaks a guard.",
-   "learnedBy": "The wedding gear task of chapter 3.",
+   "what": "Thor leaps and brings thunder down in one crushing blow ahead. Heavy damage; it breaks a guard. Awakened: the ground cracks to both sides.",
+   "learnedBy": "Defeat Thrym at the end of chapter 3.",
    "images": {
     "hammer": "assets/skills/charged-crush_hammer_art.png",
     "fist": "assets/skills/charged-crush_fist_art.png"
@@ -1019,8 +1091,8 @@
   {
    "name": "Thunder Dash",
    "slug": "thunder-dash",
-   "what": "Thor shoots forward as a streak of lightning, straight through enemies. Nothing can hit him on the way.",
-   "learnedBy": "The gathering task of chapter 8.",
+   "what": "Thor shoots forward as a streak of lightning, straight through enemies. Nothing can hit him on the way. Awakened: his trail stays alive and stings.",
+   "learnedBy": "Defeat Hrungnir at the end of chapter 4.",
    "images": {
     "hammer": "assets/skills/thunder-dash_hammer_art.png",
     "fist": "assets/skills/thunder-dash_fist_art.png"
@@ -1030,7 +1102,7 @@
    "name": "Rage",
    "slug": "rage",
    "what": "Hits fill the rage meter; when full, tap Rage: for 8 seconds a flame burns round Thor and every blow is 20% stronger.",
-   "learnedBy": "The gathering task of chapter 9.",
+   "learnedBy": "Defeat Jörmungandr at the end of chapter 6.",
    "images": {
     "hammer": "assets/skills/rage_hammer_art.png",
     "fist": "assets/skills/rage_fist_art.png"
@@ -1039,8 +1111,8 @@
   {
    "name": "Storm Anchor",
    "slug": "storm-anchor",
-   "what": "With the hammer: Thor is pulled along a tether of lightning to where it is, striking every foe on the way. Bare-handed: he throws a mark of lightning and is pulled to it.",
-   "learnedBy": "The gathering task of chapter 10.",
+   "what": "With the hammer: Thor is pulled along a tether of lightning to where it is, striking every foe on the way. Bare-handed: he throws a mark of lightning and is pulled to it. Awakened: where he lands the storm draws foes in.",
+   "learnedBy": "Defeat Garmr at the end of chapter 8.",
    "images": {
     "hammer": "assets/skills/storm-anchor_hammer_art.png",
     "fist": "assets/skills/storm-anchor_fist_art.png"
@@ -1049,8 +1121,8 @@
   {
    "name": "God of Thunder",
    "slug": "god-of-thunder",
-   "what": "While in Rage, tap Rage again: Thor raises the hammer to the sky and lightning strikes everything around him.",
-   "learnedBy": "The gathering task of chapter 11.",
+   "what": "While in Rage, tap Rage again: Thor raises the hammer to the sky and lightning strikes everything around him. Awakened: a bolt also falls on each of up to three foes in reach.",
+   "learnedBy": "Defeat Surtr at the end of chapter 10.",
    "images": {
     "hammer": "assets/skills/god-of-thunder_hammer_art.png",
     "fist": "assets/skills/god-of-thunder_fist_art.png"

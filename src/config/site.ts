@@ -32,7 +32,7 @@ export const site = {
 
   themeColor: '#0B1220',
   /** Date of the last general content update: used for sitemap lastmod of pages without their own date. */
-  lastUpdated: '2026-12-14',
+  lastUpdated: '2026-12-16',
   /** "Last updated" date printed on the Privacy Policy, Terms of Service and Policies pages. */
   legalUpdated: '2026-12-14',
 };

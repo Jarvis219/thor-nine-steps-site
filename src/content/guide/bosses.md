@@ -3,7 +3,7 @@ title: Facing the Bosses
 description: 'General advice for the twelve boss fights of THOR: NINE STEPS, and where each boss waits.'
 order: 6
 date: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-16
 image: screens/boss_devourer_of_light.jpg
 imageAlt: Thor fights the Devourer of Light under an eclipsed sun
 imagePosition: 40% 50%
@@ -24,4 +24,8 @@ Every arena has a danger of its own (falling ice, lava, lightning, venom): watch
 
 ## If a fight is too hard
 
-If a fight is too hard, [train](/guide/training/) first, or go back to earlier chapters for the [side tasks](/guide/side-tasks/) you skipped.
+If a fight is too hard, [train](/guide/training/) first: the [side tasks](/guide/side-tasks/) of each map pay the silver for it. Bosses and foes grow stronger from chapter to chapter.
+
+## What a boss leaves
+
+Six of the bosses teach a [thunder skill](/guide/skills/) when they fall: Hrim, Thrym, Hrungnir, Jörmungandr, Garmr and Surtr.
