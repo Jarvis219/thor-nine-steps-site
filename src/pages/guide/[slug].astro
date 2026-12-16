@@ -51,7 +51,7 @@ const og = `guide-${entry.id}`;
   jsonLd={[articleLd({ headline: d.title, description: d.description, path, image: ogUrl(og), published: d.date.toISOString(), modified: d.updated.toISOString() })]}
 >
   <header class="band">
-    {!d.imageIcon && <Pic src={d.image} alt="" decorative widths={[640, 1200, 1920]} sizes="100vw" eager class="fill" position={d.imagePosition} />}
+    {!d.imageIcon && <Pic src={d.image} alt="" decorative widths={[640, 1200, 1920]} sizes="100vw" eager priority class="fill" position={d.imagePosition} />}
     <div class="shade" aria-hidden="true"></div>
     <div class="wrap band-in ph-c">
       <p class="kicker">Guide · Last updated <time datetime={isoDate(d.updated)}>{formatDate(d.updated)}</time></p>

@@ -31,7 +31,7 @@ Everything site-wide lives in this one file.
 | `appStoreUrl`, `googlePlayUrl` | `null` shows "Coming soon" badges. When both are set, the badges become links and the share pictures drop "Coming soon". |
 | `releaseDate` | `"YYYY-MM-DD"` or `null` ("coming soon"). |
 | `country` | Governing law in the Terms; `null` uses neutral wording. |
-| `lastUpdated`, `legalUpdated` | Sitemap `lastmod` for general pages; "Last updated" on the legal pages. |
+| `lastUpdated`, `legalUpdated` | Sitemap `lastmod` for general pages; "Last updated" on the legal pages and their sitemap `lastmod`. |
 
 Internal links and asset URLs go through `href()` in `src/lib/url.ts`. Links inside Markdown are written
 root-relative (`/guide/skills/`), which is correct while `base` is `/`.
@@ -107,5 +107,7 @@ The site sets no cookies and has no forms, ads or third-party scripts other than
 
 - Fill `supportEmail`, store URLs, `releaseDate` and `country` in `src/config/site.ts`.
 - Add the FAQ answer about ads and purchases in `src/data/faq.ts` (left out until the release model is decided).
-- Have the Privacy Policy, Terms and fan-content rules reviewed; they are drafts.
+- Have the Privacy Policy, Terms and fan-content rules read by someone with legal training. They are public and
+  indexed on purpose (the owner, 2026-12-16): the App Store and the game's Credits link to them, so keeping them out
+  of search would hide nothing. Their text matches the game as of that day; no lawyer has read it.
 - The game's Credits screen opens `/support/`, `/privacy/` and `/terms/`: point it at the final domain.

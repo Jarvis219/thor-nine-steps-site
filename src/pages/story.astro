@@ -14,7 +14,7 @@ const acts = [
 ].map((a) => ({ ...a, chapters: chapters.filter((c) => c.number >= a.range[0] && c.number <= a.range[1]) }));
 ---
 <Base
-  title="The Story — Thor, the Nine Realms and Ragnarök"
+  title="The Story of THOR: NINE STEPS — Nine Realms to Ragnarök"
   description="The story of THOR: NINE STEPS: how Thor wins and loses Mjölnir, who stands against him across the Nine Realms, and the nine steps at the end."
   path="/story/"
   active="story"
@@ -23,7 +23,7 @@ const acts = [
   crumbs={[{ label: 'Story', path: '/story/' }]}
 >
   <header class="top">
-    <Pic src="splash.jpg" alt="Mjölnir stands on a rock under a bolt of lightning" widths={[800, 1400, 1920]} sizes="100vw" eager class="fill" position="50% 45%" />
+    <Pic src="splash.jpg" alt="Mjölnir stands on a rock under a bolt of lightning" widths={[800, 1400, 1920]} sizes="100vw" eager priority class="fill" position="50% 45%" />
     <div class="shade top-shade" aria-hidden="true"></div>
     <div class="wrap top-in">
       <div class="orn" aria-hidden="true"><span></span></div>

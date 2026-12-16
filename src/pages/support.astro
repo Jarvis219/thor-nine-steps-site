@@ -6,7 +6,7 @@ import { href } from '../lib/url';
 import { faqLd } from '../lib/jsonld';
 import { faq } from '../data/faq';
 import { noEmailLine } from '../lib/contact';
-const include = ['your device model and OS version', 'the game version (shown on the title screen)', 'the chapter you are in', 'what happened and what you expected', 'a screenshot if you can'];
+const include = ['your device model and OS version', 'the game version (on the game\'s page in the App Store or Google Play)', 'the chapter you are in', 'what happened and what you expected', 'a screenshot if you can'];
 ---
 <Base
   title="Support and FAQ — THOR: NINE STEPS"
@@ -17,7 +17,7 @@ const include = ['your device model and OS version', 'the game version (shown on
   jsonLd={[faqLd(faq)]}
 >
   <header class="top">
-    <Pic src="support_background.jpg" alt="" decorative widths={[640, 1200, 1920]} sizes="100vw" eager class="fill" position="50% 60%" />
+    <Pic src="support_background.jpg" alt="" decorative widths={[640, 1200, 1920]} sizes="100vw" eager priority class="fill" position="50% 60%" />
     <div class="shade top-shade" aria-hidden="true"></div>
     <div class="wrap top-in ph-c">
       <h1>Support</h1>

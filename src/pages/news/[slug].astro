@@ -6,6 +6,7 @@ import { href, abs } from '../../lib/url';
 import { fitTitle, formatDate, isoDate, releaseText } from '../../lib/format';
 import { articleLd } from '../../lib/jsonld';
 import { ogUrl } from '../../lib/og-keys';
+import { site } from '../../config/site';
 
 export async function getStaticPaths() {
   const all = (await getCollection('news')).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
@@ -22,7 +23,8 @@ const before = paras.slice(0, cut).map((p) => p + '</p>').join('');
 const after = paras.slice(cut).join('</p>');
 const path = `/news/${entry.id}/`;
 const modified = d.updated ?? d.date;
-const title = fitTitle(d.title, [' — THOR: NINE STEPS News', ' — THOR: NINE STEPS', ' — News', '']);
+// A headline that already names the game gets no second mention of it.
+const title = d.title.includes(site.name) ? fitTitle(d.title, [' — News', '']) : fitTitle(d.title, [' — THOR: NINE STEPS News', ' — THOR: NINE STEPS', ' — News', '']);
 const og = `news-${entry.id}`;
 const u = encodeURIComponent(abs(path));
 const t = encodeURIComponent(d.title);
@@ -51,7 +53,7 @@ const share = [
       <p>{d.description}</p>
     </header>
     <figure class="wrap hero">
-      <Pic src={d.image} alt={d.imageAlt} widths={[640, 1200, 1920]} sizes="(max-width: 1120px) 100vw, 1072px" eager position={d.imagePosition} />
+      <Pic src={d.image} alt={d.imageAlt} widths={[640, 1200, 1920]} sizes="(max-width: 1120px) 100vw, 1072px" eager priority position={d.imagePosition} />
     </figure>
     <div class="col">
       <div class="prose post dropcap">

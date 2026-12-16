@@ -26,7 +26,16 @@ const hasTablets = c.sideTasks.some((t) => t.kind === 'read');
 const hammerText =
   c.number === 2 ? 'The hammer is forged here.' : 'The hammer is won back here.';
 const title = fitTitle(`Chapter ${c.number}: ${c.title}`, [' — THOR: NINE STEPS', '']);
-const description = `Chapter ${c.number} of THOR: NINE STEPS: ${firstSentence(c.story)} Boss: ${boss.name}. Side tasks, foes and rewards.`;
+// The boss and the chapter's number are what is searched for: they stay, and the story's first sentence fills what
+// is left of about 155 characters, cut at a word.
+const tail = ` Boss: ${boss.name}.`;
+const lead = `Chapter ${c.number} of THOR: NINE STEPS: `;
+const room = 155 - lead.length - tail.length;
+const first = firstSentence(c.story);
+const told = first.length <= room ? first : first.slice(0, room - 1).replace(/[\s,;:]+\S*$/, '') + '…';
+const more = ' Side tasks, foes and rewards.';
+const short = `${lead}${told}${tail}`;
+const description = short.length + more.length <= 158 ? short + more : short;
 const hasGain = c.grantsHammer || taught.length > 0;
 ---
 <Base
@@ -39,7 +48,7 @@ const hasGain = c.grantsHammer || taught.length > 0;
   ogImageAlt={`Chapter ${c.number}: ${c.title}. Boss: ${boss.name}.`}
 >
   <header class="top">
-    <Pic src={c.images.art} alt={`Painted art for chapter ${c.number}, ${c.title}`} widths={[640, 1200]} sizes="100vw" eager class="fill" />
+    <Pic src={c.images.art} alt={`Painted art for chapter ${c.number}, ${c.title}`} widths={[640, 1200]} sizes="100vw" eager priority class="fill" />
     <div class="shade top-shade" aria-hidden="true"></div>
     <div class="wrap top-in ph-c">
       <div class="top-row">

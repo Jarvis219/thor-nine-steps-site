@@ -7,12 +7,12 @@
  */
 import { site } from '../config/site';
 import { href } from '../lib/url';
-interface Props { size?: 'sm' | 'lg'; link?: string; class?: string }
-const { size = 'sm', link = href('/#get'), class: cls } = Astro.props;
+interface Props { size?: 'sm' | 'lg'; link?: string; class?: string; eager?: boolean }
+const { size = 'sm', link = href('/#get'), class: cls, eager = false } = Astro.props;
 const height = size === 'lg' ? 54 : 40;
 const stores = [
-  { url: site.appStoreUrl, src: href('/badges/appstore-en.svg'), w: 119.664, h: 40, alt: 'Download on the App Store' },
-  { url: site.googlePlayUrl, src: href('/badges/googleplay-en.png'), w: 564, h: 168, alt: 'Get it on Google Play' },
+  { url: site.appStoreUrl, src: href('/badges/appstore-en.svg'), w: 119.664, h: 40, alt: 'Download on the App Store', soon: 'App Store: coming soon' },
+  { url: site.googlePlayUrl, src: href('/badges/googleplay-en.png'), w: 564, h: 168, alt: 'Get it on Google Play', soon: 'Google Play: coming soon' },
 ];
 ---
 <div class:list={['badges', size, cls]}>
@@ -23,7 +23,7 @@ const stores = [
       target={s.url ? '_blank' : undefined}
       rel={s.url ? 'noopener' : undefined}
     >
-      <img src={s.src} alt={s.alt} width={Math.round((s.w / s.h) * height)} height={height} loading="lazy" decoding="async" />
+      <img src={s.src} alt={s.url ? s.alt : s.soon} width={Math.round((s.w / s.h) * height)} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       {!s.url && <span class="sb-tag">Coming soon</span>}
     </a>
   ))}

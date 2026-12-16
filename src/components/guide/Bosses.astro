@@ -12,7 +12,7 @@ import { bosses, bossLines, chapterByNumber } from '../../lib/game';
       return (
         <li>
           <a href={href(c.url)} class="card">
-            <Image src={asset(b.image)} alt="" width={164} loading="lazy" />
+            <Image src={asset(b.image)} alt={b.name} width={164} loading="lazy" />
             <span>
               <small>Chapter {c.number} · {c.title}</small>
               <b>{b.name}</b>

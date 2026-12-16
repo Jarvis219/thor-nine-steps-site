@@ -3,7 +3,12 @@ import { abs } from './url';
 
 export interface Crumb { label: string; path: string }
 
-const org = () => ({ '@type': 'Organization', name: site.developer, url: abs('/') });
+const org = () => ({
+  '@type': 'Organization',
+  name: site.developer,
+  url: abs('/'),
+  logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 },
+});
 
 export const breadcrumbLd = (crumbs: Crumb[]) => ({
   '@context': 'https://schema.org',
@@ -20,7 +25,11 @@ export const webSiteLd = () => ({
   publisher: org(),
 });
 
-export const videoGameLd = (description: string, image: string) => ({
+/**
+ * The game. Until a store link is set it is announced, not on sale: the offer says so (PreOrder) and names no
+ * install link; no claim that it is free of charge, since the full game is a purchase.
+ */
+export const videoGameLd = (description: string, image: string, screenshots: string[] = []) => ({
   '@context': 'https://schema.org',
   '@type': 'VideoGame',
   name: site.name,
@@ -30,14 +39,17 @@ export const videoGameLd = (description: string, image: string) => ({
   genre: 'Action',
   gamePlatform: ['iOS', 'Android'],
   operatingSystem: 'iOS, Android',
-  applicationCategory: 'Game',
+  applicationCategory: 'GameApplication',
   playMode: 'SinglePlayer',
+  numberOfPlayers: 1,
   inLanguage: 'en',
-  isAccessibleForFree: true,
+  ...(screenshots.length ? { screenshot: screenshots } : {}),
   offers: {
     '@type': 'Offer',
     price: '0',
     priceCurrency: 'USD',
+    availability: site.appStoreUrl || site.googlePlayUrl ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+    url: abs('/'),
     description: `Free to download; the first ${site.freeChapters} chapters are free, one in-app purchase opens the rest.`,
   },
   author: org(),

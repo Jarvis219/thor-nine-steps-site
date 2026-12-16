@@ -1,6 +1,6 @@
 ---
 title: Side Tasks, Rune Doors and the Story Map
-description: 'The five side tasks in every chapter of THOR: NINE STEPS, why the way on stays shut until they are done, how rune doors open, and how to replay chapters from the story map.'
+description: 'The five side tasks in every chapter of THOR: NINE STEPS, why the way on stays shut until they are done, how rune doors open, and the story map.'
 order: 5
 date: 2026-12-14
 updated: 2026-12-16

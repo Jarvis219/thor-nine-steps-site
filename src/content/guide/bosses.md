@@ -1,6 +1,6 @@
 ---
 title: Facing the Bosses
-description: 'General advice for the twelve boss fights of THOR: NINE STEPS, and where each boss waits.'
+description: 'How the twelve boss fights of THOR: NINE STEPS work: health and posture, the dash, arena dangers, which bosses teach a skill, and where each one waits.'
 order: 6
 date: 2026-12-14
 updated: 2026-12-16

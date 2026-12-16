@@ -27,7 +27,7 @@ const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%']
     style={`object-position:${focus}`}
   />
   <div class="shade cc-shade" aria-hidden="true"></div>
-  <Pic src={boss.image} alt="" widths={[]} forHeight={230} sizes={`${bossW}px`} eager={eager} class="cc-boss" />
+  <Pic src={boss.image} alt={boss.name} widths={[]} forHeight={230} sizes={`${bossW}px`} eager={eager} class="cc-boss" />
   <div class="cc-top">
     <span class="disc" aria-hidden="true">{c.number}</span>
     <span class="cc-n">Chapter {c.number}</span>

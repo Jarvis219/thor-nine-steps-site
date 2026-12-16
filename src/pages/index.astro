@@ -6,7 +6,7 @@ import Pic from '../components/Pic.astro';
 import ChapterCard from '../components/ChapterCard.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import { asset } from '../lib/images';
-import { href } from '../lib/url';
+import { href, abs } from '../lib/url';
 import { ogUrl } from '../lib/og-keys';
 import { site } from '../config/site';
 import { formatDate, isoDate } from '../lib/format';
@@ -73,20 +73,20 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   description={description}
   path="/"
   active="game"
-  jsonLd={[videoGameLd(description, ogUrl('home')), webSiteLd()]}
+  jsonLd={[videoGameLd(description, ogUrl('home'), galleryFull.slice(0, 5).map((src) => abs(src))), webSiteLd()]}
   preload={{ srcset: heroAvif.srcSet.attribute, sizes: '100vw', type: 'image/avif' }}
 >
   <!-- HERO -->
   <section aria-label="Intro" class="hero">
-    <Pic src="hero.jpg" alt="Thor raises Mjölnir into the lightning on a cliff above a stormy fjord" widths={heroWidths} sizes="100vw" eager class="fill hero-img" />
+    <Pic src="hero.jpg" alt="Thor raises Mjölnir into the lightning on a cliff above a stormy fjord" widths={heroWidths} sizes="100vw" eager priority class="fill hero-img" />
     <div class="shade hero-shade" aria-hidden="true"></div>
     <div class="hero-fade" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-col">
         <Pic src="logo.png" alt={site.name} widths={[300, 480, 600, 960]} sizes="(max-width: 600px) 300px, (max-width: 900px) 420px, 480px" eager class="hero-logo" />
-        <h1>Nine steps. One god. The end of the world.</h1>
+        <h1><span class="sr-only">{site.name}: </span>Nine steps. One god. The end of the world.</h1>
         <p class="hero-p">Fight through twelve chapters of Norse myth as Thor — forge Mjölnir, outwit giants and gods, and walk the last nine steps to face the Midgard Serpent.</p>
-        <div id="get"><StoreBadges size="lg" link="#get" /></div>
+        <div id="get"><StoreBadges size="lg" link="#get" eager /></div>
         {!storesLive && <p class="hero-note">{comingNote}</p>}
         <p class="hero-note">The first {site.freeChapters} chapters are free. One purchase opens the rest. No ads.</p>
       </div>
@@ -228,7 +228,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
         </article>
         <article>
           <Pic src="screens/story_map.jpg" alt="The story map, showing each chapter and its side-task tally" widths={[480, 800]} sizes="(max-width: 600px) 100vw, 360px" class="ft-img" />
-          <div class="ft-txt"><h3>Replay any chapter</h3><p>Finished chapters stay open on the story map; go back for the side tasks you missed.</p></div>
+          <div class="ft-txt"><h3>Replay any chapter</h3><p>Every chapter you have reached stays open on the story map: play it again whenever you like.</p></div>
         </article>
         <article>
           <Pic src="screens/boss_thrym.jpg" alt="The on-screen stick and skill buttons during the Thrym fight" widths={[480, 800]} sizes="(max-width: 600px) 100vw, 360px" class="ft-img" position="100% 100%" />
@@ -301,7 +301,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
         <a href={href('/guide/skills/')} class="lc card">
           <div class="lc-img"><Pic src="skills/thunder-dash_hammer_art.png" alt="Thor dashes through two foes as a streak of lightning" widths={[480]} sizes="360px" position="30% 50%" /><div aria-hidden="true"></div></div>
           <div class="lc-medal" aria-hidden="true"><div><Image src={asset('skills/god-of-thunder_hammer_icon.png')} alt="" width={124} height={124} loading="lazy" /></div></div>
-          <div class="lc-txt"><span class="lc-k">Guide</span><h3>{skillsGuide?.data.title ?? capitalize(skillCountPhrase)}</h3><p>What each skill does with the hammer and bare-handed, and which chapter teaches it.</p><span class="lc-go">See all skills →</span></div>
+          <div class="lc-txt"><span class="lc-k">Guide</span><h3>{skillsGuide?.data.title ?? capitalize(skillCountPhrase)}</h3><p>What each skill does with the hammer and bare-handed, and which boss teaches it.</p><span class="lc-go">See all skills →</span></div>
         </a>
         <a href={href('/chapters/')} class="lc card">
           <div class="lc-img"><Pic src="chapters/ch06.jpg" alt="The open sea where Thor fishes for the World Serpent" widths={[600, 1200]} sizes="(max-width: 700px) 100vw, 520px" position="45% 50%" /><div aria-hidden="true"></div></div>

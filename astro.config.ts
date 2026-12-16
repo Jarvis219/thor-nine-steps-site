@@ -31,7 +31,8 @@ export default defineConfig({
       filter: (page) => !page.includes('/404'),
       serialize(item) {
         const path = new URL(item.url).pathname.slice(basePath.length);
-        item.lastmod = new Date(`${dates.get(path) ?? site.lastUpdated}T00:00:00Z`).toISOString();
+        const legal = ['/privacy/', '/terms/', '/policy/'].includes(path);
+        item.lastmod = new Date(`${dates.get(path) ?? (legal ? site.legalUpdated : site.lastUpdated)}T00:00:00Z`).toISOString();
         return item;
       },
     }),

@@ -6,13 +6,17 @@ interface Props {
   src: string; alt: string; widths: number[]; sizes: string;
   /** Display height in CSS px for pictures sized by height (cut-outs): adds matching 1x/2x widths. */
   forHeight?: number;
-  class?: string; eager?: boolean; position?: string; decorative?: boolean; quality?: number;
+  /** `eager`: not lazy (above the fold). `priority`: the page's one hero picture, fetched before the rest. */
+  class?: string; eager?: boolean; priority?: boolean; position?: string; decorative?: boolean; quality?: number;
   [attr: `data-${string}`]: string | number | undefined;
 }
-const { src, alt, widths, sizes, forHeight, class: cls, eager = false, position, decorative = false, quality, ...rest } = Astro.props;
+const { src, alt, widths, sizes, forHeight, class: cls, eager = false, priority = false, position, decorative = false, quality, ...rest } = Astro.props;
 const meta = asset(src);
 const byHeight = forHeight ? [1, 2].map((d) => Math.round((forHeight * d * meta.width) / meta.height)) : [];
-const w = [...new Set([...widths, ...byHeight])].filter((x) => x <= meta.width).sort((a, b) => a - b);
+const asked = [...new Set([...widths, ...byHeight])].sort((a, b) => a - b);
+const fit = asked.filter((x) => x <= meta.width);
+// A source narrower than the widest width asked for is also offered at its own width, the most it has.
+const w = fit.length < asked.length && !fit.includes(meta.width) ? [...fit, meta.width] : fit;
 ---
 <Picture
   src={meta}
@@ -24,8 +28,8 @@ const w = [...new Set([...widths, ...byHeight])].filter((x) => x <= meta.width).
   quality={quality}
   aria-hidden={decorative ? 'true' : undefined}
   loading={eager ? 'eager' : 'lazy'}
-  fetchpriority={eager ? 'high' : undefined}
-  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={priority ? 'high' : undefined}
+  decoding={priority ? 'sync' : 'async'}
   class={cls}
   style={position ? `object-position:${position}` : undefined}
   {...rest}
