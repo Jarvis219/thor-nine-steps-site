@@ -5,7 +5,7 @@
  */
 export const site = {
   /** Origin the site is served from, no trailing slash. Provisional until the Vercel project exists. */
-  url: 'https://thor-nine-steps.vercel.app',
+  url: 'https://thor.jarvistran.it.com',
   /** Path the site lives under. "/" for a domain root. */
   base: '/',
 
