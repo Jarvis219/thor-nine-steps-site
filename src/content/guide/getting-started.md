@@ -3,7 +3,7 @@ title: Getting Started
 description: 'New to THOR: NINE STEPS? How the game is laid out: maps, rune stones, the hammer, skills, silver and the story map.'
 order: 1
 date: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-17
 image: title_screen.jpg
 imageAlt: Thor rests a hand on a glowing rune stone
 imagePosition: 60% 35%
@@ -19,7 +19,7 @@ Thor starts bare-handed. The hammer Mjölnir is forged in [chapter 2](/chapters/
 
 ## Rune stones
 
-Rune stones are where Thor rests: resting heals him, saves the game, and brings the map's foes back. If Thor falls, he returns to the last rune stone.
+Rune stones are where Thor rests: resting heals him and saves the game. If Thor falls, he returns to the last rune stone. A foe he has beaten stays down while he is in the chapter, whether he rests or falls.
 
 ## Thunder, rage and silver
 
