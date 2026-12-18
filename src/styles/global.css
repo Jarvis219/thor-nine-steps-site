@@ -514,7 +514,8 @@ a.card:hover {
   gap: 4px;
 }
 .toc a {
-  display: inline-block;
+  /* inline, not inline-block: a long heading wraps after its number instead of dropping under it */
+  display: inline;
   padding: 2px 0;
   color: var(--soft);
   text-decoration: none;

@@ -3,7 +3,7 @@ title: Getting Started
 description: 'New to THOR: NINE STEPS? How the game is laid out: maps, rune stones, the hammer, skills, silver and the story map.'
 order: 1
 date: 2026-12-14
-updated: 2026-12-17
+updated: 2026-12-18
 image: title_screen.jpg
 imageAlt: Thor rests a hand on a glowing rune stone
 imagePosition: 60% 35%
@@ -25,8 +25,10 @@ Rune stones are where Thor rests: resting heals him and saves the game. If Thor 
 
 - Blows fill two meters: thunder, which skills spend, and rage.
 - Silver (from coins, chests and side tasks) and rune shards pay for [training](/guide/training/) in the pause menu.
+- Thor's health is shown as a number on its bar, on the same scale as the damage numbers.
+- Each new chapter begins with full health and a full thunder meter.
 - A red glow at the edges of the screen means Thor's health is low.
 
 ## Saving and playing offline
 
-The game saves by itself and plays fully offline.
+The game saves by itself and plays fully offline. After the last chapter the end credits roll over the world after Ragnarök.

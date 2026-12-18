@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { asset } from '../../lib/images';
-import { training } from '../../lib/game';
+import { training, runes } from '../../lib/game';
 ---
 <section aria-labelledby="thors-strengths" class="blk">
   <h2 id="thors-strengths">Thor's strengths</h2>
@@ -14,7 +14,29 @@ import { training } from '../../lib/game';
     ))}
   </ul>
 </section>
+{runes.length > 0 && (
+  <section aria-labelledby="twelve-rune-charms" class="blk">
+    <h2 id="twelve-rune-charms">The twelve rune charms</h2>
+    <p class="lead">Brokkr sells twelve charms. Each is bought and raised through three ranks, and Thor wears up to three at once.</p>
+    <ul class="tr">
+      {runes.map((r) => (
+        <li>
+          <Image src={asset(r.icon)} alt="" width={128} height={128} loading="lazy" />
+          <div><h3>{r.name}</h3><p>{r.what}</p></div>
+        </li>
+      ))}
+    </ul>
+    <ul class="tr offer">
+      <li>
+        <Image src={asset('assets/icons/rune_offering.png')} alt="" width={128} height={128} loading="lazy" />
+        <div><h3>Valhalla's offering</h3><p>Once every strength is trained to the top: silver for Valhalla's fire, each offering +1% damage and health, with no limit.</p></div>
+      </li>
+    </ul>
+  </section>
+)}
 <style>
+  .offer { margin-top: 12px; }
+  .lead { font-size: 16px; line-height: 1.5; color: var(--soft); margin: 0 0 14px; }
   .tr { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 12px; }
   .tr li { display: flex; align-items: center; gap: 16px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; }
   .tr :global(img) { width: 64px; height: 64px; flex-shrink: 0; filter: drop-shadow(0 0 12px rgba(242,194,122,0.3)); }

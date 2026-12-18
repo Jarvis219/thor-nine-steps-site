@@ -16,12 +16,15 @@ export interface Boss { chapter: number; name: string; image: string }
 export interface Skill { name: string; slug: string; what: string; learnedBy: string; images: { hammer: string; fist: string } }
 export interface Training { name: string; what: string; icon: string }
 export interface Control { name: string; what: string }
+export interface Rune { name: string; what: string; icon: string }
 
 export const chapters = raw.chapters as Chapter[];
 export const bosses = raw.bosses as Boss[];
 export const skills = raw.skills as Skill[];
 export const training = raw.training as Training[];
 export const controls = raw.controls as Control[];
+/** The twelve rune charms Brokkr sells (the game's D178); empty in an export older than them. */
+export const runes = ((raw as { runes?: Rune[] }).runes ?? []) as Rune[];
 
 /** Boss lines from the web brief (landing copy), by chapter. Chapter 12 has no line in the brief. */
 export const bossLines: Record<number, string> = {

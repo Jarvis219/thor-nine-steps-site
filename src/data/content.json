@@ -1206,5 +1206,67 @@
    "name": "Quests",
    "what": "open the quest log"
   }
+ ],
+ "runes": [
+  {
+   "name": "Fury",
+   "what": "A rune of crossed lightning: more of Thor's blows land as criticals.",
+   "icon": "assets/icons/rune_fury.png"
+  },
+  {
+   "name": "The Edge",
+   "what": "An axe's edge cut in stone: critical blows strike deeper still.",
+   "icon": "assets/icons/rune_edge.png"
+  },
+  {
+   "name": "Blood",
+   "what": "Drops of blood into a cup: part of every hit he lands comes back as health.",
+   "icon": "assets/icons/rune_blood.png"
+  },
+  {
+   "name": "Iron",
+   "what": "A shield boss of iron: every blow that reaches Thor hurts less.",
+   "icon": "assets/icons/rune_iron.png"
+  },
+  {
+   "name": "Storm",
+   "what": "A swirl of wind round a bolt: thunder fills faster with every hit.",
+   "icon": "assets/icons/rune_storm.png"
+  },
+  {
+   "name": "Wrath",
+   "what": "A horned helm in flame: Rage burns longer once it is lit.",
+   "icon": "assets/icons/rune_wrath.png"
+  },
+  {
+   "name": "The Wind",
+   "what": "A winged boot: Thor runs faster.",
+   "icon": "assets/icons/rune_wind.png"
+  },
+  {
+   "name": "Returning",
+   "what": "A hammer that comes home: the thrown hammer hits harder, out and back.",
+   "icon": "assets/icons/rune_returning.png"
+  },
+  {
+   "name": "Giant-slayer",
+   "what": "A giant's cracked skull: every blow hits bosses and heavy foes harder.",
+   "icon": "assets/icons/rune_giant.png"
+  },
+  {
+   "name": "Life",
+   "what": "A sprig of Yggdrasil round a heart: Thor can take more before he falls.",
+   "icon": "assets/icons/rune_life.png"
+  },
+  {
+   "name": "Fortune",
+   "what": "A silver coin and its rune: more silver from coins, chests, tasks and bosses.",
+   "icon": "assets/icons/rune_fortune.png"
+  },
+  {
+   "name": "Last Stand",
+   "what": "A fist through a broken shield: while his health is low, Thor's blows hit far harder.",
+   "icon": "assets/icons/rune_last_stand.png"
+  }
  ]
 }
