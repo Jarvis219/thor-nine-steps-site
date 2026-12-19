@@ -1164,47 +1164,47 @@
  "controls": [
   {
    "name": "Stick",
-   "what": "walk and climb; pull down to drop under a stair"
+   "what": "Walk and climb"
   },
   {
    "name": "Attack",
-   "what": "tap again and again; the last blow breaks guards"
+   "what": "Tap for a combo"
   },
   {
    "name": "Jump",
-   "what": "tap; on a ladder, jump off it"
+   "what": "Tap to jump"
   },
   {
    "name": "Dash",
-   "what": "a quick dodge through a blow"
+   "what": "Dodge an attack"
   },
   {
    "name": "Storm Strike",
-   "what": "lightning onto the nearest foe ahead"
+   "what": "Strike with lightning"
   },
   {
    "name": "Hammer",
-   "what": "throw it; tap again to call it back"
+   "what": "Throw or recall"
   },
   {
    "name": "Skills 1–4",
-   "what": "each skill learned has its own button"
+   "what": "Use learned skills"
   },
   {
    "name": "Rage",
-   "what": "when the rage meter is full"
+   "what": "Activate at full rage"
   },
   {
    "name": "Talk",
-   "what": "talk, read, open chests, rest"
+   "what": "Interact or open"
   },
   {
    "name": "Pause",
-   "what": "open the menu"
+   "what": "Open menu"
   },
   {
    "name": "Quests",
-   "what": "open the quest log"
+   "what": "View quest log"
   }
  ],
  "runes": [
