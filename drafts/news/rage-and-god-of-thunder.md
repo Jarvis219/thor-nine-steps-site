@@ -1,0 +1,47 @@
+---
+title: 'Rage and God of Thunder: Thor''s Strongest Moments'
+description: 'How Rage and God of Thunder work in THOR: NINE STEPS: filling the meter, 8 seconds of stronger blows, and calling down lightning on every foe.'
+date: 2027-01-01
+image: skills/rage_hammer_art.png
+imageAlt: Thor in Rage, a flame burning round him
+tags: [Guide]
+figure:
+  images:
+    - src: skills/rage_hammer_art.png
+      alt: Rage with the hammer
+    - src: skills/god-of-thunder_hammer_art.png
+      alt: God of Thunder with the hammer
+  caption: Rage first, then God of Thunder.
+  after: 3
+---
+
+Two of Thor's seven skills share one button. Used well, they win the hardest fights in THOR: NINE STEPS.
+
+## Rage
+
+Rage is learned from Jörmungandr at the end of [chapter 6](/chapters/the-serpent-around-the-world/).
+
+- Every hit Thor lands fills the rage meter.
+- When it is full, tap **Rage**. For 8 seconds a flame burns round Thor and every blow is 20% stronger.
+- Rage has no ranks: it deals no blow of its own, it makes the others stronger.
+
+## God of Thunder
+
+God of Thunder is learned from Surtr at the end of [chapter 10](/chapters/the-fire-of-muspelheim/).
+
+- While Rage is burning, tap **Rage** again.
+- Thor raises the hammer to the sky and lightning strikes everything around him. It spends what is left of Rage.
+- It works in mid-air too, with a pose of its own.
+- At rank III it is awakened: a bolt also falls on each of up to three foes in reach.
+
+## Making the most of it
+
+**Save Rage for the boss.** The meter fills from every hit, so it will be full again soon enough, but a full meter at the start of a boss fight is worth a lot. It empties if Thor falls, so do not hold it too long.
+
+**Light Rage, then spend it.** Eight seconds is short. Light it when the boss is open, use your strongest skills inside it, and end with God of Thunder, since that spends the rest of the Rage.
+
+**Fill it faster.** The Spirit strength makes thunder and rage fill faster with every hit. The **Wrath** rune charm makes Rage burn longer.
+
+**Use it on crowds.** God of Thunder strikes everything around Thor, which makes it just as good when foes surround him.
+
+See [the seven thunder skills](/guide/skills/) for all of them, and [the training guide](/guide/training/) for ranks and charms.

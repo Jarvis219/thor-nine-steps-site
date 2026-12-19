@@ -1,0 +1,34 @@
+---
+title: 'Loki: Thor''s Friend, Thor''s Enemy'
+description: 'Who is Loki in Norse mythology? Thor''s clever travelling companion, then the gods'' enemy at Ragnarök, and his two roles in THOR: NINE STEPS.'
+date: 2027-01-01
+image: screens/boss_loki.jpg
+imageAlt: Thor fights Loki, Weaver of Illusions
+tags: [Myth]
+---
+
+No figure in Norse myth is harder to pin down than Loki. THOR: NINE STEPS gives him two faces, one early and one late.
+
+## Loki in the myths
+
+Loki is the son of a giant but lives among the gods, a blood-brother of Odin. He is clever, funny and a shape-changer. He causes most of the gods' troubles and then gets them out again:
+
+- he cuts off Sif's hair, and to make up for it gets the dwarves to forge treasures, Mjölnir among them,
+- he goes with Thor to Thrym's hall dressed as the handmaid and talks the "bride" out of every suspicion,
+- he travels with Thor to Útgarða-Loki's hall.
+
+His children are monsters: the wolf Fenrir, the serpent Jörmungandr and Hel, ruler of the dead.
+
+Then he goes too far. He brings about Baldr's death by putting mistletoe in blind Höðr's hand. The gods bind him under the earth, with a serpent dripping venom on his face. At Ragnarök he breaks free and fights against the gods.
+
+## Loki in the game
+
+In [chapter 3](/chapters/the-thief-of-the-hammer/), Loki is the quest giver, in the role of the handmaid, helping Thor get ready for Thrym's wedding feast. He is the funny companion of the old stories.
+
+By [chapter 11](/chapters/the-fall-of-asgard/), Bifröst is burning and Loki is the boss: **Loki, Weaver of Illusions**. He is never where the blow lands, and the mirrors of Loki are among the things Thor must find on the bridge.
+
+In between, his children are everywhere: the World Serpent in chapters 6 and 12, Hel's realm in chapter 8, and Fenrir in chapter 9.
+
+## Fighting Loki
+
+A fight with someone who is never where you aim rewards moves that do not need aim: Thunder Pulse strikes every foe close by, and God of Thunder strikes everything around Thor. A dash passes through blows. See [the seven thunder skills](/guide/skills/) and the [boss guide](/guide/bosses/).

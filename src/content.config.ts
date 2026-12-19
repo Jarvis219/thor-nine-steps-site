@@ -15,7 +15,7 @@ const news = defineCollection({
     imageAlt: z.string(),
     /** CSS object-position of the picture inside its frame. */
     imagePosition: z.string().default('50% 50%'),
-    tags: z.array(z.enum(['Announcement', 'Update', 'Devlog'])).min(1),
+    tags: z.array(z.enum(['Announcement', 'Update', 'Devlog', 'Guide', 'Myth'])).min(1),
     /** Optional pair of pictures shown inside the post, with a caption. */
     figure: z
       .object({

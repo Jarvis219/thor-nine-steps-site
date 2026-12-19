@@ -48,7 +48,7 @@ date: 2027-01-20
 image: screens/boss_fenrir.jpg      # path under src/assets
 imageAlt: Thor battles the wolf Fenrir in the snow
 imagePosition: 50% 50%              # optional focus of the picture
-tags: [Update]                      # Announcement, Update or Devlog
+tags: [Update]                      # Announcement, Update, Devlog, Guide or Myth
 ---
 
 Text in Markdown. Link to other pages like [the chapters](/chapters/).

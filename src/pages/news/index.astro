@@ -5,7 +5,8 @@ import Pic from '../../components/Pic.astro';
 import { href } from '../../lib/url';
 import { formatDate, isoDate } from '../../lib/format';
 const posts = (await getCollection('news')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const tags = ['Announcement', 'Update', 'Devlog'];
+// Guide and Myth only show as filters once a post carries them.
+const tags = ['Announcement', 'Update', 'Devlog', ...['Guide', 'Myth'].filter((t) => posts.some((p) => (p.data.tags as string[]).includes(t)))];
 const slug = (t: string) => t.toLowerCase();
 // Tag filter without JavaScript: radio buttons + :has().
 const css = tags
