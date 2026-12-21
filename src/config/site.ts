@@ -4,8 +4,8 @@
  * Canonicals, the sitemap, the RSS feed, Open Graph URLs and robots.txt all derive from `url` + `base`.
  */
 export const site = {
-  /** Origin the site is served from, no trailing slash. Provisional until the Vercel project exists. */
-  url: 'https://thor.jarvistran.it.com',
+  /** Origin the site is served from, no trailing slash (the custom domain since 2026-12-21). */
+  url: 'https://thor.jarvistran.com',
   /** Path the site lives under. "/" for a domain root. */
   base: '/',
 
