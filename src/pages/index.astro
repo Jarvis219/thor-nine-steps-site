@@ -246,6 +246,17 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
           </div>
           <div class="ft-txt"><h3>Hand-painted Norse world</h3><p>Fjords, forges, frozen halls and burning skies, painted layer by layer.</p></div>
         </article>
+        <article id="cloak" class="w cloak">
+          <Pic src="title_screen_cloak.jpg" alt="Thor in his long red cloak, the hammer raised, on the steps under a storm" widths={[800, 1200]} sizes="(max-width: 600px) 100vw, (max-width: 1100px) 66vw, 700px" class="cloak-img" position="70% 40%" />
+          <div class="ft-txt cloak-txt">
+            <div class="cloak-duo" aria-hidden="true">
+              <Image src={asset('thor_standing.png')} alt="" width={135} loading="lazy" class="px" />
+              <Image src={asset('thor_standing_cloak.png')} alt="" width={186} loading="lazy" class="px" />
+            </div>
+            <h3>Thor's cloak</h3>
+            <p>The full game dresses Thor in his long red cloak, in every move and on the home screen. Rather see him without it? Switch it off in Settings.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -663,6 +674,13 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   .icons li { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 84px; }
   .icons :global(img) { width: 72px; height: 72px; display: block; filter: drop-shadow(0 0 10px rgba(127,227,255,0.25)); }
   .icons span { font-size: 12px; line-height: 1.25; text-align: center; color: var(--soft); }
+  /* Thor's cloak (game D196): the whole width of the grid, the painting beside the words */
+  .w { grid-column: 1 / -1; }
+  .bento .cloak { flex-direction: row; }
+  .bento :global(.cloak-img) { width: 60%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-right: 1px solid var(--line-2); }
+  .cloak-txt { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .cloak-duo { display: flex; align-items: flex-end; gap: 18px; margin-bottom: 14px; }
+  .cloak-duo :global(.px) { height: 120px; width: auto; image-rendering: pixelated; }
   .collage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); aspect-ratio: 16 / 9; border-bottom: 1px solid var(--line-2); }
   .collage :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
 
@@ -782,6 +800,8 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   @media (max-width: 600px) {
     .bento { grid-template-columns: minmax(0, 1fr); }
     .s2, .r2, .g { grid-column: auto; }
+    .bento .cloak { flex-direction: column; }
+    .bento :global(.cloak-img) { width: 100%; border-right: 0; border-bottom: 1px solid var(--line-2); }
     .collage { aspect-ratio: 16 / 9; }
     .icons { max-width: 290px; gap: 14px 18px; }
     .icons li { width: 84px; }
