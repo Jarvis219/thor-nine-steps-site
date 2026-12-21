@@ -6,10 +6,11 @@ import { site } from '../config/site';
 
 const free = site.freeChapters;
 export const faq: { q: string; a: string }[] = [
-  { q: 'Is the game free? Are there ads?', a: `The download and the first ${free} chapters are free. One in-app purchase, "Full Game", opens chapters ${free + 1} to 12 for good. There are no ads and no other purchases.` },
+  { q: 'Is the game free? Are there ads?', a: `The download and the first ${free} chapters are free. One in-app purchase, "Full Game", opens chapters ${free + 1} to 12 for good and gives Thor his red cloak. There are no ads and no other purchases.` },
+  { q: "What is Thor's cloak?", a: 'A long red cloak Thor wears once the full game is bought, in every move of the game, and on the home screen. He puts it on by himself as soon as the purchase goes through. To play without it, turn "Thor\'s cloak" off in Settings; turn it on again whenever you like.' },
   { q: 'What does the full game cost?', a: 'The price is shown in the game, on the "The Road to Ragnarök" screen, in your own currency before you buy. It is a single purchase, not a subscription.' },
   { q: 'I bought the full game. How do I get it back on a new device?', a: 'Sign in to the same App Store or Google Play account and open the game while online: it finds the purchase by itself. If it does not, open "The Road to Ragnarök" on the title screen and tap "Restore purchase". Your save does not move with it.' },
-  { q: 'Can I get a refund?', a: 'Purchases are handled by Apple or Google, so refunds follow their rules: ask through the App Store ("Report a Problem") or Google Play ("Request a refund"). After a refund, chapters 4 to 12 are locked again.' },
+  { q: 'Can I get a refund?', a: 'Purchases are handled by Apple or Google, so refunds follow their rules: ask through the App Store ("Report a Problem") or Google Play ("Request a refund"). After a refund, chapters 4 to 12 are locked again and the cloak comes off.' },
   { q: 'Where is my progress saved?', a: 'On your device only. The game saves automatically when you rest at a rune stone, finish a task or leave a map. There are no cloud saves.' },
   { q: 'I changed phones. Can I move my save?', a: 'Not yet. Saves stay on the device they were made on. Deleting the app deletes the save.' },
   { q: 'How do I start over?', a: 'On the title screen choose "New game", then tap again to confirm. This erases the current save.' },

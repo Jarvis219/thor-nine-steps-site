@@ -23,6 +23,8 @@ That is three maps, three bosses, two thunder skills on top of Storm Jump, and t
 
 One in-app purchase, "Full Game", opens chapters 4 to 12 for good. The price is shown in the game on "The Road to Ragnarök" screen, in your own currency, before you buy. It is a single purchase, not a subscription.
 
+The purchase also gives Thor his long red cloak, worn in every move of the game and on the home screen. He puts it on as soon as the purchase goes through; to play without it, turn "Thor's cloak" off in Settings.
+
 On a new device signed in to the same App Store account, the game finds the purchase by itself when it is online. If it does not, "Restore purchase" is on the same screen.
 
 ## No ads, no other purchases

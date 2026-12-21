@@ -33,6 +33,6 @@ Thor fights with combos, a dash that passes through blows, Storm Strike and a ha
 
 ## What it costs
 
-The download and the first three chapters are free. One in-app purchase opens chapters 4 to 12 for good. There are no ads and no other purchases. The [support page](/support/) answers the common questions.
+The download and the first three chapters are free. One in-app purchase opens chapters 4 to 12 for good, and gives Thor his red cloak. There are no ads and no other purchases. The [support page](/support/) answers the common questions.
 
 If you play, thank you. Tell us what you think at the address on the [support page](/support/).
