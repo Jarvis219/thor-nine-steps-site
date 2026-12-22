@@ -12,7 +12,8 @@ export interface Chapter {
   grantsHammer: boolean; skillLearned: string | null; questGiver: string;
   sideTasks: SideTask[]; foes: Foe[]; images: { art: string; card: string; giver: string };
 }
-export interface Boss { chapter: number; name: string; image: string }
+/** `motion`: the boss standing and breathing, a looping picture drawn at that size. */
+export interface Boss { chapter: number; name: string; image: string; motion?: { file: string; width: number; height: number } }
 export interface Skill { name: string; slug: string; what: string; learnedBy: string; images: { hammer: string; fist: string } }
 export interface Training { name: string; what: string; icon: string }
 export interface Control { name: string; what: string }

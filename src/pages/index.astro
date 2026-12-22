@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
+import BossPic from '../components/BossPic.astro';
 import ChapterCard from '../components/ChapterCard.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import { asset } from '../lib/images';
@@ -179,7 +180,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
           <div class="bs-stage">
             <div class="bs-halo" aria-hidden="true"></div>
             <div class="bs-floor" aria-hidden="true"></div>
-            <Pic src={b.image} alt={`${b.name}, boss of chapter ${b.chapter}`} widths={[400]} forHeight={480} sizes="(max-width: 768px) 210px, 280px" />
+            <BossPic boss={b} alt={`${b.name}, boss of chapter ${b.chapter}`} widths={[400]} forHeight={480} sizes="(max-width: 768px) 210px, 280px" />
           </div>
         </div>
       ))}

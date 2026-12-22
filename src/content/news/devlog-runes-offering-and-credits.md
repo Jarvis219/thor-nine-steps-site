@@ -1,6 +1,6 @@
 ---
 title: 'Devlog: Rune Charms, Valhalla''s Offering and the End Credits'
-description: 'New in development: twelve rune charms and Valhalla''s offering to spend silver on, painted damage numbers and health bars, lightning in every blow, tips to read again and end credits.'
+description: 'New in development: twelve rune charms, Valhalla''s offering, painted damage numbers and health bars, lightning in every blow and end credits.'
 date: 2026-12-18
 image: screens/boss_thrym.jpg
 imageAlt: Thor fights Thrym, King of the Frost Giants

@@ -999,62 +999,122 @@
   {
    "chapter": 1,
    "name": "Hrim, the Frost Giant",
-   "image": "assets/bosses/hrim.png"
+   "image": "assets/bosses/hrim.png",
+   "motion": {
+    "file": "assets/bosses/hrim_idle.webp",
+    "width": 331,
+    "height": 398
+   }
   },
   {
    "chapter": 2,
    "name": "The Forge Golem",
-   "image": "assets/bosses/golem.png"
+   "image": "assets/bosses/golem.png",
+   "motion": {
+    "file": "assets/bosses/golem_idle.webp",
+    "width": 381,
+    "height": 365
+   }
   },
   {
    "chapter": 3,
    "name": "Thrym, King of the Frost Giants",
-   "image": "assets/bosses/thrym.png"
+   "image": "assets/bosses/thrym.png",
+   "motion": {
+    "file": "assets/bosses/thrym_idle.webp",
+    "width": 307,
+    "height": 405
+   }
   },
   {
    "chapter": 4,
    "name": "Hrungnir, Heart of Stone",
-   "image": "assets/bosses/hrungnir.png"
+   "image": "assets/bosses/hrungnir.png",
+   "motion": {
+    "file": "assets/bosses/hrungnir_idle.webp",
+    "width": 315,
+    "height": 398
+   }
   },
   {
    "chapter": 5,
    "name": "Elli, Old Age",
-   "image": "assets/bosses/elli.png"
+   "image": "assets/bosses/elli.png",
+   "motion": {
+    "file": "assets/bosses/elli_idle.webp",
+    "width": 332,
+    "height": 383
+   }
   },
   {
    "chapter": 6,
    "name": "Jörmungandr, the World Serpent",
-   "image": "assets/bosses/jormungandr.png"
+   "image": "assets/bosses/jormungandr.png",
+   "motion": {
+    "file": "assets/bosses/jormungandr_idle.webp",
+    "width": 305,
+    "height": 418
+   }
   },
   {
    "chapter": 7,
    "name": "The Devourer of Light",
-   "image": "assets/bosses/eclipse.png"
+   "image": "assets/bosses/eclipse.png",
+   "motion": {
+    "file": "assets/bosses/eclipse_idle.webp",
+    "width": 264,
+    "height": 396
+   }
   },
   {
    "chapter": 8,
    "name": "Garmr, Hound of Hel's Gate",
-   "image": "assets/bosses/garmr.png"
+   "image": "assets/bosses/garmr.png",
+   "motion": {
+    "file": "assets/bosses/garmr_idle.webp",
+    "width": 504,
+    "height": 237
+   }
   },
   {
    "chapter": 9,
    "name": "Fenrir Unbound",
-   "image": "assets/bosses/fenrir.png"
+   "image": "assets/bosses/fenrir.png",
+   "motion": {
+    "file": "assets/bosses/fenrir_idle.webp",
+    "width": 429,
+    "height": 271
+   }
   },
   {
    "chapter": 10,
    "name": "Surtr, Lord of Muspell",
-   "image": "assets/bosses/surtr.png"
+   "image": "assets/bosses/surtr.png",
+   "motion": {
+    "file": "assets/bosses/surtr_idle.webp",
+    "width": 320,
+    "height": 445
+   }
   },
   {
    "chapter": 11,
    "name": "Loki, Weaver of Illusions",
-   "image": "assets/bosses/loki.png"
+   "image": "assets/bosses/loki.png",
+   "motion": {
+    "file": "assets/bosses/loki_idle.webp",
+    "width": 414,
+    "height": 337
+   }
   },
   {
    "chapter": 12,
    "name": "Jörmungandr, the Midgard Serpent",
-   "image": "assets/bosses/serpent.png"
+   "image": "assets/bosses/serpent.png",
+   "motion": {
+    "file": "assets/bosses/serpent_idle.webp",
+    "width": 331,
+    "height": 427
+   }
   }
  ],
  "skills": [

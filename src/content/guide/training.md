@@ -1,6 +1,6 @@
 ---
 title: 'Training: Silver and Rune Shards'
-description: 'What Might, Vitality, Storm, Armor, Lifesteal and Spirit do in THOR: NINE STEPS, the twelve rune charms, Valhalla''s offering, and where silver and rune shards come from.'
+description: 'What Might, Vitality, Storm, Armor, Lifesteal and Spirit do, the twelve rune charms, Valhalla''s offering, and where silver and rune shards come from.'
 order: 4
 date: 2026-12-14
 updated: 2026-12-18

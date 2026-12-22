@@ -1,0 +1,27 @@
+---
+/**
+ * A boss where he is shown large: standing and breathing, the game's own loop (bosses/<name>_idle.webp from the game's
+ * export). Visitors who ask for less motion get the still painting, and so does a boss with no loop.
+ */
+import { getImage } from 'astro:assets';
+import Pic from './Pic.astro';
+import { asset } from '../lib/images';
+import type { Boss } from '../lib/game';
+interface Props { boss: Boss; alt: string; widths: number[]; sizes: string; forHeight?: number; class?: string }
+const { boss, alt, widths, sizes, forHeight, class: cls } = Astro.props;
+const loops = import.meta.glob<string>('../assets/bosses/*_idle.webp', { eager: true, query: '?url', import: 'default' });
+const loop = boss.motion && loops[`../${boss.motion.file}`];
+const painted = asset(boss.image);
+// The still picture at twice the height the loop is drawn at, for sharp screens.
+const still = loop && boss.motion
+  ? await getImage({ src: painted, height: Math.min(painted.height, boss.motion.height * 2), format: 'webp' })
+  : null;
+---
+{loop && boss.motion && still ? (
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset={still.src} width={still.attributes.width} height={still.attributes.height} />
+    <img src={loop} alt={alt} width={boss.motion.width} height={boss.motion.height} loading="lazy" decoding="async" class={cls} />
+  </picture>
+) : (
+  <Pic src={boss.image} alt={alt} widths={widths} forHeight={forHeight} sizes={sizes} class={cls} />
+)}

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
+import BossPic from '../../components/BossPic.astro';
 import { asset } from '../../lib/images';
 import { href } from '../../lib/url';
 import { fitTitle } from '../../lib/format';
@@ -102,7 +103,7 @@ const hasGain = c.grantsHammer || taught.length > 0;
       <div class="shade boss-shade" aria-hidden="true"></div>
       <div class="boss-glow" aria-hidden="true"></div>
       <div class="shade boss-sparks" aria-hidden="true"></div>
-      <Pic src={boss.image} alt={`${boss.name}, the boss of chapter ${c.number}`} widths={[260, 400]} sizes="(max-width: 600px) 180px, 260px" class="boss-img" />
+      <BossPic boss={boss} alt={`${boss.name}, the boss of chapter ${c.number}`} widths={[260, 400]} sizes="(max-width: 600px) 180px, 260px" class="boss-img" />
       <div class="boss-txt">
         <p class="eyebrow">Boss</p>
         <h2 id="boss-h">{boss.name}</h2>
