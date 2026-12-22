@@ -26,7 +26,7 @@ export const controls = raw.controls as Control[];
 /** The twelve rune charms Brokkr sells (the game's D178); empty in an export older than them. */
 export const runes = ((raw as { runes?: Rune[] }).runes ?? []) as Rune[];
 
-/** Boss lines from the web brief (landing copy), by chapter. Chapter 12 has no line in the brief. */
+/** Boss lines from the web brief (landing copy), by chapter. */
 export const bossLines: Record<number, string> = {
   1: 'The first giant down the mountain.',
   2: 'Iron and stone that will not stop.',
@@ -39,6 +39,7 @@ export const bossLines: Record<number, string> = {
   9: 'The wolf no chain can hold.',
   10: 'A mountain of fire with a burning sword.',
   11: 'Never where the blow lands.',
+  12: 'The last meeting, at the end of the world.',
 };
 
 export const pad2 = (n: number) => String(n).padStart(2, '0');
@@ -51,7 +52,10 @@ export const firstSentence = (text: string) => {
   return m ? m[0] : text;
 };
 
-/** The eleven distinct bosses (Jörmungandr guards chapters 6 and 12; the first meeting is listed). */
+/** Where the head is, across a wide boss picture (CSS object-position), for the small frames that crop it. */
+export const bossFocus = (b: Boss): string => `${({ 2: 33, 8: 0, 9: 0, 11: 13 } as Record<number, number>)[b.chapter] ?? 50}% 12%`;
+
+/** The distinct boss drawings. Jörmungandr guards chapters 6 and 12, drawn anew and scarred for the second. */
 export const uniqueBosses: Boss[] = bosses.filter((b, i) => bosses.findIndex((o) => o.image === b.image) === i);
 
 /** Chapter a skill is learned in, read from its own "learnedBy" sentence; null when it is not tied to one. */

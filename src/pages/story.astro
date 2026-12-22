@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import { asset } from '../lib/images';
 import { href } from '../lib/url';
-import { chapters, uniqueBosses, bossLines, chapterByNumber } from '../lib/game';
+import { chapters, uniqueBosses, bossLines, bossFocus, chapterByNumber } from '../lib/game';
 
 const acts = [
   { id: 'act-1', n: 'I', name: 'The storm', range: [1, 3] },
@@ -59,14 +59,14 @@ const acts = [
       <h2 id="who-h" class="h2 h2c">Who is who</h2>
       <ul class="people">
         <li class="p">
-          <div class="p-img"><Image src={asset('thor.png')} alt="Thor, red-bearded, in furs" width={240} loading="lazy" /></div>
+          <div class="p-img"><Image src={asset('thor.png')} alt="Thor, red-bearded, in furs" width={240} loading="lazy" style="object-position:50% 0" /></div>
           <div><h3>Thor</h3><p>Starts bare-handed, in a storm over Midgard.</p></div>
         </li>
         {uniqueBosses.map((b) => {
           const c = chapterByNumber(b.chapter);
           return (
             <li class="p">
-              <div class="p-img"><Image src={asset(b.image)} alt={b.name} width={240} loading="lazy" /></div>
+              <div class="p-img"><Image src={asset(b.image)} alt={b.name} width={Math.round(Math.max(240, (240 * asset(b.image).width) / asset(b.image).height))} loading="lazy" style={`object-position:${bossFocus(b)}`} /></div>
               <div>
                 <h3>{b.name}</h3>
                 <p>{bossLines[b.chapter]}</p>

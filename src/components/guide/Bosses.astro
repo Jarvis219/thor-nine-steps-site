@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { asset } from '../../lib/images';
 import { href } from '../../lib/url';
-import { bosses, bossLines, chapterByNumber } from '../../lib/game';
+import { bosses, bossLines, bossFocus, chapterByNumber } from '../../lib/game';
 ---
 <section aria-labelledby="the-twelve-bosses" class="blk">
   <h2 id="the-twelve-bosses">The twelve bosses</h2>
@@ -12,7 +12,7 @@ import { bosses, bossLines, chapterByNumber } from '../../lib/game';
       return (
         <li>
           <a href={href(c.url)} class="card">
-            <Image src={asset(b.image)} alt={b.name} width={164} loading="lazy" />
+            <Image src={asset(b.image)} alt={b.name} width={Math.round(Math.max(164, (168 * asset(b.image).width) / asset(b.image).height))} loading="lazy" style={`object-position:${bossFocus(b)}`} />
             <span>
               <small>Chapter {c.number} · {c.title}</small>
               <b>{b.name}</b>

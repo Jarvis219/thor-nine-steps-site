@@ -12,7 +12,7 @@ figure:
       alt: Thor fights Thrym, King of the Frost Giants
     - src: screens/boss_fenrir.jpg
       alt: Thor fights Fenrir in the snow
-  caption: Two of the eleven bosses, Thrym and Fenrir.
+  caption: Two of the bosses, Thrym and Fenrir.
   after: 2
 ---
 
@@ -23,7 +23,7 @@ It is a side-scrolling action game that follows Thor through twelve chapters of 
 ## What is in the game
 
 - **Twelve chapters**, each a map of its own with people to help, five side tasks and a boss at the end. See [all the chapters](/chapters/).
-- **Eleven bosses** from the myths: frost giants, a forge golem, Hrungnir with his heart of stone, Elli, the World Serpent, Garmr, Fenrir, Surtr, Loki and more. The [boss guide](/guide/bosses/) shows where each one waits.
+- **Twelve boss fights** from the myths: frost giants, a forge golem, Hrungnir with his heart of stone, Elli, the World Serpent, Garmr, Fenrir, Surtr, Loki and more. The [boss guide](/guide/bosses/) shows where each one waits.
 - **Seven thunder skills**, from Thunder Pulse to God of Thunder. Every skill has a hammer form and a bare-handed form. See [the seven skills](/guide/skills/).
 - **Training** with silver and rune shards: six strengths, three ranks for each skill and twelve rune charms. See [the training guide](/guide/training/).
 

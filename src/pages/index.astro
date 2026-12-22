@@ -11,7 +11,7 @@ import { ogUrl } from '../lib/og-keys';
 import { site } from '../config/site';
 import { formatDate, isoDate } from '../lib/format';
 import { videoGameLd, webSiteLd } from '../lib/jsonld';
-import { chapters, uniqueBosses, bossLines, chapterByNumber, skills, skillIcon, totalFoes, bosses, skillCountPhrase, capitalize } from '../lib/game';
+import { chapters, uniqueBosses, bossLines, bossFocus, chapterByNumber, skills, skillIcon, totalFoes, bosses, skillCountPhrase, capitalize } from '../lib/game';
 
 const title = 'THOR: NINE STEPS — Norse Myth Action Game for Mobile';
 const description =
@@ -41,7 +41,7 @@ const bossCss =
   `@supports not selector(:has(a)){${bossShow(defaultBoss)}.bs-panel[data-b="${defaultBoss}"] .bs-stage img{display:block}}`;
 
 const gallery = [
-  ['screens/boss_thrym.jpg', 'Thor faces Thrym, King of the Frost Giants, among falling ice'],
+  ['screens/boss_thrym.jpg', 'Thor faces Thrym, King of the Frost Giants in his hall of ice'],
   ['screens/ch02_forge.jpg', 'Thor fights through the dwarf forge under the mountain'],
   ['screens/boss_fenrir.jpg', 'Thor battles the wolf Fenrir in the snow'],
   ['screens/ch05_citadel.jpg', 'Thor crosses the Citadel of Illusions in Útgarðr'],
@@ -190,7 +190,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
           <>
             <input type="radio" name="boss" id={`boss-${b.chapter}`} class="sr-only" checked={b.chapter === defaultBoss} />
             <label for={`boss-${b.chapter}`}>
-              <Image src={asset(b.image)} alt="" width={164} loading="lazy" />
+              <Image src={asset(b.image)} alt="" width={Math.round(Math.max(164, (216 * asset(b.image).width) / asset(b.image).height))} loading="lazy" style={`object-position:${bossFocus(b)}`} />
               <span class="sr-only">{b.name}, chapter </span><span class="bs-num">{b.chapter}</span>
             </label>
           </>
@@ -630,7 +630,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   .bs-head { display: flex; align-items: center; gap: 14px; }
   .bs-head span { width: 40px; height: 1px; background: var(--bronze); }
   .bs-head h2 { font-family: var(--head); font-size: 16px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
-  /* All eleven panels share one grid cell, so the section is always as tall as the longest name needs and
+  /* All the panels share one grid cell, so the section is always as tall as the longest name needs and
      the thumbnails never move. The checked radio's panel fades and slides in (rules in the inline style). */
   .bs-panels { display: grid; }
   .bs-panel { grid-area: 1 / 1; min-width: 0; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 24px; opacity: 0; visibility: hidden; transform: translateX(16px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 0.3s; }
@@ -646,8 +646,8 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   .bs-halo { position: absolute; left: 50%; bottom: 30px; width: 420px; max-width: 100%; height: 420px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(242,194,122,0.3) 0%, rgba(127,227,255,0.1) 45%, rgba(6,10,20,0) 70%); }
   .bs-floor { position: absolute; left: 50%; bottom: 8px; width: 340px; max-width: 100%; height: 40px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.7), rgba(0,0,0,0) 70%); }
   .bs-stage :global(img) { position: relative; height: 480px; width: 100%; max-width: 440px; object-fit: contain; object-position: bottom; display: block; filter: drop-shadow(0 12px 32px rgba(0,0,0,0.65)); }
-  .bs-thumbs { margin: 32px 0 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .bs-thumbs label { position: relative; display: block; width: 82px; height: 108px; overflow: hidden; cursor: pointer; border-radius: 41px 41px 10px 10px; border: 1px solid var(--line-2); background: radial-gradient(circle at 50% 30%, #2a3550, #0b1220 75%); transition: transform 0.2s ease; }
+  .bs-thumbs { margin: 32px 0 0; padding: 0; border: 0; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .bs-thumbs label { position: relative; display: block; width: 76px; height: 108px; overflow: hidden; cursor: pointer; border-radius: 41px 41px 10px 10px; border: 1px solid var(--line-2); background: radial-gradient(circle at 50% 30%, #2a3550, #0b1220 75%); transition: transform 0.2s ease; }
   .bs-thumbs label :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; filter: brightness(0.6) saturate(0.7); }
   .bs-num { position: absolute; left: 0; right: 0; bottom: 0; padding: 3px 0; text-align: center; background: rgba(6,10,20,0.85); font-family: var(--head); font-size: 12px; font-weight: 700; color: var(--gold); }
   .bs-thumbs input:checked + label { border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(242,194,122,0.25), 0 8px 24px rgba(242,194,122,0.25); transform: translateY(-6px); }

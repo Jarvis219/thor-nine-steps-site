@@ -182,13 +182,15 @@ export function ogSpecs(content: OgContent): OgSpec[] {
       key: `chapter-${pad2(c.number)}`,
       build: async () => {
         const boss = bossOf(c);
-        const cut = await dataUri(boss.image, { height: 500 });
+        // 500 tall, but no wider than the free side of the picture: the wolf and the hound ran under the title.
+        const shape = await sharp(assetPath(boss.image)).metadata();
+        const cut = await dataUri(boss.image, (500 * shape.width!) / shape.height! > 500 ? { width: 500 } : { height: 500 });
         return {
           bg: await cover(c.images.art, W, H, 45, 50),
           tree: h('div', { width: W, height: H }, [
             shade('linear-gradient(90deg, rgba(11,18,32,0.97) 0%, rgba(11,18,32,0.88) 45%, rgba(11,18,32,0.3) 75%, rgba(11,18,32,0.5) 100%)'),
             h('div', { position: 'absolute', right: 90, bottom: 30, width: 420, height: 420, borderRadius: 210, backgroundImage: 'radial-gradient(circle, rgba(255,140,50,0.45) 0%, rgba(255,110,30,0) 65%)' }),
-            img(cut.uri, cut.width, cut.height, { position: 'absolute', right: 110 - Math.max(0, (cut.width - 300) / 2), bottom: 40 }),
+            img(cut.uri, cut.width, cut.height, { position: 'absolute', right: Math.max(20, 110 - Math.max(0, (cut.width - 300) / 2)), bottom: 40 }),
             h('div', { position: 'absolute', left: 72, top: 64, width: 600, height: H - 128, flexDirection: 'column', justifyContent: 'center', gap: 20 }, [
               kicker(`Chapter ${c.number}`),
               headline(c.title, fit(c.title, 68, 22)),
