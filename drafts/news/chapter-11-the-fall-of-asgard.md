@@ -1,9 +1,9 @@
 ---
 title: 'Chapter 11, The Fall of Asgard: Holding Bifröst against Loki'
-description: 'Heimdall, Gjallarhorn and the burning Bifröst at Ragnarök: the myth behind chapter 11 of THOR: NINE STEPS, where Thor holds the bridge against Loki.'
+description: 'Chapter 11 of THOR: NINE STEPS: the burning bridge Bifröst, three shards of a broken horn, the people of Asgard to free and Loki at the end. With the myth.'
 date: 2027-01-01
 image: chapters/ch11.jpg
-imageAlt: The burning rainbow bridge Bifröst, the map of chapter 11
+imageAlt: Asgard's golden hall in flames on a cliff above the cracked rainbow bridge, the art of chapter 11
 tags: [Myth]
 figure:
   images:
@@ -19,9 +19,9 @@ Chapter 11 is the last stand of the gods' home.
 
 ## The myth
 
-Heimdall guards Bifröst, the rainbow bridge from the world of people to Asgard. He can hear grass grow and needs less sleep than a bird. When Ragnarök comes, he blows the horn Gjallarhorn so that all the worlds hear it.
+Heimdall guards Bifröst, the rainbow bridge to Asgard, and when Ragnarök comes he blows the horn Gjallarhorn so that all the worlds hear it. Then the enemies come: the ship Naglfar, Loki with the people of Hel, and the sons of Muspell, under whom the bridge breaks.
 
-Then the enemies come. The ship Naglfar, made of the nails of the dead, breaks loose. Loki, freed from his chains, comes with the people of Hel. The sons of Muspell ride over Bifröst and it breaks under them.
+The watchman, his horn and the bridge each have a post: [Heimdall, watchman of the gods](/news/heimdall-watchman-of-the-gods/), [Gjallarhorn](/news/gjallarhorn-heimdalls-horn/) and [Bifröst, the rainbow bridge](/news/bifrost-the-rainbow-bridge/).
 
 ## The chapter
 
@@ -33,10 +33,14 @@ In THOR: NINE STEPS, Gjallarhorn lies in pieces. The rainbow bridge burns, and A
 - defeat the Fire Raider twice,
 - open all five chests.
 
-Bifröst is crowded with Fire Raiders, Hel Legionaries, Chaos Seers, Naglfar Boarders, Mirror Assassins and Ruin Golems.
+The shards of the horn are the gathering task, so they pay rune shards as well as 40 silver. The Fire Raider hunt pays 140.
+
+Bifröst is crowded with Fire Raiders, Hel Legionaries, Chaos Seers, Naglfar Boarders, Mirror Assassins and Ruin Golems. The Legionaries were last seen in Niflheim, in chapter 8: they are the only foe in the game that stands in two maps.
+
+One more god stands on the bridge, with no task to give. It is Týr, who lost a hand binding the wolf Fenrir: "One hand is still enough to hold a gate. Go, Thor." He knows who is waiting for him in this battle. In Snorri's telling it is the hound Garmr, and neither of the two walks away. His story is in [Týr and the binding of Fenrir](/news/tyr-and-the-binding-of-fenrir/).
 
 ## The boss: Loki, Weaver of Illusions
 
-The handmaid from [chapter 3](/chapters/the-thief-of-the-hammer/) shows what he has become. Loki is never where the blow lands, so a dash and skills that strike all round, like Thunder Pulse and God of Thunder, are worth keeping ready. The [boss guide](/guide/bosses/) has the basics of every fight.
+The handmaid from chapter 3 shows what he has become. Loki is never where the blow lands, so a dash and skills that strike all round, like Thunder Pulse and God of Thunder, are worth keeping ready. Thor has all seven skills by now, God of Thunder newly won from Surtr, and Loki teaches none. The [boss guide](/guide/bosses/) has the basics of every fight.
 
 See the [chapter page](/chapters/the-fall-of-asgard/).

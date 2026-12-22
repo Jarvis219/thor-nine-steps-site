@@ -17,7 +17,7 @@ Thor's servant Þjálfi ran ahead and tricked Hrungnir into standing on his shie
 
 ## The chapter
 
-In the game, Hrungnir has named the place and the hour for a duel. Thor crosses the stone highlands to his duelling ground, with **Þjálfi** as the quest giver. The side tasks:
+In the game, Hrungnir has named the place and the hour for a duel. Thor crosses the stone highlands to his duelling ground, with **Þjálfi** as the quest giver. How he came to serve Thor is in [Þjálfi and Röskva](/news/thjalfi-and-roskva/). The side tasks:
 
 - gather three thunderstone rune shards,
 - dig out three Asgard soldiers buried in clay,
@@ -27,8 +27,10 @@ In the game, Hrungnir has named the place and the hour for a duel. Thor crosses 
 
 The highlands hold Clay Spawn, Stone Throwers, Stone Golems, Crag Rams, Mountain Trolls and Troll Shamans. Rune shards matter here: they pay for training along with silver. See [the training guide](/guide/training/).
 
+Thor's young son Magni is on the highlands too, with no task to give, proud of a boulder he has lifted. In the myth he lifts something heavier before the day is out: see [Magni and Móði, Thor's sons](/news/magni-and-modi-thors-sons/).
+
 ## The boss: Hrungnir
 
-A giant with a whetstone and a grudge. Stone takes a lot of breaking, so the hardest blows count: the last blow of a combo, Storm Strike and Charged Crush. When he falls, Thor learns **Thunder Dash**: he shoots forward as a streak of lightning straight through his foes, and nothing can hit him on the way.
+A giant with a whetstone and a grudge. Stone takes a lot of breaking, so the hardest blows count: the last blow of a combo, Storm Strike and Charged Crush. When he falls, Thor learns **Thunder Dash**: he shoots forward as a streak of lightning straight through his foes, and nothing can hit him on the way. How it differs from the plain dash is in [Thunder Dash and Storm Jump](/news/thunder-dash-and-storm-jump/).
 
 See the [chapter page](/chapters/the-heart-of-stone/) and [the seven thunder skills](/guide/skills/).

@@ -22,7 +22,7 @@ It is a side-scrolling action game that follows Thor through twelve chapters of 
 
 ## What is in the game
 
-- **Twelve chapters**, each a map of its own with people to help, five side tasks and a boss at the end. See [all the chapters](/chapters/).
+- **Twelve chapters**, each a map of its own with people to help, five side tasks and a boss at the end. See [all the chapters](/chapters/), or which myth each one comes from in [the twelve chapters in the order of the myths](/news/the-twelve-chapters-in-the-order-of-the-myths/).
 - **Twelve boss fights** from the myths: frost giants, a forge golem, Hrungnir with his heart of stone, Elli, the World Serpent, Garmr, Fenrir, Surtr, Loki and more. The [boss guide](/guide/bosses/) shows where each one waits.
 - **Seven thunder skills**, from Thunder Pulse to God of Thunder. Every skill has a hammer form and a bare-handed form. See [the seven skills](/guide/skills/).
 - **Training** with silver and rune shards: six strengths, three ranks for each skill and twelve rune charms. See [the training guide](/guide/training/).
@@ -31,8 +31,10 @@ It is a side-scrolling action game that follows Thor through twelve chapters of 
 
 Thor fights with combos, a dash that passes through blows, Storm Strike and a hammer he can throw and call back. Touch controls are on the screen; a gamepad works too. The game saves by itself and plays fully offline.
 
+Six of the bosses teach a skill when they fall, so Thor fights differently at the end than at the start. Silver from the side tasks pays for training between fights, and every skill he has learned works with the hammer or without it.
+
 ## What it costs
 
-The download and the first three chapters are free. One in-app purchase opens chapters 4 to 12 for good, and gives Thor his red cloak. There are no ads and no other purchases. The [support page](/support/) answers the common questions.
+The download and the first three chapters are free. One in-app purchase opens chapters 4 to 12 for good, and gives Thor his red cloak. There are no ads and no other purchases. The price is shown in the game, in your own currency, before you buy, and it is a single purchase, not a subscription.
 
-If you play, thank you. Tell us what you think at the address on the [support page](/support/).
+If you play, thank you. The [support page](/support/) answers the common questions, and has the address to tell us what you think.

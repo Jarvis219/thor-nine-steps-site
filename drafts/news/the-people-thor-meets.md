@@ -1,9 +1,9 @@
 ---
-title: 'The People Thor Meets: Every Quest Giver in the Game'
-description: 'Astrid, Brokkr, Loki, Þjálfi, Röskva, Frigg, Hermóðr, Freyr, Heimdall and Sif: who gives Thor his tasks in each chapter of THOR: NINE STEPS.'
+title: 'The People Thor Meets: Quest Givers and Everyone Else'
+description: 'Astrid, Brokkr, Loki, Frigg, Heimdall, Sif and the rest: who gives Thor his tasks in each chapter of THOR: NINE STEPS, and who only stands and talks.'
 date: 2027-01-01
-image: chapters/ch01.jpg
-imageAlt: Raven Bay, where Astrid gives Thor his first task
+image: chapters/ch06_card.jpg
+imageAlt: A boathouse and a longship with a dragon prow at a stormy quay, from the map of chapter 6
 tags: [Myth]
 figure:
   images:
@@ -15,42 +15,42 @@ figure:
   after: 1
 ---
 
-Thor does not cross the Nine Realms alone. In every chapter of THOR: NINE STEPS someone waits where the map begins with a task, and waits again by the way out to take what Thor brings. Here is who they are.
+Thor does not cross the Nine Realms alone. In every chapter of THOR: NINE STEPS someone waits where the map begins with a task, and waits again by the way out to take what Thor brings. Ten people share those twelve tasks, and nine of them come out of the old books.
 
-## Astrid, the shipwright (chapters 1, 6 and 9)
+## Astrid, the one who is not from the myths
 
-Astrid builds boats in Raven Bay. She is not from the myths: she stands for the people of Midgard Thor is fighting for. In [chapter 1](/chapters/thunder-over-midgard/) she needs timber for her pier, in [chapter 6](/chapters/the-serpent-around-the-world/) braided line for the serpent hunt, and in [chapter 9](/chapters/three-winters-without-a-summer/) firewood to get the valley through the long winter.
+Astrid builds boats in Raven Bay, and she meets Thor three times. In [chapter 1](/chapters/thunder-over-midgard/) she needs timber for her pier, in chapter 6 braided line for the serpent hunt, and in chapter 9 firewood for the long winter.
 
-## Brokkr, the smith (chapter 2)
+No poem knows her. She stands for the people of Midgard Thor is fighting for.
 
-The dwarf who forges Mjölnir in the Prose Edda. In [chapter 2](/chapters/the-forging-of-mjolnir/) he asks Thor to find his toolbox before he can work. After that he sells rune charms in [Training](/guide/training/).
+## The nine from the Eddas
 
-## Loki, as the handmaid (chapter 3)
+- **Brokkr** (chapter 2), the dwarf who forges Mjölnir, cannot work until Thor finds his toolbox. Later he sells the rune charms. His wager with Loki is in [Brokkr and Eitri, the dwarf smiths](/news/brokkr-and-eitri-the-dwarf-smiths/).
+- **Loki** (chapter 3) goes to Thrym's hall as the bride's handmaid, as in the poem. He wants four pieces of wedding gear for the "bride". He comes back in another part: [Loki, friend and foe](/news/loki-friend-and-foe/).
+- **Þjálfi and Röskva** (chapters 4 and 5), brother and sister, became Thor's servants the night one of his goats was lamed in their father's house. He asks for thunderstone rune shards, she for knotted provision bags. Their story is in [Þjálfi and Röskva](/news/thjalfi-and-roskva/).
+- **Frigg** (chapter 7), Baldr's mother, took an oath from everything in the world except the mistletoe. She wants three sprigs of it as proof: [Frigg, queen of Asgard](/news/frigg-queen-of-asgard/).
+- **Hermóðr** (chapter 8) rode to Hel to ask for Baldr back, and sends Thor down the same road for memory tokens: [Hermóðr and the ride to Hel](/news/hermod-and-the-ride-to-hel/).
+- **Freyr** (chapter 10) gave away his sword for love and is fated to face Surtr without it. On the ash shore he asks for pressure valves: [Freyr and the sword he gave away](/news/freyr-and-the-sword-he-gave-away/).
+- **Heimdall** (chapter 11), the watchman of Bifröst, needs the shards of his broken horn: [Heimdall, watchman of the gods](/news/heimdall-watchman-of-the-gods/).
+- **Sif** (chapter 12), Thor's wife, asks him to gather the families' keepsakes before the end: [Sif and her golden hair](/news/sif-and-her-golden-hair/).
 
-In the myth of Thrym, Loki goes with Thor dressed as the bride's handmaid. He does the same in [chapter 3](/chapters/the-thief-of-the-hammer/), and wants four pieces of wedding gear for the "bride".
+## The ones with no task
 
-## Þjálfi and Röskva (chapters 4 and 5)
+Not everyone who stands in a map has something to ask. Walk up to these and each has a line or two:
 
-A brother and sister who became Thor's servants after one of his goats was lamed in their family's house. Þjálfi helps Thor against Hrungnir in [chapter 4](/chapters/the-heart-of-stone/); Röskva travels with him into Útgarðr in [chapter 5](/chapters/the-citadel-of-illusions/).
+- **Chapter 3:** a Jotun trader and one of Thrym's servants.
+- **Chapter 4:** Magni, Thor's small son.
+- **Chapter 5:** Útgarða-Loki, the giant king, at home.
+- **Chapter 6:** Hymir, worried for his boat.
+- **Chapter 7:** Odin, and blind Höðr.
+- **Chapter 8:** Hel herself, and Þjálfi again.
+- **Chapter 9:** Thor's children Móði and Þrúðr.
+- **Chapter 10:** Ivar, a villager Thor once saved.
+- **Chapter 11:** Týr, with one hand.
+- **Chapter 12:** Magni and Móði.
 
-## Frigg (chapter 7)
+Ivar still keeps a wooden goat from the day Thor saved his village. Týr warns him: "Never promise lightly." And Höðr, who threw the mistletoe without knowing what it was, has the line that stays with you: "Thank you for not looking at me as a killer." His story is in [Höðr, the blind god](/news/hodr-the-blind-god/).
 
-Odin's wife and Baldr's mother, who took an oath from everything in the world except the mistletoe. In [chapter 7](/chapters/the-death-of-the-light/) she wants the mistletoe found as proof.
+## What the tasks open
 
-## Hermóðr (chapter 8)
-
-Baldr's brother, who rode to Hel to ask for him back. He sends Thor down the same road in [chapter 8](/chapters/the-gate-of-the-dead/).
-
-## Freyr (chapter 10)
-
-The god who gave away his sword for love and is fated to face Surtr without it. He waits on the ash shore of Muspelheim in [chapter 10](/chapters/the-fire-of-muspelheim/).
-
-## Heimdall (chapter 11)
-
-The watchman of Bifröst, whose horn Gjallarhorn lies in pieces in [chapter 11](/chapters/the-fall-of-asgard/).
-
-## Sif (chapter 12)
-
-Thor's wife, with the golden hair the dwarves once remade. In [the last chapter](/chapters/the-last-nine-steps/) she asks Thor to gather the families' keepsakes before the end.
-
-What each of them asks for is one of the five side tasks of the map. The [side tasks guide](/guide/side-tasks/) explains how they open the way on.
+What each quest giver asks for is one of the five side tasks of the map, and the way on stays shut until all five are done. The [side tasks guide](/guide/side-tasks/) lists every chapter's tasks.

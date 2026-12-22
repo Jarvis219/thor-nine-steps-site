@@ -1,6 +1,6 @@
 # Draft news posts (not published)
 
-The 30 posts in `drafts/news/` are written but **not on the site**: the news collection only reads
+The 90 posts in `drafts/news/` are written but **not on the site**: the news collection only reads
 `src/content/news/*.md`, so nothing in this folder is built, listed, put in the RSS feed or the sitemap.
 
 They wait for the App Store release, then go out a few at a time (two or three a week) so the site keeps
@@ -21,9 +21,16 @@ The launch posts only speak of iPhone and iPad; add Google Play when the Android
 
 ## Suggested order
 
-Launch first, then a chapter post and a myth or tips post in turn. A post that links to another news
-post comes after it; the order below keeps that (for example `chapter-2-the-forging-of-mjolnir` links to
-`mjolnir-thors-hammer`). If you change the order, check with `grep -o '(/news/[a-z0-9-]*/)' drafts/news/*.md`.
+Launch first, then a chapter post and a myth or tips post in turn. Posts 31 to 90 (added 2026-12-23) go a figure, a
+playing guide and a lore post in turn; the order keeps apart the pairs that tell neighbouring parts of one story
+(Týr and Fenrir, Heimdall and the horn, Surtr and Muspelheim, Hermóðr and Niflheim, Valhalla and its offering).
+
+The posts link to one another freely. A link to a post that is still in this folder is shown as plain text on the site
+(`src/pages/news/[slug].astro`), and turns into a link by itself in the build after that post is published, so the
+order may be changed without breaking anything.
+
+Each of the 90 has one subject of its own; where two touch, one tells it and the other gives two sentences and a link.
+Keep that when editing: check with `grep -l "<name or episode>" drafts/news/*.md` before adding a story to a post.
 
 Tags: launch posts are Announcement, chapter and myth posts are Myth, tips are Guide. The /news/ filter shows
 the Guide and Myth buttons only once a post with that tag is published.
@@ -60,6 +67,66 @@ the Guide and Myth buttons only once a post with that tag is published.
 | 28 | chapter-11-the-fall-of-asgard | Myth | Chapter |
 | 29 | what-is-ragnarok | Myth | Myth |
 | 30 | chapter-12-the-last-nine-steps | Myth | Chapter |
+| 31 | odin-the-allfather | Myth | Figure |
+| 32 | hammer-or-fists | Guide | Playing |
+| 33 | asgard-home-of-the-gods | Myth | Lore |
+| 34 | sif-and-her-golden-hair | Myth | Figure |
+| 35 | thunder-dash-and-storm-jump | Guide | Playing |
+| 36 | jotunheim-land-of-the-giants | Myth | Lore |
+| 37 | heimdall-watchman-of-the-gods | Myth | Figure |
+| 38 | charged-crush-and-thunder-pulse | Guide | Playing |
+| 39 | niflheim-and-helheim | Myth | Lore |
+| 40 | tyr-and-the-binding-of-fenrir | Myth | Figure |
+| 41 | storm-anchor-guide | Guide | Playing |
+| 42 | muspelheim-land-of-fire | Myth | Lore |
+| 43 | baldr-the-shining-god | Myth | Figure |
+| 44 | how-to-finish-every-side-task | Guide | Playing |
+| 45 | midgard-the-world-of-men | Myth | Lore |
+| 46 | frigg-queen-of-asgard | Myth | Figure |
+| 47 | rune-stones-saving-and-returning | Guide | Playing |
+| 48 | runes-and-rune-stones | Myth | Lore |
+| 49 | hel-ruler-of-the-dead | Myth | Figure |
+| 50 | rune-doors-and-tablets | Guide | Playing |
+| 51 | poetic-edda-and-prose-edda | Myth | Lore |
+| 52 | freyr-and-the-sword-he-gave-away | Myth | Figure |
+| 53 | cracked-walls-and-hidden-chests | Guide | Playing |
+| 54 | thor-of-the-myths-and-thor-of-the-films | Myth | Lore |
+| 55 | magni-and-modi-thors-sons | Myth | Figure |
+| 56 | boss-fight-tips | Guide | Playing |
+| 57 | why-thursday-is-thors-day | Myth | Lore |
+| 58 | thrud-thors-daughter | Myth | Figure |
+| 59 | the-hunts-chapter-by-chapter | Guide | Playing |
+| 60 | what-happens-after-ragnarok | Myth | Lore |
+| 61 | thjalfi-and-roskva | Myth | Figure |
+| 62 | what-to-train-first | Guide | Playing |
+| 63 | how-to-pronounce-norse-names | Myth | Lore |
+| 64 | hermod-and-the-ride-to-hel | Myth | Figure |
+| 65 | valhallas-offering-explained | Guide | Playing |
+| 66 | elli-old-age-who-wrestled-thor | Myth | Lore |
+| 67 | hodr-the-blind-god | Myth | Figure |
+| 68 | story-map-and-replaying-chapters | Guide | Playing |
+| 69 | skoll-and-hati-the-wolves-that-chase-the-sun | Myth | Lore |
+| 70 | brokkr-and-eitri-the-dwarf-smiths | Myth | Figure |
+| 71 | touch-controls-tips | Guide | Playing |
+| 72 | draugr-the-walking-dead | Myth | Lore |
+| 73 | utgarda-loki-is-not-loki | Myth | Figure |
+| 74 | foes-of-chapters-1-to-4 | Guide | Playing |
+| 75 | dwarves-and-dark-elves-of-svartalfheim | Myth | Lore |
+| 76 | hymir-and-the-cauldron | Myth | Figure |
+| 77 | foes-of-chapters-5-to-8 | Guide | Playing |
+| 78 | valhalla-odins-hall | Myth | Lore |
+| 79 | jormungandr-the-midgard-serpent | Myth | Figure |
+| 80 | foes-of-chapters-9-to-12 | Guide | Playing |
+| 81 | yggdrasil-the-world-tree | Myth | Lore |
+| 82 | fenrir-the-wolf | Myth | Figure |
+| 83 | thors-family-tree | Myth | Myth |
+| 84 | bifrost-the-rainbow-bridge | Myth | Lore |
+| 85 | garmr-the-hound-of-hel | Myth | Figure |
+| 86 | the-twelve-chapters-in-the-order-of-the-myths | Myth | Myth |
+| 87 | gjallarhorn-heimdalls-horn | Myth | Lore |
+| 88 | surtr-the-fire-giant | Myth | Figure |
+| 89 | names-of-thor | Myth | Myth |
+| 90 | thors-goats-belt-and-iron-gloves | Myth | Lore |
 
 The chapter posts tell the myth and what is in the map; they do not give away boss fights or the ending
 beyond what the old poems already say.

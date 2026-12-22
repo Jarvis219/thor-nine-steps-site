@@ -2,8 +2,8 @@
 title: 'How to Get Silver Fast in THOR: NINE STEPS'
 description: 'Where the silver is in THOR: NINE STEPS: what every chapter''s side tasks pay, why the hunts are worth more each chapter, and when to wear Fortune.'
 date: 2027-01-01
-image: screens/ch02_forge.jpg
-imageAlt: Thor fights in the dwarven mines under the mountain
+image: chapters/ch03_card.jpg
+imageAlt: Red tents, a loaded sledge and a hanging lantern under icy cliffs, a camp from the map of chapter 3
 tags: [Guide]
 ---
 
@@ -30,7 +30,7 @@ Every map has five side tasks, and four of them pay silver when done. Reading th
 
 These are only the rewards for finishing the tasks. Coins and the silver inside the chests come on top.
 
-**The hunt is the task that grows.** It pays 40 in chapter 1 and 150 in chapter 12. The hunted kind is the one foe that comes back: if you beat them all before the count is reached, rest at a rune stone and they return.
+**The hunt is the task that grows.** It pays 40 in chapter 1 and 150 in chapter 12. The hunted kind is also the one foe that comes back if you run out; [the hunts, chapter by chapter](/news/the-hunts-chapter-by-chapter/) names all twelve.
 
 ## Coins, chests and bosses
 
@@ -44,8 +44,10 @@ The **Fortune** rune charm gives more silver from coins, chests, tasks and bosse
 
 ## Rune shards
 
-Skill ranks cost rune shards as well as silver. Shards come from the gathering task of each chapter, from the chests behind rune doors and from bosses. So read every tablet: the doors they open pay twice.
+Skill ranks cost rune shards as well as silver. Shards come from the gathering task of each chapter, from the chests behind rune doors and from bosses. So read every tablet: the doors they open pay twice. What counts as a tablet in each chapter is in [rune doors and tablets](/news/rune-doors-and-tablets/).
 
 ## Spend it
 
-Silver does nothing in your pocket. Might and Vitality are a good first buy, then the skill you use most. Once every strength is trained to the top, Valhalla's offering takes all the silver you can bring, 1% at a time.
+Silver does nothing in your pocket. Might and Vitality are a good first buy, then the skill you use most; [what to train first](/news/what-to-train-first/) gives an order for all six strengths.
+
+Once every strength is trained to the top, Valhalla's offering takes all the silver you can bring, 1% at a time. The sums are in [Valhalla's offering explained](/news/valhallas-offering-explained/).

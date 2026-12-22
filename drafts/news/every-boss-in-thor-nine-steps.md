@@ -16,7 +16,7 @@ Every boss in THOR: NINE STEPS comes from somewhere: an Eddic poem, a tale in th
 
 ## The Forge Golem (chapter 2)
 
-The golem is the game's own, not the myth's. It guards the broken forge where Brokkr the dwarf, who made Mjölnir in the Prose Edda, will make it again. See [Mjölnir: Thor's hammer](/news/mjolnir-thors-hammer/).
+The golem is the game's own, not the myth's. It stands at the bottom of the mine where Brokkr the dwarf, who made Mjölnir in the Prose Edda, makes it again. See [Brokkr and Eitri, the dwarf smiths](/news/brokkr-and-eitri-the-dwarf-smiths/).
 
 ## Thrym, King of the Frost Giants (chapter 3)
 
@@ -28,27 +28,27 @@ From the Prose Edda. The strongest of the giants, with a three-cornered heart of
 
 ## Elli, Old Age (chapter 5)
 
-From the tale of Útgarða-Loki. Elli is an old nurse who wrestles Thor to one knee. In the morning he learns who she was: old age, which brings everyone down in the end.
+From the tale of Útgarða-Loki. Elli is an old nurse who wrestles Thor to one knee. In the morning he learns who she was: old age, which brings everyone down in the end. The match is told in [Elli, the old woman who wrestled Thor](/news/elli-old-age-who-wrestled-thor/).
 
 ## Jörmungandr, the World Serpent (chapters 6 and 12)
 
-Loki's child, thrown into the sea, grown until it circles all of Midgard. Thor hooks it once on a fishing trip with the giant Hymir, and meets it for the last time at Ragnarök.
+Loki's child, thrown into the sea, grown until it circles all of Midgard. Thor hooks it once on a fishing trip with the giant Hymir, and meets it for the last time at Ragnarök. See [Jörmungandr, the Midgard Serpent](/news/jormungandr-the-midgard-serpent/).
 
 ## The Devourer of Light (chapter 7)
 
-Another of the game's own. In the myths, after Baldr dies, the world darkens towards the end, and at Ragnarök the wolf Sköll swallows the sun. The Devourer is that darkness given a body.
+Another of the game's own. In the myths, after Baldr dies, the world darkens towards the end, and at Ragnarök the wolf Sköll swallows the sun. The Devourer is that darkness given a body. The wolves themselves are in [Sköll and Hati](/news/skoll-and-hati-the-wolves-that-chase-the-sun/).
 
 ## Garmr, Hound of Hel's Gate (chapter 8)
 
-The best of hounds, says the poem Grímnismál. He howls before the cave Gnipahellir as Ragnarök begins, and is often read as the guard dog of the dead.
+The best of hounds, says the poem Grímnismál. He howls before the cave Gnipahellir as Ragnarök begins, and is often read as the guard dog of the dead. See [Garmr, the hound of Hel](/news/garmr-the-hound-of-hel/).
 
 ## Fenrir Unbound (chapter 9)
 
-Loki's wolf-son, tied by the gods with the dwarf-made ribbon Gleipnir. The god Týr lost his hand to him. At Ragnarök he breaks free and swallows Odin.
+Loki's wolf-son, tied by the gods with the dwarf-made ribbon Gleipnir. The god Týr lost his hand to him. At Ragnarök he breaks free and swallows Odin. See [Fenrir the wolf](/news/fenrir-the-wolf/).
 
 ## Surtr, Lord of Muspell (chapter 10)
 
-The fire giant of Muspelheim with a sword brighter than the sun. At Ragnarök he kills Freyr and burns the world.
+The fire giant of Muspelheim with a sword brighter than the sun. At Ragnarök he kills Freyr and burns the world. See [Surtr the fire giant](/news/surtr-the-fire-giant/).
 
 ## Loki, Weaver of Illusions (chapter 11)
 

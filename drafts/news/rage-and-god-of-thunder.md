@@ -15,7 +15,7 @@ figure:
   after: 3
 ---
 
-Two of Thor's seven skills share one button. Used well, they win the hardest fights in THOR: NINE STEPS.
+The meter is full and the boss has just staggered. Two of Thor's seven skills share one button, and this is the moment for both. Used well, they win the hardest fights in THOR: NINE STEPS.
 
 ## Rage
 
@@ -36,12 +36,14 @@ God of Thunder is learned from Surtr at the end of [chapter 10](/chapters/the-fi
 
 ## Making the most of it
 
-**Save Rage for the boss.** The meter fills from every hit, so it will be full again soon enough, but a full meter at the start of a boss fight is worth a lot. It empties if Thor falls, so do not hold it too long.
+**Save Rage for the boss.** The meter fills from every hit, so it will be full again soon enough, but a full meter at the start of a boss fight is worth a lot. The other habits that help there are in [boss fight tips](/news/boss-fight-tips/). It empties if Thor falls, so do not hold it too long.
 
 **Light Rage, then spend it.** Eight seconds is short. Light it when the boss is open, use your strongest skills inside it, and end with God of Thunder, since that spends the rest of the Rage.
 
-**Fill it faster.** The Spirit strength makes thunder and rage fill faster with every hit. The **Wrath** rune charm makes Rage burn longer.
+**Fill it faster.** The Spirit strength makes thunder and rage fill faster with every hit; where it belongs in the order is in [what to train first](/news/what-to-train-first/). The **Wrath** rune charm makes Rage burn longer.
 
 **Use it on crowds.** God of Thunder strikes everything around Thor, which makes it just as good when foes surround him.
 
-See [the seven thunder skills](/guide/skills/) for all of them, and [the training guide](/guide/training/) for ranks and charms.
+## Where the rage comes from
+
+The old poem has it too. When Thor strikes the serpent at Ragnarök, the Völuspá says he does it "in wrath", and one of his sons is named Móði, from the same word. In the game Rage is learned from that same serpent. [The names of Thor](/news/names-of-thor/) has the verse, and [the seven thunder skills](/guide/skills/) has the other five skills.

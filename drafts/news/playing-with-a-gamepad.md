@@ -2,8 +2,8 @@
 title: 'Playing THOR: NINE STEPS with a Gamepad: Button Map'
 description: 'Does THOR: NINE STEPS support controllers? Yes: the full gamepad button map for iPhone and iPad, and how to hide the on-screen touch buttons.'
 date: 2027-01-01
-image: chapters/ch04.jpg
-imageAlt: The stone highlands of chapter 4
+image: screens/boss_devourer_of_light.jpg
+imageAlt: Thor swings his hammer at a purple winged beast under an eclipsed sun, with no touch buttons on the screen
 tags: [Guide]
 ---
 
@@ -48,8 +48,8 @@ Some moves ask for timing:
 - **Calling the hammer back through foes.** A thrown hammer strikes again on its way home.
 - **Rage, then God of Thunder.** Two presses of R3.
 
-None of these need a controller, but some players find them easier with real buttons. The [controls guide](/guide/controls/) shows every on-screen control, and the [skills guide](/guide/skills/) what each skill does.
+None of these need a controller, but some players find them easier with real buttons. For playing on the glass, see [touch controls tips](/news/touch-controls-tips/). The [controls guide](/guide/controls/) shows every on-screen control, and the [skills guide](/guide/skills/) what each skill does.
 
 ## Tips you can read again
 
-The game teaches its moves with short cards as they become useful. Every card can be read again from the Tips section of the Controls page in the pause menu.
+The game teaches its moves with short cards as they become useful. Every card can be read again from the Tips section of the Controls page in the pause menu, under four buttons: The basics, Fighting, Tasks, and Moves and combos.

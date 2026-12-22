@@ -15,20 +15,13 @@ Five skills have ranks: Thunder Pulse, Charged Crush, Thunder Dash, Storm Anchor
 
 ## What awakening adds
 
-**Thunder Pulse** (from Hrim, chapter 1). Driven into the ground with the hammer, a ring of lightning; bare-handed, a thunderclap. Strikes every foe close by.
-*Awakened:* a second, wider ring follows.
+- **Thunder Pulse** (from Hrim, chapter 1): a second, wider ring follows.
+- **Charged Crush** (from Thrym, chapter 3): the ground cracks to both sides.
+- **Thunder Dash** (from Hrungnir, chapter 4): his trail stays alive and stings.
+- **Storm Anchor** (from Garmr, chapter 8): where he lands, the storm draws foes in.
+- **God of Thunder** (from Surtr, chapter 10): a bolt also falls on each of up to three foes in reach.
 
-**Charged Crush** (from Thrym, chapter 3). Thor leaps and brings thunder down in one crushing blow ahead. Heavy damage, and it breaks a guard.
-*Awakened:* the ground cracks to both sides.
-
-**Thunder Dash** (from Hrungnir, chapter 4). Thor shoots forward as a streak of lightning, straight through his foes, and nothing can hit him on the way.
-*Awakened:* his trail stays alive and stings.
-
-**Storm Anchor** (from Garmr, chapter 8). Pulled along a tether of lightning to the hammer, or bare-handed to a thrown mark, striking every foe on the way.
-*Awakened:* where he lands, the storm draws foes in.
-
-**God of Thunder** (from Surtr, chapter 10). In Rage, Thor raises the hammer and lightning strikes everything around him.
-*Awakened:* a bolt also falls on each of up to three foes in reach.
+What each skill does before that is in its own guide: [Charged Crush and Thunder Pulse](/news/charged-crush-and-thunder-pulse/), [Thunder Dash and Storm Jump](/news/thunder-dash-and-storm-jump/), [Storm Anchor](/news/storm-anchor-guide/) and [Rage and God of Thunder](/news/rage-and-god-of-thunder/).
 
 ## Which to awaken first
 
@@ -42,6 +35,6 @@ It depends on how you play. Some suggestions:
 
 ## What it costs
 
-Ranks are bought in the skills tab of Training with silver and rune shards. Rank III costs more than rank II, so pick one skill to awaken at a time rather than spreading rank II across all five.
+Ranks are bought in the skills tab of Training with silver and rune shards, and both have to be earned in the maps. Our advice is to pick one skill and awaken it, rather than spreading rank II across all five.
 
-Skill ranks are paid for with silver and rune shards. See [how to earn them](/news/how-to-earn-silver-and-rune-shards/), [the training guide](/guide/training/) and [the seven thunder skills](/guide/skills/).
+See [how to earn silver and shards](/news/how-to-earn-silver-and-rune-shards/) and [the seven thunder skills](/guide/skills/).

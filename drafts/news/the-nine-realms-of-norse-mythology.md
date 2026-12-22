@@ -2,35 +2,47 @@
 title: 'The Nine Realms of Norse Mythology, and Where Thor Goes'
 description: 'The Nine Realms of Norse mythology, from Asgard and Midgard to Niflheim and Muspelheim, and which of those worlds Thor crosses in THOR: NINE STEPS.'
 date: 2027-01-01
-image: screens/story_map.jpg
-imageAlt: The story map with every chapter of the game
+image: chapters/ch11_card.jpg
+imageAlt: Broken bridges and islands of ruined halls floating among clouds in a blue sky
 tags: [Myth]
 ---
 
-Norse myth places its worlds on and around the great ash tree Yggdrasil. The usual list has nine of them. Thor's road in THOR: NINE STEPS crosses many.
+"Nine worlds I remember," says the seeress at the start of the poem Völuspá, and she does not name one of them. Norse myth sets its worlds on and around the great ash [Yggdrasil](/news/yggdrasil-the-world-tree/) and says there are nine. The list everyone knows was put together later, and Thor's road in THOR: NINE STEPS crosses it world by world.
 
 ## The nine worlds
 
-- **Asgard**, home of the Æsir, the gods of Odin's family.
-- **Vanaheim**, home of the Vanir, the gods of Freyr and Freyja.
-- **Midgard**, the world of people, ringed by the sea and the serpent in it.
-- **Jötunheim**, the land of the giants.
-- **Alfheim**, the home of the light elves.
-- **Svartalfheim**, the dark underground home of the dwarves and dark elves.
-- **Niflheim**, the world of ice and mist, with Hel's realm of the dead.
-- **Muspelheim**, the world of fire, ruled by Surtr.
-- **Hel**, sometimes counted on its own, sometimes as part of Niflheim.
+| World | Who lives there | In the game |
+|---|---|---|
+| [Midgard](/news/midgard-the-world-of-men/) | People, ringed by the sea and the serpent in it | Chapters 1, 6, 9 and 12 |
+| [Asgard](/news/asgard-home-of-the-gods/) | The Æsir, the gods of Odin's family | Chapter 11 |
+| Vanaheim | The Vanir, the gods of Freyr and Freyja | Named in chapter 7 |
+| Alfheim | The light elves | Named in chapter 7 |
+| [Jötunheim](/news/jotunheim-land-of-the-giants/) | The giants | Chapters 3, 4 and 5 |
+| [Svartalfheim](/news/dwarves-and-dark-elves-of-svartalfheim/) | The dwarves and dark elves, underground | Chapter 2 |
+| [Niflheim](/news/niflheim-and-helheim/) | Ice and mist, older than the earth | Chapter 8 |
+| Hel | The dead; often counted as part of Niflheim | Chapter 8 |
+| [Muspelheim](/news/muspelheim-land-of-fire/) | Fire, guarded by Surtr | Chapter 10 |
 
-Old sources do not all agree on the list, but these are the names most people know.
+## Why no two lists agree
+
+The number is old. The Völuspá has it, and in another poem a wise giant boasts that he has been through nine worlds, down to the lowest.
+
+The list is not. No poem and no page of Snorri's Prose Edda counts the nine off by name. Readers have filled the nine places from the worlds the stories mention, which is why one list has Hel on its own and the next folds it into Niflheim.
+
+So treat the table as the usual answer, not the only one.
 
 ## Where Thor goes in the game
 
-- **Midgard**: Raven Bay in [chapter 1](/chapters/thunder-over-midgard/), the shore of the serpent in [chapter 6](/chapters/the-serpent-around-the-world/), the winter valley in [chapter 9](/chapters/three-winters-without-a-summer/) and the last fight in [chapter 12](/chapters/the-last-nine-steps/).
-- **Svartalfheim**: the dwarven mines and Brokkr's forge in [chapter 2](/chapters/the-forging-of-mjolnir/).
-- **The land of the giants**: Thrym's wedding hall in [chapter 3](/chapters/the-thief-of-the-hammer/), Hrungnir's stone highlands in [chapter 4](/chapters/the-heart-of-stone/) and the citadel of Útgarðr in [chapter 5](/chapters/the-citadel-of-illusions/).
-- **The light elves' forest**: where Baldr falls in [chapter 7](/chapters/the-death-of-the-light/).
-- **Niflheim**: the cold road to Hel's throne in [chapter 8](/chapters/the-gate-of-the-dead/).
-- **Muspelheim**: the ash shore and Surtr's gate in [chapter 10](/chapters/the-fire-of-muspelheim/).
-- **Asgard**: the burning bridge Bifröst in [chapter 11](/chapters/the-fall-of-asgard/).
+The game starts in Midgard, at Raven Bay, and comes back to it three times: the serpent's shore, the winter valley and the last fight.
 
-Each map has its own foes, people to help and a boss. The story map in the game ([side tasks guide](/guide/side-tasks/)) shows every chapter and lets you play any one you have reached again.
+In between it goes under the mountain to Brokkr's forge, then through three chapters of giants: Thrym's wedding hall, Hrungnir's stone highlands and the citadel of Útgarðr.
+
+Chapter 7 is the elves' forest where Baldr falls. Odin stands there and points the way on: "Go through Alfheim and Vanaheim. Somewhere an oath was left unsworn."
+
+Then the road goes down, along the cold way to Hel's throne, out across the ash shore to Surtr's gate, and up to Asgard as the bridge Bifröst burns.
+
+Count chapter 7 the way Odin does, and the road touches every world in the table.
+
+## Seeing them all at once
+
+The story map in the game sets all twelve chapters round a great tree and lets you play again any one you have reached; see [the story map](/news/story-map-and-replaying-chapters/). The chapters themselves are on [the chapters page](/chapters/).

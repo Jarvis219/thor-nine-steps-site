@@ -1,13 +1,13 @@
 ---
 title: 'What Is Ragnarök? The End of the Norse World in Order'
-description: 'What is Ragnarök? The end of the world in Norse myth step by step: Baldr''s death, the long winter, the wolves, fire and the last battle of the gods.'
+description: 'What is Ragnarök? The end of the world in Norse myth, step by step, from Baldr''s death and the long winter to the last battle, as THOR: NINE STEPS follows it.'
 date: 2027-01-01
 image: chapters/ch12.jpg
-imageAlt: The storm-torn summit of the last chapter
+imageAlt: The serpent rears out of a storm sea beyond a ruined shore, the art of the last chapter
 tags: [Myth]
 ---
 
-Ragnarök (often written Ragnarok), "the fate of the gods", is the end of the world in Norse myth. It is told mainly in the poem Völuspá and retold in the Prose Edda. The road of THOR: NINE STEPS follows its order.
+"An axe age, a sword age, shields are split, a wind age, a wolf age, before the world goes down." That is how the seeress of the poem Völuspá sees it coming. Ragnarök (often written Ragnarok), "the fate of the gods", is the end of the world in Norse myth, told mainly in that poem and retold in the Prose Edda. The road of THOR: NINE STEPS follows its order.
 
 ## What are the signs of Ragnarök?
 
@@ -15,11 +15,11 @@ Ragnarök (often written Ragnarok), "the fate of the gods", is the end of the wo
 
 **Fimbulwinter.** Three winters come one after another with no summer between. *(Chapter 9, [Three Winters Without a Summer](/chapters/three-winters-without-a-summer/).)*
 
-**The wolves and the bonds.** The sun and moon are swallowed, the earth shakes, and every chain breaks: Fenrir and Loki run free, and the hound Garmr howls at his cave. *(Chapters 8 and 9, [The Gate of the Dead](/chapters/the-gate-of-the-dead/) and [Three Winters Without a Summer](/chapters/three-winters-without-a-summer/).)*
+**The wolves and the bonds.** The sun and moon are swallowed, the earth shakes, and every chain breaks: [Fenrir](/news/fenrir-the-wolf/) and Loki run free, and the hound Garmr howls at his cave. The wolves that hunt the sun and moon are [Sköll and Hati](/news/skoll-and-hati-the-wolves-that-chase-the-sun/). *(Chapters 8 and 9: the hound and the wolf.)*
 
 ## How does the last battle go?
 
-**The enemies come.** The serpent Jörmungandr rises from the sea and blows venom over the sky. Loki comes with the people of Hel, and the giant Hrym steers the ship Naglfar. Surtr rides out of Muspelheim with the sons of Muspell, and Bifröst breaks under them. *(Chapters 10 and 11, [The Fire of Muspelheim](/chapters/the-fire-of-muspelheim/) and [The Fall of Asgard](/chapters/the-fall-of-asgard/).)*
+**The enemies come.** The serpent Jörmungandr rises from the sea and blows venom over the sky. Loki comes with the people of Hel, and the giant Hrym steers the ship Naglfar. [Surtr](/news/surtr-the-fire-giant/) rides out of Muspelheim with the sons of Muspell, and Bifröst breaks under them. *(Chapters 10 and 11, [The Fire of Muspelheim](/chapters/the-fire-of-muspelheim/) and [The Fall of Asgard](/chapters/the-fall-of-asgard/).)*
 
 **Heimdall** blows the Gjallarhorn, and the gods ride out to the plain of Vígríðr.
 
@@ -29,7 +29,7 @@ Ragnarök (often written Ragnarok), "the fate of the gods", is the end of the wo
 
 ## What comes after Ragnarök?
 
-The Völuspá does not end there. The earth rises again from the sea, green, and Baldr comes back from Hel. The poem Vafþrúðnismál and the Prose Edda add that Thor's sons Magni and Móði take up Mjölnir.
+The Völuspá does not end there. The earth rises again from the sea, green, and Baldr comes back from Hel. The poem Vafþrúðnismál and the Prose Edda add that Thor's sons Magni and Móði take up Mjölnir. The whole of that new world is in [What happens after Ragnarök](/news/what-happens-after-ragnarok/).
 
 ## Ragnarök in the game
 

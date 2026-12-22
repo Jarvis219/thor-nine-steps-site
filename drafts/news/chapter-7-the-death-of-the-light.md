@@ -1,9 +1,9 @@
 ---
 title: 'Chapter 7, The Death of the Light: Baldr and the Mistletoe'
-description: 'Baldr, whom nothing could harm, falls to a sprig of mistletoe. The myth of his death, and chapter 7 of THOR: NINE STEPS and the Devourer of Light.'
+description: 'Chapter 7 of THOR: NINE STEPS: Baldr has fallen, the sun is swallowed, and Thor must find who put the mistletoe in Höðr''s hand. With the myth.'
 date: 2027-01-01
 image: chapters/ch07.jpg
-imageAlt: The darkened forest of the light elves, the map of chapter 7
+imageAlt: A longship drawn up on a dark shore under a black, eclipsed sun, the art of chapter 7
 tags: [Myth]
 figure:
   images:
@@ -19,9 +19,9 @@ Chapter 7 is where the story of THOR: NINE STEPS turns dark.
 
 ## Who killed Baldr?
 
-Baldr, son of Odin and Frigg, was the brightest and best loved of the gods. When he dreamed of his death, Frigg went through the world and took an oath from fire and water, iron and stone, beasts, birds and sicknesses that none of them would harm him. Only the mistletoe she passed over, it seemed too young to swear.
+Baldr, son of Odin and Frigg, was the brightest and best loved of the gods, and his mother took an oath from everything in the world not to harm him. She passed over one plant, the mistletoe. Loki put a sprig of it in the hand of Baldr's blind brother, Höðr, and Baldr fell dead.
 
-The gods made a game of it, throwing everything they had at Baldr and watching it fall away. Loki learned the secret, cut a sprig of mistletoe and put it in the hand of Baldr's blind brother, Höðr, guiding his aim. Baldr fell dead, and the gods' grief was the first step towards Ragnarök.
+Each part of the story has a post of its own: the oath in [Frigg, queen of Asgard](/news/frigg-queen-of-asgard/), the throw in [Höðr, the blind god](/news/hodr-the-blind-god/), and the dreams and the funeral in [Baldr the shining god](/news/baldr-the-shining-god/).
 
 ## The chapter
 
@@ -33,7 +33,11 @@ The game starts at the moment of his death. Baldr, whom nothing could harm, fall
 - defeat the Root Beast twice,
 - open all five chests.
 
+The Root Beast hunt pays 100 silver, the first task in the game to do so.
+
 The forest has turned against itself: Mistletoe Husks, Cursed Elf Guards, Crystal Moths, Root Beasts, Bog Witches, Eclipse Wraiths and Dökkálfr Archers.
+
+Two more people stand in the forest, with no task to give. One is Odin, who foresaw many things and not this one. He also says where to look: through Alfheim and Vanaheim, for an oath that was left unsworn. The other is Höðr himself, who knows Thor by his heavy step. Walk up to each and talk: they have more to say.
 
 ## The boss: the Devourer of Light
 

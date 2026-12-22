@@ -10,13 +10,17 @@ import { site } from '../../config/site';
 
 export async function getStaticPaths() {
   const all = (await getCollection('news')).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
-  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, prev: all[i - 1] ?? null, next: all[i + 1] ?? null } }));
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, prev: all[i - 1] ?? null, next: all[i + 1] ?? null, published: all.map((e) => e.id) } }));
 }
-const { entry, prev, next } = Astro.props;
+const { entry, prev, next, published } = Astro.props;
 const d = entry.data;
 // The body's HTML: {release} becomes the release date (or "coming soon") from src/config/site.ts,
 // and the post's figure is placed after the paragraph named in its front matter.
-const html = (entry.rendered?.html ?? '').replaceAll('{release}', releaseText());
+// A link to a news post that is not published yet is shown as plain text: the posts in drafts/ link to one another
+// and go out a few at a time. It becomes a link by itself in the build after that post is published.
+const html = (entry.rendered?.html ?? '')
+  .replaceAll('{release}', releaseText())
+  .replace(/<a\b[^>]*\bhref="\/news\/([a-z0-9-]+)\/"[^>]*>(.*?)<\/a>/gs, (link, slug, text) => (published.includes(slug) ? link : text));
 const paras = html.split('</p>');
 const cut = d.figure ? Math.min(d.figure.after, paras.length - 1) : paras.length - 1;
 const before = paras.slice(0, cut).map((p) => p + '</p>').join('');

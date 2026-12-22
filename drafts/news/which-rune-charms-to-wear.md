@@ -2,8 +2,8 @@
 title: 'Which Rune Charms to Wear: Three Builds for Thor'
 description: 'Which rune charms to wear in THOR: NINE STEPS? Twelve charms, three places: suggested sets for boss fights, for staying alive, and for skills and Rage.'
 date: 2027-01-01
-image: chapters/ch02.jpg
-imageAlt: The dwarven mines of Svartalfheim, where Brokkr keeps his forge
+image: chapters/ch02_card.jpg
+imageAlt: A market stall with a red awning and a lantern on a stone ledge inside the mine, from the map of chapter 2
 tags: [Guide]
 ---
 
@@ -23,7 +23,7 @@ The full list is in [the training guide](/guide/training/).
 - **Fury**: more of Thor's blows land as criticals.
 - **The Edge**: critical blows strike deeper still.
 
-Fury and The Edge work together: one makes criticals happen more often, the other makes each one bigger. Good for a boss that is taking too long.
+Fury and The Edge work together: one makes criticals happen more often, the other makes each one bigger. Good for a boss that is taking too long. More help for those fights is in [boss fight tips](/news/boss-fight-tips/).
 
 ## Set 2: Stay standing
 
@@ -48,3 +48,5 @@ For a Thor who throws the hammer, spends thunder freely and lives in Rage. With 
 - **Last Stand** makes Thor's blows hit far harder while his health is low. Risky, and strong with Blood.
 
 There is no single right answer. Charms are cheap to swap, so change them for the fight in front of you.
+
+Four charms do nearly what a trained strength does, so a charm can cover a strength you have not bought yet. [What to train first](/news/what-to-train-first/) sets the two side by side.

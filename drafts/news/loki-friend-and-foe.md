@@ -1,9 +1,10 @@
 ---
-title: 'Loki: Thor''s Friend, Thor''s Enemy'
+title: 'Loki in Norse Myth: Thor''s Friend, Thor''s Enemy'
 description: 'Who is Loki in Norse mythology? Thor''s clever travelling companion, then the gods'' enemy at Ragnarök, and his two roles in THOR: NINE STEPS.'
 date: 2027-01-01
-image: screens/boss_loki.jpg
-imageAlt: Thor fights Loki, Weaver of Illusions
+image: bosses/loki.png
+imageAlt: Loki in a green coat, smiling over his shoulder with a curved knife in his hand
+imagePosition: 50% 20%
 tags: [Myth]
 ---
 
@@ -13,13 +14,13 @@ No figure in Norse myth is harder to pin down than Loki. THOR: NINE STEPS gives 
 
 Loki is the son of a giant but lives among the gods, a blood-brother of Odin. He is clever, funny and a shape-changer. He causes most of the gods' troubles and then gets them out again:
 
-- he cuts off Sif's hair, and to make up for it gets the dwarves to forge treasures, Mjölnir among them,
+- he cuts off [Sif's hair](/news/sif-and-her-golden-hair/), and to make up for it gets the dwarves to forge treasures, Mjölnir among them,
 - he goes with Thor to Thrym's hall dressed as the handmaid and talks the "bride" out of every suspicion,
-- he travels with Thor to Útgarða-Loki's hall.
+- he travels with Thor to the hall of Útgarða-Loki, who shares his name and nothing else: see [Útgarða-Loki is not Loki](/news/utgarda-loki-is-not-loki/).
 
 His children are monsters: the wolf Fenrir, the serpent Jörmungandr and Hel, ruler of the dead.
 
-Then he goes too far. He brings about Baldr's death by putting mistletoe in blind Höðr's hand. The gods bind him under the earth, with a serpent dripping venom on his face. At Ragnarök he breaks free and fights against the gods.
+Then he goes too far. He brings about Baldr's death by putting mistletoe in blind Höðr's hand. The gods bind him under the earth, with a serpent dripping venom on his face. His wife Sigyn holds a bowl over him, and when she turns away to empty it the venom falls, and his shaking is the earthquake. At Ragnarök he breaks free and fights against the gods, and he and his old enemy [Heimdall](/news/heimdall-watchman-of-the-gods/) kill each other.
 
 ## Loki in the game
 
@@ -31,4 +32,4 @@ In between, his children are everywhere: the World Serpent in chapters 6 and 12,
 
 ## Fighting Loki
 
-A fight with someone who is never where you aim rewards moves that do not need aim: Thunder Pulse strikes every foe close by, and God of Thunder strikes everything around Thor. A dash passes through blows. See [the seven thunder skills](/guide/skills/) and the [boss guide](/guide/bosses/).
+A fight with someone who is never where you aim rewards moves that do not need aim: Thunder Pulse strikes every foe close by, and God of Thunder strikes everything around Thor. A dash passes through blows. See [the seven thunder skills](/guide/skills/) for both.

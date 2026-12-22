@@ -1,6 +1,6 @@
 ---
 title: 'Chapter 2, The Forging of Mjölnir: How Thor Got His Hammer'
-description: 'The myth of how the dwarves forged Mjölnir, and chapter 2 of THOR: NINE STEPS: the mines of Svartalfheim, Brokkr the smith and the Forge Golem.'
+description: 'Chapter 2 of THOR: NINE STEPS: the mines of Svartalfheim, Brokkr the smith and his lost toolbox, the hammer and the Forge Golem. With the myth.'
 date: 2027-01-01
 image: chapters/ch02.jpg
 imageAlt: The dwarven mines of Svartalfheim, the map of chapter 2
@@ -19,7 +19,7 @@ Thor's hammer was made by dwarves, and in THOR: NINE STEPS he has to earn it.
 
 ## The myth in short
 
-In the Prose Edda, the dwarf brothers Brokkr and Eitri forge Mjölnir (often written Mjolnir) on a wager with Loki, along with a golden boar and the ring Draupnir. The whole story, and why the handle is short, is in [Mjölnir: Thor's hammer in myth and in the game](/news/mjolnir-thors-hammer/).
+In the Prose Edda, the dwarf brothers Brokkr and Eitri forge Mjölnir (often written Mjolnir) on a wager with Loki, along with a golden boar and the ring Draupnir. The whole wager, and why the handle is short, is in [Brokkr and Eitri, the dwarf smiths](/news/brokkr-and-eitri-the-dwarf-smiths/). What the hammer can do is in [Mjölnir: Thor's hammer](/news/mjolnir-thors-hammer/), and the people who live under the mountain are in [dwarves and dark elves](/news/dwarves-and-dark-elves-of-svartalfheim/).
 
 ## The chapter
 
@@ -33,12 +33,16 @@ Brokkr is the quest giver. The side tasks:
 - defeat the Ore Golem twice,
 - open all four chests.
 
+The tasks pay 240 silver between them. The rune crystals pay none, but they are this map's tablets: read both and its rune doors open.
+
 The mine is home to Mine Spiders, Spark Bats, Dwarven Sentinels, Rune Drones, Ore Golems and the Gullin Boar, a nod to the golden boar of the same forge.
 
-## The boss and the hammer
+## The hammer and the boss
 
-At the bottom of the mine stands the Forge Golem: iron and stone that will not stop. When it falls, Mjölnir is Thor's.
+The hammer comes before the boss. Find Brokkr's toolbox and bring it to him, in the middle of the map, and Mjölnir is Thor's. In this chapter that task has to be done to go on. It is also the only map with a single thing to gather, and the only one with two things to read instead of three.
 
-From here the hammer changes how he fights. It can be thrown and called back, and a thrown hammer strikes again on its way home. Every skill now has a hammer form beside its bare-handed one. Brokkr also stays on as the smith who sells rune charms in [Training](/guide/training/).
+From there the hammer changes how he fights. It can be thrown and called back, and a thrown hammer strikes again on its way home. Every skill now has a hammer form beside its bare-handed one.
+
+At the bottom of the mine stands the Forge Golem: iron and stone that will not stop. It is the first boss Thor meets with the hammer in his hand. Brokkr stays on afterwards as the smith who sells rune charms in [Training](/guide/training/).
 
 Chapter 2 is free. See the [chapter page](/chapters/the-forging-of-mjolnir/).
