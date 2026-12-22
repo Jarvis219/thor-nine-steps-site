@@ -3,8 +3,9 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
 import { asset } from '../lib/images';
+import { thumbFrames, thumbPath } from '../lib/thumbs';
 import { href } from '../lib/url';
-import { chapters, uniqueBosses, bossLines, bossFocus, chapterByNumber } from '../lib/game';
+import { chapters, uniqueBosses, bossLines, chapterByNumber } from '../lib/game';
 
 const acts = [
   { id: 'act-1', n: 'I', name: 'The storm', range: [1, 3] },
@@ -66,7 +67,7 @@ const acts = [
           const c = chapterByNumber(b.chapter);
           return (
             <li class="p">
-              <div class="p-img"><Image src={asset(b.image)} alt={b.name} width={Math.round(Math.max(240, (240 * asset(b.image).width) / asset(b.image).height))} loading="lazy" style={`object-position:${bossFocus(b)}`} /></div>
+              <div class="p-img"><img src={href(thumbPath(b, 'story'))} alt={b.name} width={thumbFrames.story[0]} height={thumbFrames.story[1]} loading="lazy" decoding="async" /></div>
               <div>
                 <h3>{b.name}</h3>
                 <p>{bossLines[b.chapter]}</p>

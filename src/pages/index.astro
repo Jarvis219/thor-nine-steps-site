@@ -7,12 +7,13 @@ import BossPic from '../components/BossPic.astro';
 import ChapterCard from '../components/ChapterCard.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import { asset } from '../lib/images';
+import { thumbFrames, thumbPath } from '../lib/thumbs';
 import { href, abs } from '../lib/url';
 import { ogUrl } from '../lib/og-keys';
 import { site } from '../config/site';
 import { formatDate, isoDate } from '../lib/format';
 import { videoGameLd, webSiteLd } from '../lib/jsonld';
-import { chapters, uniqueBosses, bossLines, bossFocus, chapterByNumber, skills, skillIcon, totalFoes, bosses, skillCountPhrase, capitalize } from '../lib/game';
+import { chapters, uniqueBosses, bossLines, chapterByNumber, skills, skillIcon, totalFoes, bosses, skillCountPhrase, capitalize } from '../lib/game';
 
 const title = 'THOR: NINE STEPS — Norse Myth Action Game for Mobile';
 const description =
@@ -191,7 +192,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
           <>
             <input type="radio" name="boss" id={`boss-${b.chapter}`} class="sr-only" checked={b.chapter === defaultBoss} />
             <label for={`boss-${b.chapter}`}>
-              <Image src={asset(b.image)} alt="" width={Math.round(Math.max(164, (216 * asset(b.image).width) / asset(b.image).height))} loading="lazy" style={`object-position:${bossFocus(b)}`} />
+              <img src={href(thumbPath(b, 'home'))} alt="" width={thumbFrames.home[0]} height={thumbFrames.home[1]} loading="lazy" decoding="async" />
               <span class="sr-only">{b.name}, chapter </span><span class="bs-num">{b.chapter}</span>
             </label>
           </>
