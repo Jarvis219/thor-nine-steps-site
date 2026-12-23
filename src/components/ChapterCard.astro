@@ -1,5 +1,5 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import Pic from './Pic.astro';
 import { asset } from '../lib/images';
 import { href } from '../lib/url';
@@ -12,6 +12,10 @@ const bossW = Math.round((230 * bossMeta.width) / bossMeta.height);
 const boss = bossOf(c);
 /** The two serpents are painted from the neck up, rising out of the sea: on a card the neck ended in a straight cut. */
 const rises = /rmungandr|serpent/i.test(boss.name);
+/** The game's own sea round the serpent's neck (bosses/serpent_surf from the game's export): a loop, and its first frame. */
+const surfs = import.meta.glob<string>('../assets/bosses/serpent_surf.webp', { eager: true, query: '?url', import: 'default' });
+const surf = rises ? surfs['../assets/bosses/serpent_surf.webp'] : undefined;
+const surfStill = surf ? await getImage({ src: asset('bosses/serpent_surf.png'), format: 'png' }) : null;
 const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%'][(c.number - 1) % 6];
 ---
 <a href={href(c.url)} class="cc card">
@@ -30,7 +34,12 @@ const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%']
   />
   <div class="shade cc-shade" aria-hidden="true"></div>
   <Pic src={boss.image} alt={boss.name} widths={[]} forHeight={230} sizes={`${bossW}px`} eager={eager} class={rises ? 'cc-boss cc-rises' : 'cc-boss'} />
-  {rises && <span class="cc-water" style={`width:${bossW + 56}px`} aria-hidden="true"></span>}
+  {surf && surfStill && (
+    <picture class="cc-surf" style={`width:${Math.round(bossW * 1.5)}px`} aria-hidden="true">
+      <source media="(prefers-reduced-motion: reduce)" srcset={surfStill.src} />
+      <img src={surf} alt="" width={surfStill.attributes.width} height={surfStill.attributes.height} loading="lazy" decoding="async" />
+    </picture>
+  )}
   <div class="cc-top">
     <span class="disc" aria-hidden="true">{c.number}</span>
     <span class="cc-n">Chapter {c.number}</span>
@@ -71,22 +80,27 @@ const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%']
     object-fit: contain;
     filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
   }
-  /* Water round the foot of a serpent's neck (owner, 2026-12-23): the neck sinks into it, foam over the cut. */
+  /* The sea round the foot of a serpent's neck (owner, 2026-12-23: as in the game, not a painted glow): the game's
+     own surf, its pixels kept hard, over the straight cut of the neck; the neck's last pixels sink under it. */
   .cc-rises {
-    -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 16%);
-    mask-image: linear-gradient(0deg, transparent 0, #000 16%);
+    -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 9%);
+    mask-image: linear-gradient(0deg, transparent 0, #000 9%);
   }
-  .cc-water {
+  .cc-surf {
     position: absolute;
-    right: -18px;
-    bottom: 176px;
-    height: 54px;
-    max-width: 104%;
-    border-radius: 50%;
-    background:
-      radial-gradient(ellipse 46% 30% at 50% 58%, rgba(232, 248, 252, 0.85) 0, rgba(190, 232, 242, 0.5) 45%, transparent 100%),
-      radial-gradient(ellipse 50% 46% at 50% 62%, rgba(70, 150, 172, 0.75) 0, rgba(28, 78, 104, 0.6) 55%, transparent 100%);
-    filter: blur(1.2px);
+    right: -10%;
+    bottom: 184px;
+    max-width: 120%;
+    display: block;
+    line-height: 0;
+  }
+  .cc-surf img {
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+    /* its flat foot fades into the card's dark, where the words begin */
+    -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 26%);
+    mask-image: linear-gradient(0deg, transparent 0, #000 26%);
   }
   .cc-top {
     position: absolute;
