@@ -10,6 +10,8 @@ const bossMeta = asset(bossOf(c).image);
 /** The cut-out is drawn 230px tall: its width in CSS px. */
 const bossW = Math.round((230 * bossMeta.width) / bossMeta.height);
 const boss = bossOf(c);
+/** The two serpents are painted from the neck up, rising out of the sea: on a card the neck ended in a straight cut. */
+const rises = /rmungandr|serpent/i.test(boss.name);
 const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%'][(c.number - 1) % 6];
 ---
 <a href={href(c.url)} class="cc card">
@@ -27,7 +29,8 @@ const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%']
     style={`object-position:${focus}`}
   />
   <div class="shade cc-shade" aria-hidden="true"></div>
-  <Pic src={boss.image} alt={boss.name} widths={[]} forHeight={230} sizes={`${bossW}px`} eager={eager} class="cc-boss" />
+  <Pic src={boss.image} alt={boss.name} widths={[]} forHeight={230} sizes={`${bossW}px`} eager={eager} class={rises ? 'cc-boss cc-rises' : 'cc-boss'} />
+  {rises && <span class="cc-water" style={`width:${bossW + 56}px`} aria-hidden="true"></span>}
   <div class="cc-top">
     <span class="disc" aria-hidden="true">{c.number}</span>
     <span class="cc-n">Chapter {c.number}</span>
@@ -61,12 +64,29 @@ const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%']
   .cc-boss {
     position: absolute;
     right: 0;
-    bottom: 182px;
+    bottom: 190px;
     height: 230px;
     width: auto;
     max-width: 92%;
     object-fit: contain;
     filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
+  }
+  /* Water round the foot of a serpent's neck (owner, 2026-12-23): the neck sinks into it, foam over the cut. */
+  .cc-rises {
+    -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 16%);
+    mask-image: linear-gradient(0deg, transparent 0, #000 16%);
+  }
+  .cc-water {
+    position: absolute;
+    right: -18px;
+    bottom: 176px;
+    height: 54px;
+    max-width: 104%;
+    border-radius: 50%;
+    background:
+      radial-gradient(ellipse 46% 30% at 50% 58%, rgba(232, 248, 252, 0.85) 0, rgba(190, 232, 242, 0.5) 45%, transparent 100%),
+      radial-gradient(ellipse 50% 46% at 50% 62%, rgba(70, 150, 172, 0.75) 0, rgba(28, 78, 104, 0.6) 55%, transparent 100%);
+    filter: blur(1.2px);
   }
   .cc-top {
     position: absolute;
@@ -85,8 +105,12 @@ const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%']
     color: var(--pale);
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
   }
+  /* One height for the words on every card, so that titles, lines and boss names stand level across a row and every
+     boss stands on the same line above them: a title has room for two lines and sits at the foot of it, a line for
+     three (owner, 2026-12-23: the cards were out of step with one another). */
   .cc-txt {
     position: relative;
+    height: 190px;
     padding: 0 20px 22px;
     display: flex;
     flex-direction: column;
@@ -99,14 +123,23 @@ const focus = ['30% 50%', '45% 50%', '55% 50%', '40% 50%', '50% 50%', '45% 50%']
     line-height: 1.2;
     letter-spacing: 0.03em;
     color: var(--gold);
+    min-height: 2.4em;
+    display: flex;
+    align-items: flex-end;
   }
   .cc-line {
     font-size: 15px;
     line-height: 1.45;
     color: var(--soft);
+    height: 4.35em;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
   }
   .cc-bossname {
-    margin-top: 4px;
+    margin-top: auto;
     padding-top: 10px;
     border-top: 1px solid rgba(184, 135, 74, 0.5);
     font-size: 13px;

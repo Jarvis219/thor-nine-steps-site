@@ -385,8 +385,8 @@
      "image": "assets/enemies/stone_thrower.png",
      "motion": {
       "file": "assets/enemies/stone_thrower_move.webp",
-      "width": 182,
-      "height": 230
+      "width": 208,
+      "height": 265
      }
     },
     {
@@ -415,8 +415,8 @@
      "image": "assets/enemies/mountain_troll.png",
      "motion": {
       "file": "assets/enemies/mountain_troll_move.webp",
-      "width": 228,
-      "height": 248
+      "width": 265,
+      "height": 289
      }
     },
     {
@@ -849,8 +849,8 @@
      "image": "assets/enemies/frost_shade.png",
      "motion": {
       "file": "assets/enemies/frost_shade_move.webp",
-      "width": 286,
-      "height": 266
+      "width": 344,
+      "height": 322
      }
     },
     {
@@ -879,8 +879,8 @@
      "image": "assets/enemies/chain_wraith.png",
      "motion": {
       "file": "assets/enemies/chain_wraith_move.webp",
-      "width": 350,
-      "height": 334
+      "width": 201,
+      "height": 192
      }
     },
     {
@@ -889,8 +889,8 @@
      "image": "assets/enemies/ganglot.png",
      "motion": {
       "file": "assets/enemies/ganglot_move.webp",
-      "width": 188,
-      "height": 306
+      "width": 224,
+      "height": 368
      }
     },
     {
@@ -1010,8 +1010,8 @@
      "image": "assets/enemies/hrimthurs_raider.png",
      "motion": {
       "file": "assets/enemies/hrimthurs_raider_move.webp",
-      "width": 183,
-      "height": 211
+      "width": 199,
+      "height": 230
      }
     }
    ],
