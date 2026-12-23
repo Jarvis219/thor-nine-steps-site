@@ -258,7 +258,8 @@ const hasGain = c.grantsHammer || taught.length > 0;
   .q-ring { width: 84px; height: 84px; border-radius: 50%; padding: 3px; background: linear-gradient(160deg, #f2c27a, #8a5e2c); box-shadow: 0 0 0 5px #141c2e, 0 0 28px var(--glow); }
   .q-ring > span { width: 100%; height: 100%; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, #2a3858, #0b1220); }
   .q-ring :global(img) { width: 52px; height: 52px; object-fit: contain; display: block; }
-  .quests h3 { font-family: var(--head); font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--pale); overflow-wrap: anywhere; }
+  /* room for three lines, the name in the middle of it: the counts and rewards under it stand level across the row */
+  .quests h3 { font-family: var(--head); font-size: 16px; font-weight: 700; line-height: 1.25; color: var(--pale); overflow-wrap: anywhere; min-height: 3.75em; display: flex; align-items: center; justify-content: center; }
   .q-count { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 15px; color: var(--soft); }
   .pips { display: flex; gap: 6px; }
   .pips i { width: 10px; height: 10px; transform: rotate(45deg); border: 1px solid var(--accent); background: rgba(11,18,32,0.8); }

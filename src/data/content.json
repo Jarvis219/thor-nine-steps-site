@@ -1422,8 +1422,8 @@
    "image": "assets/bosses/jormungandr.png",
    "motion": {
     "file": "assets/bosses/jormungandr_idle.webp",
-    "width": 305,
-    "height": 418
+    "width": 366,
+    "height": 447
    }
   },
   {
@@ -1482,8 +1482,8 @@
    "image": "assets/bosses/serpent.png",
    "motion": {
     "file": "assets/bosses/serpent_idle.webp",
-    "width": 331,
-    "height": 427
+    "width": 397,
+    "height": 459
    }
   }
  ],
