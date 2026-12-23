@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Pic from '../../components/Pic.astro';
 import BossPic from '../../components/BossPic.astro';
+import FoePic from '../../components/FoePic.astro';
 import { asset } from '../../lib/images';
 import { href } from '../../lib/url';
 import { fitTitle } from '../../lib/format';
@@ -172,7 +173,7 @@ const hasGain = c.grantsHammer || taught.length > 0;
             <li class:list={{ hunt }}>
               <div class="foe-stage">
                 <span class="foe-floor" aria-hidden="true"></span>
-                <Image src={asset(f.image)} alt={`${f.name}, a foe in chapter ${c.number}`} format="png" loading="lazy" class="pixel" />
+                <FoePic foe={f} alt={`${f.name}, a foe in chapter ${c.number}`} class="pixel" />
                 <span class="foe-no">No. {pad2(i + 1)}</span>
                 {hunt && (
                   <span class="foe-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>Hunt target</span>
@@ -275,6 +276,7 @@ const hasGain = c.grantsHammer || taught.length > 0;
   .foes li.hunt { --b: #ff9a62; --g: rgba(255,154,98,0.32); box-shadow: 0 0 0 1px rgba(255,154,98,0.4), 0 16px 36px rgba(0,0,0,0.45), 0 0 30px rgba(255,154,98,0.2); }
   .foe-stage { position: relative; height: 220px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 26px; background: radial-gradient(ellipse at 50% 70%, var(--g) 0%, rgba(11,18,32,0) 62%), linear-gradient(180deg, #121a2c 0%, #0b1220 100%); }
   .foe-floor { position: absolute; left: 50%; bottom: 18px; width: 150px; max-width: 80%; height: 18px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(0,0,0,0.75), rgba(0,0,0,0) 70%); }
+  .foe-stage :global(picture) { display: contents; }
   .foe-stage :global(img) { position: relative; height: 168px; width: 90%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6)); }
   .foe-no { position: absolute; left: 14px; top: 12px; font-family: var(--head); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #8e8a82; }
   .foe-tag { position: absolute; right: 12px; top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(6,10,20,0.85); border: 1px solid #ff9a62; font-family: var(--head); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ff9a62; }

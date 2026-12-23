@@ -1,0 +1,22 @@
+---
+/**
+ * A foe on its chapter's page: walking or hovering, the game's own loop (enemies/<id>_move.webp from the game's
+ * export). Visitors who ask for less motion get the still picture, and so does a foe with no loop.
+ */
+import { Image, getImage } from 'astro:assets';
+import { asset } from '../lib/images';
+import type { Foe } from '../lib/game';
+interface Props { foe: Foe; alt: string; class?: string }
+const { foe, alt, class: cls } = Astro.props;
+const loops = import.meta.glob<string>('../assets/enemies/*_move.webp', { eager: true, query: '?url', import: 'default' });
+const loop = foe.motion && loops[`../${foe.motion.file}`];
+const still = loop ? await getImage({ src: asset(foe.image), format: 'png' }) : null;
+---
+{loop && foe.motion && still ? (
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset={still.src} width={still.attributes.width} height={still.attributes.height} />
+    <img src={loop} alt={alt} width={foe.motion.width} height={foe.motion.height} loading="lazy" decoding="async" class={cls} />
+  </picture>
+) : (
+  <Image src={asset(foe.image)} alt={alt} format="png" loading="lazy" class={cls} />
+)}

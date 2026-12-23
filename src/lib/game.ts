@@ -6,7 +6,8 @@ import raw from '../data/content.json';
 
 export type TaskKind = 'gather' | 'rescue' | 'read' | 'hunt' | 'chests';
 export interface SideTask { kind: TaskKind; name: string; count: number; silver: number }
-export interface Foe { id: string; name: string; image: string }
+/** `motion`: the foe walking or hovering, a looping picture drawn at that size. */
+export interface Foe { id: string; name: string; image: string; motion?: { file: string; width: number; height: number } }
 export interface Chapter {
   number: number; slug: string; url: string; title: string; story: string; objective: string; boss: string;
   grantsHammer: boolean; skillLearned: string | null; questGiver: string;
