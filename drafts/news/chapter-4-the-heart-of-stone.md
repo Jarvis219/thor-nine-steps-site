@@ -33,4 +33,4 @@ Thor's young son Magni is on the highlands too, with no task to give, proud of a
 
 A giant with a whetstone and a grudge. Stone takes a lot of breaking, so the hardest blows count: the last blow of a combo, Storm Strike and Charged Crush. When he falls, Thor learns **Thunder Dash**: he shoots forward as a streak of lightning straight through his foes, and nothing can hit him on the way. How it differs from the plain dash is in [Thunder Dash and Storm Jump](/news/thunder-dash-and-storm-jump/).
 
-See the [chapter page](/chapters/the-heart-of-stone/) and [the seven thunder skills](/guide/skills/).
+See the [chapter page](/chapters/the-heart-of-stone/) and [the seven thunder skills](/guide/skills/). To finish the map, use [the chapter 4 side task guide](/news/chapter-4-side-tasks-and-secrets/). For the fight at its end, see [how to beat Hrungnir](/news/how-to-beat-hrungnir/).

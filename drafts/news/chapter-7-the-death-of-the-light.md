@@ -43,4 +43,4 @@ Two more people stand in the forest, with no task to give. One is Odin, who fore
 
 It swallowed the sun. The fight is under an eclipse, and like every arena this one has its own danger: watch the ground as well as the boss. The Devourer teaches no skill, so come with skills ranked up in [Training](/guide/training/).
 
-From here on Thor no longer fights to stop the end of the world, only to save what he can. See the [chapter page](/chapters/the-death-of-the-light/).
+From here on Thor no longer fights to stop the end of the world, only to save what he can. See the [chapter page](/chapters/the-death-of-the-light/). To finish the map, use [the chapter 7 side task guide](/news/chapter-7-side-tasks-and-secrets/). For the fight at its end, see [how to beat the Devourer of Light](/news/how-to-beat-the-devourer-of-light/).

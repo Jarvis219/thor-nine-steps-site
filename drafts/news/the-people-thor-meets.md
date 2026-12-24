@@ -53,4 +53,4 @@ Ivar still keeps a wooden goat from the day Thor saved his village. Týr warns h
 
 ## What the tasks open
 
-What each quest giver asks for is one of the five side tasks of the map, and the way on stays shut until all five are done. The [side tasks guide](/guide/side-tasks/) lists every chapter's tasks.
+What each quest giver asks for is one of the five side tasks of the map, and the way on stays shut until all five are done. The [side tasks guide](/guide/side-tasks/) lists every chapter's tasks. How they came to wave, sit down and run from foes is in [game characters with lives of their own](/news/devlog-people-with-lives-of-their-own/).

@@ -1,6 +1,6 @@
 # Draft news posts (not published)
 
-The 120 posts in `drafts/news/` are written but **not on the site**: the news collection only reads
+The 210 posts in `drafts/news/` are written but **not on the site**: the news collection only reads
 `src/content/news/*.md`, so nothing in this folder is built, listed, put in the RSS feed or the sitemap.
 
 They wait for the App Store release, then go out a few at a time (two or three a week) so the site keeps
@@ -24,15 +24,20 @@ The launch posts only speak of iPhone and iPad; add Google Play when the Android
 Launch first, then a chapter post and a myth or tips post in turn. Posts 31 to 90 (added 2026-12-23) go a figure, a
 playing guide and a lore post in turn; the order keeps apart the pairs that tell neighbouring parts of one story
 (Týr and Fenrir, Heimdall and the horn, Surtr and Muspelheim, Hermóðr and Niflheim, Valhalla and its offering). Posts 91 to 120 (added 2026-12-24) carry on the same way.
+Posts 121 to 210 (added 2026-12-24) mix playing guides, myths, history and devlogs. The numbers are only a suggestion:
+**the side task guides and boss guides of chapters 1 to 3 are best published in the first two weeks after the release**, when
+players search for them, and the others of that kind (24 in all) soon after. They were written from the game of build 200: read them again
+if a map, a boss or a skill changes. The boss guides that lean most on ledges and timing: the-golem, thrym, hrungnir,
+the-devourer-of-light, fenrir, loki, jormungandr, the-midgard-serpent.
 
 The posts link to one another freely. A link to a post that is still in this folder is shown as plain text on the site
 (`src/pages/news/[slug].astro`), and turns into a link by itself in the build after that post is published, so the
 order may be changed without breaking anything.
 
-Each of the 120 has one subject of its own; where two touch, one tells it and the other gives two sentences and a link.
+Each of the 210 has one subject of its own; where two touch, one tells it and the other gives two sentences and a link.
 Keep that when editing: check with `grep -l "<name or episode>" drafts/news/*.md` before adding a story to a post.
 
-Tags: launch posts are Announcement, chapter and myth posts are Myth, tips are Guide. The /news/ filter shows
+Tags: launch posts are Announcement, chapter and myth posts are Myth, tips are Guide, making-of posts are Devlog. The /news/ filter shows
 the Guide and Myth buttons only once a post with that tag is published.
 
 | # | File | Tag | Kind |
@@ -157,6 +162,96 @@ the Guide and Myth buttons only once a post with that tag is published.
 | 118 | lokasenna-loki-insults-the-gods | Myth | Myth |
 | 119 | is-it-a-metroidvania | Guide | Playing |
 | 120 | the-binding-of-loki-and-sigyns-bowl | Myth | Myth |
+| 121 | chapter-1-side-tasks-and-secrets | Guide | Playing |
+| 122 | gungnir-odins-spear | Myth | Lore |
+| 123 | sigurd-and-the-dragon-fafnir | Myth | Hero |
+| 124 | devlog-why-thor-starts-without-mjolnir | Devlog | Making of |
+| 125 | did-vikings-wear-horned-helmets | Myth | History |
+| 126 | how-to-beat-hrim | Guide | Playing |
+| 127 | bragi-god-of-poetry | Myth | Figure |
+| 128 | angrboda-mother-of-monsters | Myth | Lore |
+| 129 | chapter-2-side-tasks-and-secrets | Guide | Playing |
+| 130 | draupnir-the-ring-that-drips-gold | Myth | Lore |
+| 131 | andvaris-ring-and-the-otters-ransom | Myth | Hero |
+| 132 | devlog-balancing-the-bosses | Devlog | Making of |
+| 133 | thor-fishing-on-the-altuna-stone | Myth | History |
+| 134 | how-to-beat-the-golem | Guide | Playing |
+| 135 | ullr-god-of-the-bow-and-ski | Myth | Figure |
+| 136 | chapter-3-side-tasks-and-secrets | Guide | Playing |
+| 137 | sol-and-mani-sun-and-moon | Myth | Lore |
+| 138 | brisingamen-freyjas-necklace | Myth | Lore |
+| 139 | devlog-one-set-of-buttons-two-ways-to-fight | Devlog | Making of |
+| 140 | brynhildr-the-sleeping-valkyrie | Myth | Hero |
+| 141 | how-to-beat-thrym | Guide | Playing |
+| 142 | viking-longships | Myth | History |
+| 143 | forseti-god-of-justice | Myth | Figure |
+| 144 | chapter-4-side-tasks-and-secrets | Guide | Playing |
+| 145 | ask-and-embla-the-first-people | Myth | Lore |
+| 146 | skidbladnir-and-hringhorni-ships-of-the-gods | Myth | Lore |
+| 147 | devlog-making-every-blow-land | Devlog | Making of |
+| 148 | gudrun-and-the-fall-of-the-gjukungs | Myth | Hero |
+| 149 | how-to-beat-hrungnir | Guide | Playing |
+| 150 | yule-the-norse-midwinter | Myth | History |
+| 151 | chapter-5-side-tasks-and-secrets | Guide | Playing |
+| 152 | vali-born-to-avenge-baldr | Myth | Figure |
+| 153 | elves-of-norse-myth | Myth | Lore |
+| 154 | devlog-how-foes-warn-you | Devlog | Making of |
+| 155 | ratatoskr-the-squirrel | Myth | Lore |
+| 156 | how-to-beat-elli | Guide | Playing |
+| 157 | volund-the-smith | Myth | Hero |
+| 158 | the-temple-at-uppsala | Myth | History |
+| 159 | chapter-6-side-tasks-and-secrets | Guide | Playing |
+| 160 | gefjon-who-ploughed-an-island | Myth | Figure |
+| 161 | disir-and-fylgjur | Myth | Lore |
+| 162 | devlog-light-and-dark-in-the-caves | Devlog | Making of |
+| 163 | nidhoggr-the-dragon-under-the-tree | Myth | Lore |
+| 164 | how-to-beat-jormungandr | Guide | Playing |
+| 165 | starkadr-the-hero-thor-cursed | Myth | Hero |
+| 166 | chapter-7-side-tasks-and-secrets | Guide | Playing |
+| 167 | blot-the-norse-sacrifice | Myth | History |
+| 168 | eir-the-healer | Myth | Figure |
+| 169 | devlog-people-with-lives-of-their-own | Devlog | Making of |
+| 170 | landvaettir-the-land-spirits | Myth | Lore |
+| 171 | how-to-beat-the-devourer-of-light | Guide | Playing |
+| 172 | the-roosters-of-ragnarok | Myth | Lore |
+| 173 | hervor-and-the-sword-tyrfing | Myth | Hero |
+| 174 | chapter-8-side-tasks-and-secrets | Guide | Playing |
+| 175 | seidr-norse-magic | Myth | History |
+| 176 | hoenir-the-silent-companion | Myth | Figure |
+| 177 | devlog-the-storm-anchor-problem | Devlog | Making of |
+| 178 | voluspa-the-seeress-speaks | Myth | Lore |
+| 179 | how-to-beat-garmr | Guide | Playing |
+| 180 | saehrimnir-the-boar-eaten-every-night | Myth | Lore |
+| 181 | chapter-9-side-tasks-and-secrets | Guide | Playing |
+| 182 | ragnar-lothbrok-in-the-sagas | Myth | Hero |
+| 183 | snorri-sturluson | Myth | History |
+| 184 | devlog-a-goal-that-folds-away | Devlog | Making of |
+| 185 | nanna-baldrs-wife | Myth | Figure |
+| 186 | how-to-beat-fenrir | Guide | Playing |
+| 187 | havamal-odins-advice | Myth | Lore |
+| 188 | freyjas-cats | Myth | Lore |
+| 189 | chapter-10-side-tasks-and-secrets | Guide | Playing |
+| 190 | bodvar-bjarki-the-bear-warrior | Myth | Hero |
+| 191 | the-gosforth-cross | Myth | History |
+| 192 | devlog-sound-of-thunder | Devlog | Making of |
+| 193 | gullveig-burned-three-times | Myth | Figure |
+| 194 | how-to-beat-surtr | Guide | Playing |
+| 195 | vafthrudnismal-the-deadly-quiz | Myth | Lore |
+| 196 | chapter-11-side-tasks-and-secrets | Guide | Playing |
+| 197 | gullinbursti-and-hildisvini-the-golden-boars | Myth | Lore |
+| 198 | helgi-and-sigrun | Myth | Hero |
+| 199 | devlog-twelve-chapters-from-old-poems | Devlog | Making of |
+| 200 | hnefatafl-the-viking-board-game | Myth | History |
+| 201 | how-to-beat-loki | Guide | Playing |
+| 202 | jord-the-earth-thors-mother | Myth | Figure |
+| 203 | grimnismal-odin-between-two-fires | Myth | Lore |
+| 204 | chapter-12-side-tasks-and-secrets | Guide | Playing |
+| 205 | holmgang-the-viking-duel | Myth | History |
+| 206 | viking-burials-ships-and-mounds | Myth | History |
+| 207 | devlog-falling-and-getting-up-again | Devlog | Making of |
+| 208 | viking-swords-with-names | Myth | History |
+| 209 | how-to-beat-the-midgard-serpent | Guide | Playing |
+| 210 | places-named-after-thor | Myth | History |
 
 The chapter posts tell the myth and what is in the map; they do not give away boss fights or the ending
 beyond what the old poems already say.

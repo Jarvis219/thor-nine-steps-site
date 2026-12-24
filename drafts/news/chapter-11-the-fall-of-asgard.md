@@ -8,10 +8,10 @@ tags: [Myth]
 figure:
   images:
     - src: screens/boss_loki.jpg
-      alt: Thor fights Loki on the bridge
+      alt: Thor fights Loki among frost-hung arches and broken mirrors
     - src: bosses/loki.png
       alt: Loki, Weaver of Illusions
-  caption: Never where the blow lands.
+  caption: The handmaid of chapter 3, without the veil.
   after: 3
 ---
 
@@ -41,6 +41,6 @@ One more god stands on the bridge, with no task to give. It is Týr, who lost a 
 
 ## The boss: Loki, Weaver of Illusions
 
-The handmaid from chapter 3 shows what he has become. Loki is never where the blow lands, so a dash and skills that strike all round, like Thunder Pulse and God of Thunder, are worth keeping ready. Thor has all seven skills by now, God of Thunder newly won from Surtr, and Loki teaches none. The [boss guide](/guide/bosses/) has the basics of every fight.
+The handmaid from chapter 3 shows what he has become. Loki waits less between blows than any boss before him and sets witch-fire on both sides of Thor, so keep a dash in hand and strike in the short rests. Thor has all seven skills by now, God of Thunder newly won from Surtr, and Loki teaches none. The [boss guide](/guide/bosses/) has the basics of every fight.
 
-See the [chapter page](/chapters/the-fall-of-asgard/).
+See the [chapter page](/chapters/the-fall-of-asgard/). Stuck on a chest? [Where everything is in chapter 11](/news/chapter-11-side-tasks-and-secrets/). Stuck on the boss? [How to beat Loki](/news/how-to-beat-loki/).

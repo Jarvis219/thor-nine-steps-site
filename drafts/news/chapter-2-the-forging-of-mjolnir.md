@@ -19,7 +19,7 @@ Thor's hammer was made by dwarves, and in THOR: NINE STEPS he has to earn it.
 
 ## The myth in short
 
-In the Prose Edda, the dwarf brothers Brokkr and Eitri forge Mjölnir (often written Mjolnir) on a wager with Loki, along with a golden boar and the ring Draupnir. The whole wager, and why the handle is short, is in [Brokkr and Eitri, the dwarf smiths](/news/brokkr-and-eitri-the-dwarf-smiths/). What the hammer can do is in [Mjölnir: Thor's hammer](/news/mjolnir-thors-hammer/), and the people who live under the mountain are in [dwarves and dark elves](/news/dwarves-and-dark-elves-of-svartalfheim/).
+In the Prose Edda, the dwarf brothers Brokkr and Eitri forge Mjölnir (often written Mjolnir) on a wager with Loki, along with a golden boar and the ring [Draupnir](/news/draupnir-the-ring-that-drips-gold/). The whole wager, and why the handle is short, is in [Brokkr and Eitri, the dwarf smiths](/news/brokkr-and-eitri-the-dwarf-smiths/). What the hammer can do is in [Mjölnir: Thor's hammer](/news/mjolnir-thors-hammer/), and the people who live under the mountain are in [dwarves and dark elves](/news/dwarves-and-dark-elves-of-svartalfheim/).
 
 ## The chapter
 
@@ -45,4 +45,4 @@ From there the hammer changes how he fights. It can be thrown and called back, a
 
 At the bottom of the mine stands the Forge Golem: iron and stone that will not stop. It is the first boss Thor meets with the hammer in his hand. Brokkr stays on afterwards as the smith who sells rune charms in [Training](/guide/training/).
 
-Chapter 2 is free. See the [chapter page](/chapters/the-forging-of-mjolnir/).
+Chapter 2 is free. See the [chapter page](/chapters/the-forging-of-mjolnir/). Stuck on a chest? [Where everything is in chapter 2](/news/chapter-2-side-tasks-and-secrets/). Stuck on the boss? [How to beat the Forge Golem](/news/how-to-beat-the-golem/).

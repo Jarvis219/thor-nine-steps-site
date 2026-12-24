@@ -37,4 +37,4 @@ The foes are the first of the dead and the wild: Draugr Swordsmen and Shieldbear
 
 At the end of the bay waits Hrim, the first giant down the mountain. When he falls, Thor learns **Thunder Pulse**: a ring of lightning round the hammer, or a thunderclap from bare hands, that strikes every foe close by. [Charged Crush and Thunder Pulse](/news/charged-crush-and-thunder-pulse/) shows how to use it.
 
-Chapter 1 is free, like chapters 2 and 3. See the [chapter page](/chapters/thunder-over-midgard/) for the map and its foes, or the [getting started guide](/guide/getting-started/) for how a chapter works.
+Chapter 1 is free, like chapters 2 and 3. See the [chapter page](/chapters/thunder-over-midgard/) for the map and its foes, or the [getting started guide](/guide/getting-started/) for how a chapter works. To finish the map, use [the chapter 1 side task guide](/news/chapter-1-side-tasks-and-secrets/). For the fight at its end, see [how to beat Hrim](/news/how-to-beat-hrim/).

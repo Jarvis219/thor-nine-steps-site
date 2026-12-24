@@ -29,7 +29,7 @@ Hel wants proof that Baldr is as loved as they say. If all things in the world, 
 
 ## What the dead send back
 
-Before Hermóðr leaves, Baldr walks him out and gives him the ring Draupnir to take to Odin as a keepsake. Odin had laid it on his son's pyre.
+Before Hermóðr leaves, Baldr walks him out and gives him the ring [Draupnir](/news/draupnir-the-ring-that-drips-gold/) to take to Odin as a keepsake. Odin had laid it on his son's pyre.
 
 Baldr's wife Nanna sends a linen robe for Frigg, and a gold finger-ring for Frigg's handmaid Fulla.
 

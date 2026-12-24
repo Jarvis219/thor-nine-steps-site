@@ -57,4 +57,4 @@ The chest behind this door is the one that holds a rune shard.
 
 If you leave a map and come back to it from the story map, what you already finished stays finished.
 
-All the silver in the game is added up in [how to get silver fast](/news/how-to-earn-silver-and-rune-shards/), and the [side tasks guide](/guide/side-tasks/) has the chest count of every chapter.
+All the silver in the game is added up in [how to get silver fast](/news/how-to-earn-silver-and-rune-shards/), and the [side tasks guide](/guide/side-tasks/) has the chest count of every chapter. How the caves behind them got their dark is in [light and dark in the caves](/news/devlog-light-and-dark-in-the-caves/).

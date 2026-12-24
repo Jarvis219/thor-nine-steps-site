@@ -3,7 +3,7 @@ title: 'Playing THOR: NINE STEPS with a Gamepad: Button Map'
 description: 'Does THOR: NINE STEPS support controllers? Yes: the full gamepad button map for iPhone and iPad, and how to hide the on-screen touch buttons.'
 date: 2027-01-01
 image: screens/boss_devourer_of_light.jpg
-imageAlt: Thor swings his hammer at a purple winged beast under an eclipsed sun, with no touch buttons on the screen
+imageAlt: Thor, wrapped in flame and lightning, faces a purple winged beast under an eclipsed sun, with no touch buttons on the screen
 tags: [Guide]
 ---
 

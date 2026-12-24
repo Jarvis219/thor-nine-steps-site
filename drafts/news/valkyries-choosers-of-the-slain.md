@@ -19,7 +19,7 @@ In the Prose Edda, Odin sends them to every battle. They mark the men who are to
 
 ## Thirteen names and a drinking horn
 
-At home they have another job. In the poem Grímnismál, Odin lists thirteen of them. Two are to bring him his horn, and eleven carry ale to the warriors.
+At home they have another job. In the poem [Grímnismál](/news/grimnismal-odin-between-two-fires/), Odin lists thirteen of them. Two are to bring him his horn, and eleven carry ale to the warriors.
 
 The names sound like a battle heard from close by. Hildr means "battle". Göll is something like "din", and Herfjötur is "war-fetter", the sudden paralysis that gets a man killed. Another is Þrúðr, a name shared with [Thor's daughter](/news/thrud-thors-daughter/).
 
@@ -28,14 +28,14 @@ The names sound like a battle heard from close by. Hildr means "battle". Göll i
 Some valkyries have stories of their own.
 
 - **Sigrdrífa** gives victory to the wrong king. Odin pricks her with a sleep-thorn and says she must marry. She vows to take no man who knows fear, and Sigurðr finds her asleep in her armour. In other sources a similar tale is told of Brynhildr.
-- **Three swan maidens** in Völundarkviða take off their feather garments beside a lake and are taken as wives by three brothers. They stay for seven winters, grow restless in the eighth and fly away to war in the ninth.
+- **Three swan maidens** in [Völundarkviða](/news/volund-the-smith/) take off their feather garments beside a lake and are taken as wives by three brothers. They stay for seven winters, grow restless in the eighth and fly away to war in the ninth.
 - **Göndul and Skögul**, in the 10th-century poem Hákonarmál, are sent to fetch a king of Norway. He complains to them that he had earned a victory. They tell him that he did get it.
 
 Another early poem, Hrafnsmál, is a conversation. A valkyrie who understands the speech of birds asks a raven with blood on its beak where it has been. It has been following King Harald Fairhair, because he feeds ravens well.
 
 ## No wings on the helmets
 
-The old poems give valkyries helmets, mail, shields and spears. They do not mention wings or horns on the helmet. That picture owes much to 19th-century art and to the costumes for Wagner's Ring at Bayreuth in 1876.
+The old poems give valkyries helmets, mail, shields and spears. They do not mention wings or [horns on the helmet](/news/did-vikings-wear-horned-helmets/). That picture owes much to 19th-century art and to the costumes for Wagner's Ring at Bayreuth in 1876.
 
 There is an older image. A small silver figure found at Hårby in Denmark, made around the year 800, shows a woman with a long knotted ponytail, a sword and a shield. Many take her for a valkyrie. She has no label, so nobody can be sure.
 

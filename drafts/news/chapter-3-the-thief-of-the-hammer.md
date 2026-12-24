@@ -43,4 +43,4 @@ Two people in the map help with words alone. The trader says where his bales wen
 
 Thrym, King of the Frost Giants, is the end of the free chapters. Thor meets him with the hammer in his hand again: handing the wedding gear to Loki is what returns it, and in this chapter that task has to be done to go on. When Thrym falls, Thor learns **Charged Crush**: a leap and one crushing blow ahead that breaks a guard. When to use it is in [Charged Crush and Thunder Pulse](/news/charged-crush-and-thunder-pulse/).
 
-See the [chapter page](/chapters/the-thief-of-the-hammer/) and the [boss guide](/guide/bosses/).
+See the [chapter page](/chapters/the-thief-of-the-hammer/) and the [boss guide](/guide/bosses/). Playing it now? Here is [every side task and secret](/news/chapter-3-side-tasks-and-secrets/), and [how to beat Thrym](/news/how-to-beat-thrym/).

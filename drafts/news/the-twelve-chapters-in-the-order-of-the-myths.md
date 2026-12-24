@@ -52,4 +52,4 @@ Of the fights at the end, only the one with the serpent is Thor's own in the old
 
 ## Where to go next
 
-The [story page](/story/) tells all twelve in four acts, with a spoiler note. For the two books behind the table, see [the Poetic Edda and the Prose Edda](/news/poetic-edda-and-prose-edda/), and for the end itself, [what is Ragnarök](/news/what-is-ragnarok/).
+The [story page](/story/) tells all twelve in four acts, with a spoiler note. For the two books behind the table, see [the Poetic Edda and the Prose Edda](/news/poetic-edda-and-prose-edda/), and for the end itself, [what is Ragnarök](/news/what-is-ragnarok/). How the poems became maps is in [building twelve chapters from old Norse poems](/news/devlog-twelve-chapters-from-old-poems/).

@@ -8,7 +8,7 @@ imagePosition: 50% 0%
 tags: [Myth]
 ---
 
-They stab her with spears and burn her in Odin's hall. She walks out alive. They burn her again, and then a third time, and the poem says she is living still. Her name is Gullveig, and in the Völuspá her burning stands beside the first war in the world.
+They stab her with spears and burn her in Odin's hall. She walks out alive. They burn her again, and then a third time, and the poem says she is living still. Her name is [Gullveig](/news/gullveig-burned-three-times/), and in the Völuspá her burning stands beside the first war in the world.
 
 The two sides are both gods. On one are the Æsir, Odin's people. On the other are the Vanir, the family of Njörðr, Freyr and Freyja.
 
@@ -34,7 +34,7 @@ It is an unusual ending for a Norse war story. Nobody is wiped out. The two side
 | Freyr, his son | Mímir, the wise |
 | Kvasir, the cleverest of them | |
 
-The Æsir got the better of the bargain. Hœnir turned out to be useless without his adviser, and the Vanir's anger fell on the wrong man: see [Mímir and his well](/news/mimir-and-his-well/).
+The Æsir got the better of the bargain. [Hœnir](/news/hoenir-the-silent-companion/) turned out to be useless without his adviser, and the Vanir's anger fell on the wrong man: see [Mímir and his well](/news/mimir-and-his-well/).
 
 The list changes from book to book. In the Prose Edda, Njörðr is exchanged for Hœnir alone. Kvasir is no hostage there at all, but a man made out of the peace itself, and his strange life belongs to [the mead of poetry](/news/the-mead-of-poetry/).
 

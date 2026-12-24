@@ -18,7 +18,7 @@ The boss has a sliver of health left, and so does Thor. Fights like that are won
 ## Stay on your feet
 
 4. **Dash through the blow.** A dash passes through a blow. Going through keeps Thor next to the boss, where his own blows land.
-5. **Watch the ground.** Every arena has a danger of its own: falling ice, lava, lightning, venom. Look down as often as you look at the boss.
+5. **Watch the ground.** Every arena has a danger of its own: falling ice, lava, lightning, venom. Look down as often as you look at the boss. That goes for ledges too. Climb out of reach of a boss's blows and it will find another way to reach you, so keep stepping out of the marks.
 6. **A fall is not the end.** If Thor falls to a boss he gets up at the arena's door, and the fight begins again. A red glow at the edges of the screen means his health is low.
 
 ## Come prepared
@@ -50,4 +50,4 @@ In the old stories Thor is the gods' answer to giants, and the giants are not we
 
 The game keeps that weight. A boss is meant to cost you something.
 
-The [boss guide](/guide/bosses/) lists all twelve and where each waits. The stories behind them are in [the myths behind every boss](/news/every-boss-in-thor-nine-steps/).
+The [boss guide](/guide/bosses/) lists all twelve and where each waits. The stories behind them are in [the myths behind every boss](/news/every-boss-in-thor-nine-steps/). For how the fights were tuned, see [balancing the bosses](/news/devlog-balancing-the-bosses/), and for the signs that come before a blow, [how foes warn you](/news/devlog-how-foes-warn-you/).

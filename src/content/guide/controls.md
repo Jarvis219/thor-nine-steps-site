@@ -4,7 +4,7 @@ description: 'Every on-screen control of THOR: NINE STEPS and what it does: stic
 order: 2
 date: 2026-12-14
 updated: 2026-12-24
-image: screens/boss_thrym.jpg
+image: screens/touch_controls.jpg
 imageAlt: The on-screen stick and skill buttons during the Thrym fight
 imagePosition: 100% 100%
 data: controls

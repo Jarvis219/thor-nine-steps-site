@@ -17,7 +17,7 @@ Snorri introduces Víðarr in a few words. He is the silent god. He has a thick 
 
 His father is Odin and his mother is the giantess Gríðr. She is the one who lends Thor a belt, iron gloves and a staff on [his way to Geirröðr](/news/thor-and-geirrod/). Sturdy equipment seems to run in the family.
 
-Nobody explains the silence. Some scholars compare it with vows of vengeance. His half-brother Váli, born to avenge Baldr, goes unwashed and uncombed until it is done. If the silence is a vow of that kind, Víðarr has been keeping it for a very long time. No source says that it is.
+Nobody explains the silence. Some scholars compare it with vows of vengeance. His half-brother [Váli](/news/vali-born-to-avenge-baldr/), born to avenge Baldr, goes unwashed and uncombed until it is done. If the silence is a vow of that kind, Víðarr has been keeping it for a very long time. No source says that it is.
 
 ## Tall grass and a promise
 

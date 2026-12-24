@@ -55,4 +55,4 @@ His name stayed on the land, in places such as Torslunda, "Thor's grove", in Swe
 
 ## No temple in the game
 
-THOR: NINE STEPS has no temple to Thor and nobody who prays to him. The people of Raven Bay, in [chapter 1](/chapters/thunder-over-midgard/), get him in person. They call him Thunderer, and they ask for the things a village by the sea would ask for: timber for the pier, and the neighbours who have not come home.
+THOR: NINE STEPS has no temple to Thor and nobody who prays to him. The people of Raven Bay, in [chapter 1](/chapters/thunder-over-midgard/), get him in person. They call him Thunderer, and they ask for the things a village by the sea would ask for: timber for the pier, and the neighbours who have not come home. More of the farms, woods and headlands that carry his name are in [places named after Thor](/news/places-named-after-thor/).

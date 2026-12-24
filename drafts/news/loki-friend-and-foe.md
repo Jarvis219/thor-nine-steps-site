@@ -26,10 +26,10 @@ Then he goes too far. He brings about Baldr's death by putting mistletoe in blin
 
 In [chapter 3](/chapters/the-thief-of-the-hammer/), Loki is the quest giver, in the role of the handmaid, helping Thor get ready for Thrym's wedding feast. He is the funny companion of the old stories.
 
-By [chapter 11](/chapters/the-fall-of-asgard/), Bifröst is burning and Loki is the boss: **Loki, Weaver of Illusions**. He is never where the blow lands, and the mirrors of Loki are among the things Thor must find on the bridge.
+By [chapter 11](/chapters/the-fall-of-asgard/), Bifröst is burning and Loki is the boss: **Loki, Weaver of Illusions**. He fights with a knife and with fire from the floor, and the mirrors of Loki are among the things Thor must find, and break, in the burning city.
 
 In between, his children are everywhere: the World Serpent in chapters 6 and 12, Hel's realm in chapter 8, and Fenrir in chapter 9.
 
 ## Fighting Loki
 
-A fight with someone who is never where you aim rewards moves that do not need aim: Thunder Pulse strikes every foe close by, and God of Thunder strikes everything around Thor. A dash passes through blows. See [the seven thunder skills](/guide/skills/) for both.
+There is only one Loki in the arena. The double that shows itself belongs to one of his attacks, so strike the one you see. Keep your distance and he answers with pillars of fire, one casting after another; stay close and he has to use his knife as well, which Thor can jump. For so late a boss he is easy to stagger. The whole fight is in [how to beat Loki](/news/how-to-beat-loki/), and what Thor brings to it in [the seven thunder skills](/guide/skills/).

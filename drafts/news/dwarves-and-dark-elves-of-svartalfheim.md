@@ -19,7 +19,7 @@ One surprise: the Eddas say little about their height. What marks a dwarf is cra
 
 ## Dark elves, black elves, dwarves
 
-Now the muddle. Snorri speaks of light elves, fairer than the sun, who live in Alfheim. He also speaks of dark elves, the dökkálfar, who live down in the earth and are blacker than pitch.
+Now the muddle. Snorri speaks of [light elves](/news/elves-of-norse-myth/), fairer than the sun, who live in Alfheim. He also speaks of dark elves, the dökkálfar, who live down in the earth and are blacker than pitch.
 
 Then he uses a third word. When the gods need the fetter for Fenrir, they send to "certain dwarves" in Svartálfaheimr, the home of the black elves. When Loki needs gold, he goes to the same place and catches a dwarf.
 

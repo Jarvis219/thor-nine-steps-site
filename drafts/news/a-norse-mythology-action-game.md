@@ -3,7 +3,7 @@ title: 'A Norse Mythology Action Game for Your Phone'
 description: 'What kind of game THOR: NINE STEPS is: a 2D side-scrolling action game built on the Norse myths of Thor, from Mjölnir to Ragnarök, for iPhone and iPad.'
 date: 2027-01-01
 image: screens/ch05_citadel.jpg
-imageAlt: Thor fights an armoured guard in a stone hall, with the stick and the round skill buttons on the screen
+imageAlt: Thor, wrapped in flame, faces an armoured guard in a stone hall
 tags: [Announcement]
 ---
 

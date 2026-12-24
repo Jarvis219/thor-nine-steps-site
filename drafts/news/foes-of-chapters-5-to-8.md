@@ -40,7 +40,7 @@ The household is glad. A drowned man at his own wake was taken to mean that Rán
 
 ## Chapter 7: elves of two kinds
 
-Snorri divides the elves in two: light elves, bright to look at, and dark elves, the *dökkálfar*, who live under the ground.
+Snorri divides the elves in two: [light elves](/news/elves-of-norse-myth/), bright to look at, and dark elves, the *dökkálfar*, who live under the ground.
 
 Chapter 7 has both: the rescue task is light elves bound by roots, and the foes include Cursed Elf Guards and Dökkálfr Archers. The poems say little more about either kind. What there is has been gathered in [dwarves and dark elves](/news/dwarves-and-dark-elves-of-svartalfheim/).
 

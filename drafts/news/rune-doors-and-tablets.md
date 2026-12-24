@@ -15,7 +15,7 @@ The door will not open. It carries a few small pictures, and only one of them is
 - A rune door carries a small picture of each of the map's tablets, lit as they are read. The door is its own checklist.
 - Reading is one of the five side tasks, so the quest log counts the tablets too.
 
-The guide names no other way to open a rune door. The wall that breaks to a blow is a different thing, a cracked wall, split by glowing cracks. Those are covered in [cracked walls and hidden chests](/news/cracked-walls-and-hidden-chests/).
+No blow opens a rune door. A wall that does break when struck is another thing: it is split by glowing cracks, and those are covered in [cracked walls and hidden chests](/news/cracked-walls-and-hidden-chests/).
 
 ## A tablet is not always a tablet
 
@@ -27,18 +27,20 @@ This is what sends players past them. Only chapter 1 asks for stones. After that
 | 2 | Rune crystals | 2 |
 | 3 | Braziers of blessing | 3 |
 | 4 | Border braziers | 3 |
-| 5 | Wheels of illusion | 3 |
-| 6 | Storm lamps on the cliff | 3 |
+| 5 | Flames of illusion | 3 |
+| 6 | Storm lamps | 3 |
 | 7 | Mirrors | 3 |
 | 8 | Soul fires | 3 |
 | 9 | Watch fires | 3 |
 | 10 | Side furnaces | 3 |
 | 11 | Mirrors of Loki | 3 |
-| 12 | Storm torches on the summit | 3 |
+| 12 | Storm torches | 3 |
 
 That is 35 in the whole game. If the count in the quest log will not move, look for the fire, the lamp or the mirror you walked past.
 
-Sometimes the map tells you where. In chapter 3 one of Thrym's servants stands by a brazier and says where the three are: on the pass, in the cellar, and beside him.
+When the last one is read, a line on the screen names the room that has opened: "The treasury above Elli's hall has appeared!" in chapter 5, "The store in the bone pit has opened!" in chapter 6.
+
+Sometimes the map tells you where to look. In chapter 3 one of Thrym's servants stands by a brazier and says where the three are: on the pass, in the cellar, and beside him.
 
 ## What waits behind the door
 

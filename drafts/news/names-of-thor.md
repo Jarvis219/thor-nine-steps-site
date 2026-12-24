@@ -50,4 +50,4 @@ And one word keeps turning up near him: *móðr*, wrath. The Völuspá says he s
 
 The game uses the plain name, and takes its title from that one verse of the Völuspá: [the last nine steps](/chapters/the-last-nine-steps/). The wrath is there as well. Rage is a skill, learned from the serpent itself in chapter 6, and it is covered in [Rage and God of Thunder](/news/rage-and-god-of-thunder/).
 
-For Thor himself, start with [who is Thor](/news/who-is-thor-norse-god-of-thunder/). For how to say Hlórriði aloud, see [how to pronounce Norse names](/news/how-to-pronounce-norse-names/), and for his name in the week, [why Thursday is Thor's day](/news/why-thursday-is-thors-day/).
+For Thor himself, start with [who is Thor](/news/who-is-thor-norse-god-of-thunder/). For how to say Hlórriði aloud, see [how to pronounce Norse names](/news/how-to-pronounce-norse-names/), and for his name in the week, [why Thursday is Thor's day](/news/why-thursday-is-thors-day/). He was not everyone's friend, though: one hero got [nothing but curses from him](/news/starkadr-the-hero-thor-cursed/).

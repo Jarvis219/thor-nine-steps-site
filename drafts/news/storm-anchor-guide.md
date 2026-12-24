@@ -43,4 +43,4 @@ In Snorri's Prose Edda the dwarf Brokkr hands Thor the hammer with a promise: it
 
 So in the myth the hammer always comes to Thor. Storm Anchor is the game's own idea, and it turns the promise round: the bond between the two holds, and this time it is Thor who travels. The Eddas tell no story of him doing so.
 
-What else the hammer does, in the myths and in the game, is in [Mjölnir: Thor's hammer](/news/mjolnir-thors-hammer/).
+What else the hammer does, in the myths and in the game, is in [Mjölnir: Thor's hammer](/news/mjolnir-thors-hammer/). Why the skill was hard to get right is told in [the Storm Anchor problem](/news/devlog-the-storm-anchor-problem/).

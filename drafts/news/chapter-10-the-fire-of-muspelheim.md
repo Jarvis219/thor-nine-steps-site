@@ -35,4 +35,4 @@ A villager called Ivar stands on the ash shore as well. He gives no task. He has
 
 A mountain of fire with a burning sword. Thor reaches the gate with six of the seven skills. When Surtr falls, Thor learns **God of Thunder**, the last of the seven skills: while Rage burns, a second tap calls lightning down on everything around him. It needs Rage, won from the serpent in chapter 6, and the two share one button. How to use the pair is in [Rage and God of Thunder](/news/rage-and-god-of-thunder/).
 
-See the [chapter page](/chapters/the-fire-of-muspelheim/) and [the seven thunder skills](/guide/skills/).
+See the [chapter page](/chapters/the-fire-of-muspelheim/) and [the seven thunder skills](/guide/skills/). To finish the map, use [the chapter 10 side task guide](/news/chapter-10-side-tasks-and-secrets/). For the fight at its end, see [how to beat Surtr](/news/how-to-beat-surtr/).

@@ -27,7 +27,7 @@ Nobody is sure what that means. It may be the mark of a god who is too good for 
 
 This part is seldom told, and Thor is in the middle of it.
 
-The gods lay Baldr on his ship, Hringhorni, to burn him at sea. The ship will not move. They send for a giantess, Hyrrokkin, who comes riding a wolf with vipers for reins and shoves it out with one push. Thor reaches for his hammer to kill her, and the others have to talk him down.
+The gods lay Baldr on his ship, [Hringhorni](/news/skidbladnir-and-hringhorni-ships-of-the-gods/), to burn him at sea. The ship will not move. They send for a giantess, Hyrrokkin, who comes riding a wolf with vipers for reins and shoves it out with one push. Thor reaches for his hammer to kill her, and the others have to talk him down.
 
 Baldr's wife Nanna sees the body carried out, and her heart breaks. She is laid on the pyre beside him.
 

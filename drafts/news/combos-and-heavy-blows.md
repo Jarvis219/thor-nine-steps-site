@@ -66,4 +66,4 @@ Our own picks, for the Fjord Wolves and draugr of chapter 1:
 2. **Rising blow, jump, three in the air.** It takes the fight up into the air.
 3. **Dash through a blow, then the full combo.** Thor comes out on the far side of the foe.
 
-Then put silver into Might. Each level adds 8 percent to every number on this page, and [what to train first](/news/what-to-train-first/) explains where it stands in the queue.
+Then put silver into Might. Each level adds 8 percent to every number on this page, and [what to train first](/news/what-to-train-first/) explains where it stands in the queue. What it took to make those blows connect is in [making every blow land](/news/devlog-making-every-blow-land/).

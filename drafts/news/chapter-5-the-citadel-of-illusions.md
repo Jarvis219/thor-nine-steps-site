@@ -29,7 +29,7 @@ In THOR: NINE STEPS, nothing in the citadel of Útgarðr is what it seems. Thor 
 
 - gather three knotted provision bags,
 - free three servants held by illusion,
-- find the three wheels of illusion,
+- find the three flames of illusion,
 - defeat the Mirror Guard twice,
 - open all five chests.
 
@@ -43,4 +43,4 @@ The king himself stands in the citadel. He gives no task, only an offer: "An eat
 
 No one has ever thrown her. Thor comes to her hall with three skills won from bosses: Thunder Pulse, Charged Crush and Thunder Dash. The dash is new from Hrungnir, and this is the first map Thor crosses with it. Elli teaches no skill when she falls: what this chapter gives Thor is the lesson that his strength has limits. [Training](/guide/training/) is worth a visit before her hall.
 
-See the [chapter page](/chapters/the-citadel-of-illusions/).
+See the [chapter page](/chapters/the-citadel-of-illusions/). Stuck on a chest? [Where everything is in chapter 5](/news/chapter-5-side-tasks-and-secrets/). Stuck on the boss? [How to beat Elli](/news/how-to-beat-elli/).

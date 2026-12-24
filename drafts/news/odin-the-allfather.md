@@ -16,7 +16,7 @@ The poem Hávamál tells the hanging in Odin's own voice. He is "given to Odin, 
 
 The eye goes to a well. Under a root of the world tree lies Mímir's well, and wisdom is in the water. The price of one drink is an eye. Odin pays it.
 
-Two ravens, Huginn and Muninn, Thought and Memory, fly over the world each day and tell him what they see. In the poem Grímnismál he admits he is afraid, every day, that they will not come back.
+Two ravens, Huginn and Muninn, Thought and Memory, fly over the world each day and tell him what they see. In the poem [Grímnismál](/news/grimnismal-odin-between-two-fires/) he admits he is afraid, every day, that they will not come back.
 
 ## Why Thor and his father quarrel at a ferry
 

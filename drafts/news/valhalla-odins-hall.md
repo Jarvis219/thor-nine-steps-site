@@ -15,7 +15,7 @@ The poems Grímnismál and Vafþrúðnismál give the picture, and Snorri's Pros
 
 The warriors are called the einherjar. Every morning they arm, go out to the yard and fight each other. Every evening the fallen get up, and they ride home to sit at the same table.
 
-The food never runs out. The cook boils the boar Sæhrímnir each day, and each evening the boar is whole again. A goat stands on the roof eating the leaves of a tree, and mead runs from her udders into a vat. Valkyries carry the horns round.
+The food never runs out. The cook boils the boar [Sæhrímnir](/news/saehrimnir-the-boar-eaten-every-night/) each day, and each evening the boar is whole again. A goat stands on the roof eating the leaves of a tree, and mead runs from her udders into a vat. Valkyries carry the horns round.
 
 Odin eats nothing. He gives his share to his two wolves and lives on wine.
 

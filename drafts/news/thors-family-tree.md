@@ -8,7 +8,7 @@ imagePosition: 60% 35%
 tags: [Myth]
 ---
 
-The great killer of giants has a giant for a great-grandfather: in Snorri's telling his mother is Jörð, the Earth, her mother is Night, and Night's father is a giant. Thor's father is Odin, his wife is Sif, and his children are Magni, Móði and Þrúðr. Round that small family stands a stranger one, and four of the game's twelve boss fights are with members of it.
+The great killer of giants has a giant for a great-grandfather: in Snorri's telling his mother is [Jörð](/news/jord-the-earth-thors-mother/), the Earth, her mother is Night, and Night's father is a giant. Thor's father is Odin, his wife is Sif, and his children are Magni, Móði and Þrúðr. Round that small family stands a stranger one, and four of the game's twelve boss fights are with members of it.
 
 ## The tree in words
 
@@ -18,7 +18,7 @@ The great killer of giants has a giant for a great-grandfather: in Snorri's tell
 
 **Below Thor.** Þrúðr is his daughter by Sif. Magni is his son by a giantess, Járnsaxa. The sources name no mother for Móði.
 
-**Off to one side.** Loki, who in the poem Lokasenna reminds Odin that the two of them once mixed their blood and swore brotherhood. With the giantess Angrboða he has three children: the wolf Fenrir, the serpent Jörmungandr and Hel.
+**Off to one side.** Loki, who in the poem Lokasenna reminds Odin that the two of them once mixed their blood and swore brotherhood. With the giantess [Angrboða](/news/angrboda-mother-of-monsters/) he has three children: the wolf Fenrir, the serpent Jörmungandr and Hel.
 
 ## The family and the game
 

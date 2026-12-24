@@ -8,7 +8,7 @@ imagePosition: 50% 0%
 tags: [Myth]
 ---
 
-Freyja goes to war in a cart pulled by cats. When the fighting is over she takes half of the dead, and Odin, for all his ravens and his spear, has to be content with the rest.
+Freyja goes to war in a cart pulled by [cats](/news/freyjas-cats/). When the fighting is over she takes half of the dead, and Odin, for all his ravens and his spear, has to be content with the rest.
 
 She is also the goddess to call on in matters of love. The Prose Edda sets the two duties side by side, in the same short passage, and sees nothing odd in it.
 
@@ -32,7 +32,7 @@ She does more than weep. She goes out among strange peoples to look for him, and
 
 Two of her belongings are famous. One is a cloak or skin of feathers that lets the wearer fly as a falcon. In the stories we have, the person seen flying in it is Loki, who borrows it.
 
-The other is the necklace Brísingamen. How she got it may be told in Sörla þáttr, a short tale in a late 14th-century manuscript. Four dwarves are making a golden necklace there, and their price is a night with each of them. The tale never calls it Brísingamen, though most readers do. Christians wrote it down long after the conversion, so it is weak evidence for what her worshippers believed.
+The other is the necklace [Brísingamen](/news/brisingamen-freyjas-necklace/). How she got it may be told in Sörla þáttr, a short tale in a late 14th-century manuscript. Four dwarves are making a golden necklace there, and their price is a night with each of them. The tale never calls it Brísingamen, though most readers do. Christians wrote it down long after the conversion, so it is weak evidence for what her worshippers believed.
 
 Ynglinga saga gives her something greater than either. There she is a priestess, and the magic called seiðr comes to Odin's people through her. How she came to live among them is part of [the war of the Æsir and the Vanir](/news/the-war-of-the-aesir-and-the-vanir/).
 

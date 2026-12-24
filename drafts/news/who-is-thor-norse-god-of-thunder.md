@@ -12,7 +12,7 @@ Before he was a film hero, Thor was one of the most loved gods of the Viking age
 
 ## Thor in the myths
 
-Thor (Þórr in Old Norse) is the god of thunder, son of Odin and of Jörð, the Earth. His wife is Sif, with her golden hair, and his sons are Magni and Móði. He rides in a chariot pulled by two goats and wears a belt of strength and iron gloves to hold his hammer, Mjölnir. The whole household is laid out in [Thor's family tree](/news/thors-family-tree/).
+Thor (Þórr in Old Norse) is the god of thunder, son of Odin and of [Jörð](/news/jord-the-earth-thors-mother/), the Earth. His wife is Sif, with her golden hair, and his sons are Magni and Móði. He rides in a chariot pulled by two goats and wears a belt of strength and iron gloves to hold his hammer, Mjölnir. The whole household is laid out in [Thor's family tree](/news/thors-family-tree/).
 
 Most of all he is a guardian. Midgard, the world of people, and Asgard, the home of the gods, are both kept safe by Thor, and the giants are his enemies in almost every story. People wore little hammer pendants for his protection, and his name is still in our week: [Thursday is Thor's day](/news/why-thursday-is-thors-day/).
 

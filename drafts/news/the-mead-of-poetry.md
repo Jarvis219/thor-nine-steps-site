@@ -9,7 +9,7 @@ tags: [Myth]
 
 Every good poem, according to the Norse, began as spit. The bad ones came out of the other end of an eagle.
 
-The tale of the mead of poetry is in Skáldskaparmál, the part of the Prose Edda that Snorri Sturluson wrote for young poets. It explains where their craft came from. It takes about a dozen deaths to get there.
+The tale of the mead of poetry is in Skáldskaparmál, the part of the Prose Edda that [Snorri Sturluson](/news/snorri-sturluson/) wrote for young poets. It explains where their craft came from. It takes about a dozen deaths to get there.
 
 ## The wisest man alive
 

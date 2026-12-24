@@ -14,7 +14,7 @@ Her name is Iðunn, and she is the wife of Bragi, the god of poetry. The Prose E
 
 ## An ox that will not cook
 
-It starts with a meal. Odin, Loki and Hœnir are crossing empty country and kill an ox, but however long the fire burns, the meat stays raw.
+It starts with a meal. Odin, Loki and [Hœnir](/news/hoenir-the-silent-companion/) are crossing empty country and kill an ox, but however long the fire burns, the meat stays raw.
 
 A voice in the oak above them says that this is his doing. It is an eagle, a very large one, and he will let the meat cook if he may eat his fill. They agree. He takes both hams and both shoulders.
 

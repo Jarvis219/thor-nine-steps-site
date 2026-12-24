@@ -3,7 +3,7 @@ title: 'How to Finish Every Side Task: The Five Kinds Explained'
 description: 'The way on is shut and tasks are left. How to finish each of the five kinds of side task in THOR: NINE STEPS: gather, rescue, read, hunt and chests.'
 date: 2027-01-01
 image: screens/ch02_forge.jpg
-imageAlt: Thor fights a golem of rock in the mines while the goal banner reads Brokkr's toolbox, 0 of 1, take to Brokkr
+imageAlt: Thor, wrapped in flame, faces a golem in the mines, with a red 5 on the scroll button
 tags: [Guide]
 ---
 
@@ -21,7 +21,7 @@ You reach the end of the map and the door will not open. Thor is told how many t
 
 ## Gather and rescue: for the people of the map
 
-**Gather.** The quest giver hands out the task where the map begins. They also wait by the way out, so the things can be handed over at either end. In the picture above the goal banner spells it out: Brokkr's toolbox, 0 of 1, take to Brokkr.
+**Gather.** The quest giver hands out the task where the map begins. They also wait by the way out, so the things can be handed over at either end.
 
 It is also the task that pays rune shards as well as silver. In chapters 2 and 3 it is also what puts the hammer in Thor's hand.
 
@@ -46,4 +46,4 @@ Some chests stand in far corners, one waits behind the rune door that reading op
 - Tap a task there for a card that explains it with a picture.
 - When the last task is done the game says so: the way on is open.
 
-What the tasks pay, chapter by chapter, is in [how to get silver fast](/news/how-to-earn-silver-and-rune-shards/). The [side tasks guide](/guide/side-tasks/) lists every task of every chapter by name.
+What the tasks pay, chapter by chapter, is in [how to get silver fast](/news/how-to-earn-silver-and-rune-shards/). The [side tasks guide](/guide/side-tasks/) lists every task of every chapter by name. The goal line on the screen has [a story of its own](/news/devlog-a-goal-that-folds-away/).

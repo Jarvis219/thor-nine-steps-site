@@ -11,7 +11,7 @@ Her plate is called Hunger. Her knife is called Famine, her bed is Sick-bed, and
 
 ## How Loki's daughter got a kingdom
 
-Loki has three children by the giantess Angrboða: a wolf, a serpent and a girl. The gods learn from prophecy that great harm will come from all three, and Odin sends for them.
+Loki has three children by the giantess [Angrboða](/news/angrboda-mother-of-monsters/): a wolf, a serpent and a girl. The gods learn from prophecy that great harm will come from all three, and Odin sends for them.
 
 The serpent he throws into the sea. The wolf the gods keep. The girl he casts down into Niflheim and gives her authority over nine worlds, with one duty: to give board and lodging to everyone sent to her.
 

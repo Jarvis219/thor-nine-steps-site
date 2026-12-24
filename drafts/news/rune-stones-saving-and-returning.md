@@ -48,4 +48,4 @@ Each new chapter begins with full health and a full thunder meter, so there is n
 
 Real rune stones still stand across Scandinavia, most of them raised in the Viking Age. Many say the same plain thing: who raised the stone, and for whom, sometimes someone who died far from home.
 
-They are stones for the fallen. In the game the stone is where the fallen gets up again. The real ones are the subject of [runes and rune stones](/news/runes-and-rune-stones/), and the [getting started guide](/guide/getting-started/) sets the game's stones beside the other basics.
+They are stones for the fallen. In the game the stone is where the fallen gets up again. The real ones are the subject of [runes and rune stones](/news/runes-and-rune-stones/), and the [getting started guide](/guide/getting-started/) sets the game's stones beside the other basics. Why a fall costs what it costs is in [what death costs](/news/devlog-falling-and-getting-up-again/).

@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 
 // Finished share pictures and screenshots the site does not show are left out, so they are not published.
 const mods = import.meta.glob<{ default: ImageMetadata }>(
-  ['../assets/**/*.{png,jpg}', '!../assets/og*.jpg', '!../assets/screens/{skills,credits,quest_log}.jpg'],
+  ['../assets/**/*.{png,jpg}', '!../assets/og*.jpg', '!../assets/screens/credits.jpg'],
   { eager: true },
 );
 

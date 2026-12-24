@@ -18,7 +18,7 @@ The shapes are almost all straight strokes, which suits a knife on wood or a chi
 
 ## How Odin won them
 
-In the poem Hávamál, Odin tells how he won them: by hanging on a tree for nine nights, until he could reach down and take them up. What else he paid for wisdom is in [Odin the Allfather](/news/odin-the-allfather/).
+In the poem [Hávamál](/news/havamal-odins-advice/), Odin tells how he won them: by hanging on a tree for nine nights, until he could reach down and take them up. What else he paid for wisdom is in [Odin the Allfather](/news/odin-the-allfather/).
 
 The tree is usually taken to be the world ash; see [Yggdrasil, the world tree](/news/yggdrasil-the-world-tree/). In the poems, runes can do more than spell. One poem teaches victory runes to cut on a sword hilt, and ale runes against a poisoned cup.
 

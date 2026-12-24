@@ -37,7 +37,7 @@ The poem names Naglfar in one verse and has Loki steer a ship in the next. Most 
 
 The passengers are a puzzle as well. Muspell's people belong to the fire in the south, and here they come over the sea from the east. Some editors have changed the line so that Loki brings the people of Hel from the north. The manuscripts do not say that.
 
-Earlier in the Prose Edda there is one more fact. Freyr's ship Skíðblaðnir is the best of all ships, but Naglfar is the biggest, and it belongs to Muspell.
+Earlier in the Prose Edda there is one more fact. Freyr's ship [Skíðblaðnir](/news/skidbladnir-and-hringhorni-ships-of-the-gods/) is the best of all ships, but Naglfar is the biggest, and it belongs to Muspell.
 
 ## Nails or corpses
 

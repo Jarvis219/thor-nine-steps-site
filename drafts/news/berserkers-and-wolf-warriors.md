@@ -48,4 +48,4 @@ Thor has his own story, and he tells it badly. In the poem Hárbarðsljóð he b
 
 There are no berserkers in THOR: NINE STEPS, and no wolf-skin warriors either. The wolves are no men in skins: Fjord Wolves in [chapter 1](/chapters/thunder-over-midgard/), where they are the hunted foe, and Winter Wolves in chapter 9.
 
-What the game does have is a fury with a limit. Thor learns Rage in chapter 6. It fills as he fights, burns for a few seconds and goes out. Unlike the men in Egils saga, he is no weaker when it ends. [Rage and God of Thunder](/news/rage-and-god-of-thunder/) explains how to spend it.
+What the game does have is a fury with a limit. Thor learns Rage in chapter 6. It fills as he fights, burns for a few seconds and goes out. Unlike the men in Egils saga, he is no weaker when it ends. [Rage and God of Thunder](/news/rage-and-god-of-thunder/) explains how to spend it. For a warrior who fought as a bear while his body sat still in the hall, read [Bodvar Bjarki](/news/bodvar-bjarki-the-bear-warrior/).

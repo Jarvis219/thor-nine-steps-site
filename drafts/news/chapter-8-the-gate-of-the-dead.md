@@ -33,4 +33,4 @@ Hel herself stands in this map. She gives no task, but she answers when Thor spe
 
 When the hound at Hel's gate falls, Thor learns **Storm Anchor**, the skill that takes him to his thrown hammer. Thrown hammer plus anchor makes a fast way across a room. The [Storm Anchor guide](/news/storm-anchor-guide/) has both forms and how to use them.
 
-See the [chapter page](/chapters/the-gate-of-the-dead/) and [the seven thunder skills](/guide/skills/).
+See the [chapter page](/chapters/the-gate-of-the-dead/) and [the seven thunder skills](/guide/skills/). Stuck on a chest? [Where everything is in chapter 8](/news/chapter-8-side-tasks-and-secrets/). Stuck on the boss? [How to beat Garmr](/news/how-to-beat-garmr/).

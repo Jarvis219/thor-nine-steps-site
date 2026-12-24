@@ -2,8 +2,8 @@
 title: 'Touch Controls Tips: Playing Thor on a Phone or Tablet'
 description: 'Playing THOR: NINE STEPS on a touch screen: what the stick and each button do, the settings that change them, and the habits that make touch play easier.'
 date: 2027-01-01
-image: screens/ch05_citadel.jpg
-imageAlt: Thor wrapped in flame beside an armoured guard, with the round stick at the bottom left of the screen and a cluster of buttons at the bottom right
+image: screens/touch_controls.jpg
+imageAlt: Thor calls lightning on Thrym, with the round stick at the bottom left of the screen and a cluster of buttons at the bottom right
 tags: [Guide]
 ---
 

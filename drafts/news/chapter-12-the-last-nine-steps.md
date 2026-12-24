@@ -21,7 +21,7 @@ In THOR: NINE STEPS, the serpent comes ashore. Thor will kill it, and then walk 
 
 - gather three family keepsakes,
 - free the last three survivors,
-- find the three storm torches on the summit,
+- find the three storm torches,
 - defeat the Venom Draugr twice,
 - open all five chests.
 
@@ -37,4 +37,4 @@ The serpent from chapter 6, out of the sea at last. By now Thor has all seven sk
 
 After the last chapter the end credits roll over pictures of the world after Ragnarök. We will not say more here.
 
-See the [chapter page](/chapters/the-last-nine-steps/) or read the [story](/story/).
+See the [chapter page](/chapters/the-last-nine-steps/) or read the [story](/story/). Playing it now? Here is [every side task and secret](/news/chapter-12-side-tasks-and-secrets/), and [how to beat the last boss](/news/how-to-beat-the-midgard-serpent/).

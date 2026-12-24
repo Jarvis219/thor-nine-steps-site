@@ -29,7 +29,7 @@ Nobody explains it. One guess is that the mothers are the nine waves, daughters 
 
 ## Heimdall against Loki, twice
 
-The watchman and the trickster are enemies long before the end. An old poem quoted by Snorri says they once fought in the shape of seals, on a skerry, over the necklace Brísingamen. Heimdall won it back.
+The watchman and the trickster are enemies long before the end. An old poem quoted by Snorri says they once fought in the shape of seals, on a skerry, over the necklace [Brísingamen](/news/brisingamen-freyjas-necklace/). Heimdall won it back.
 
 At Ragnarök they meet again. Heimdall blows the horn, the gods ride out, and he and Loki kill each other. In Snorri's telling it is the last duel of the battle.
 

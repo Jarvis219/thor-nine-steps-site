@@ -27,7 +27,7 @@ The poems do hint at Loki. In Lokasenna he boasts to Frigg that he is the reason
 
 ## The brother born to kill him
 
-The gods need blood for blood, and what they do is hard to like. Odin fathers a new son, Váli, for this purpose alone.
+The gods need blood for blood, and what they do is hard to like. Odin fathers a new son, [Váli](/news/vali-born-to-avenge-baldr/), for this purpose alone.
 
 The Völuspá says Váli fights when he is one night old. He does not wash his hands or comb his hair until he has carried Baldr's killer to the pyre.
 

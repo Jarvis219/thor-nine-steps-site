@@ -3,7 +3,7 @@ title: 'What to Train First: Thor''s Six Strengths in Order'
 description: 'Might, Vitality, Storm, Armor, Lifesteal and Spirit: what each strength does in THOR: NINE STEPS, and an order to buy them in, facts and advice kept apart.'
 date: 2027-01-01
 image: screens/boss_thrym.jpg
-imageAlt: Thor raises the hammer before Thrym, a blue giant with an ice-headed staff and a shield of ice, in a frozen hall
+imageAlt: Thor, wrapped in flame, stands before Thrym, a blue giant with an ice-headed staff and a shield of ice, in a frozen hall
 tags: [Guide]
 ---
 

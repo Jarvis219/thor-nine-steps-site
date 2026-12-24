@@ -7,7 +7,7 @@ imageAlt: Red tents of a camp among snow-laden pines under cliffs of ice, from t
 tags: [Myth]
 ---
 
-In 1643 an Icelandic bishop is handed a small, plain book of 45 vellum leaves. It is already nearly four hundred years old, and nobody knows who wrote it or where it has been. Without that one book, most of the old poems about Thor would be lost. Almost every Thor story you have heard comes from two Icelandic books of the 13th century: the Poetic Edda, a collection of anonymous poems, and the Prose Edda, a handbook written by a man called Snorri Sturluson.
+In 1643 an Icelandic bishop is handed a small, plain book of 45 vellum leaves. It is already nearly four hundred years old, and nobody knows who wrote it or where it has been. Without that one book, most of the old poems about Thor would be lost. Almost every Thor story you have heard comes from two Icelandic books of the 13th century: the Poetic Edda, a collection of anonymous poems, and the Prose Edda, a handbook written by a man called [Snorri Sturluson](/news/snorri-sturluson/).
 
 ## The Poetic Edda: one small book
 

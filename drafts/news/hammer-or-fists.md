@@ -43,4 +43,4 @@ Thor goes. On the way a giantess, Gríðr, warns him and lends him her own belt,
 
 That is the Thor of chapters 1 and 3: no hammer, and still thunder. The theft itself is told in [chapter 3: Thor as a bride](/news/chapter-3-the-thief-of-the-hammer/).
 
-Next, see what rank III adds to each skill in [awakened skills](/news/awakened-skills-rank-three/).
+Next, see what rank III adds to each skill in [awakened skills](/news/awakened-skills-rank-three/). How both came to share the same buttons is in [one set of buttons, two ways to fight](/news/devlog-one-set-of-buttons-two-ways-to-fight/).

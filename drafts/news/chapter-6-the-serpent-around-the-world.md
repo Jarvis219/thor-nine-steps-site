@@ -21,7 +21,7 @@ In the game, far out past where Hymir dares to row, Thor baits a hook for the se
 
 - gather three coils of braided line,
 - save three sailors swept away,
-- find the three storm lamps on the cliff,
+- find the three storm lamps,
 - defeat the Drowned Draugr twice,
 - open all five chests.
 
@@ -35,4 +35,4 @@ Hymir himself stands on the shore. He gives no task, and no welcome either: "The
 
 The first meeting, out on the open sea. When the serpent goes down, Thor learns **Rage**: hits fill the rage meter, and when it is full, one tap sets a flame round Thor for 8 seconds and makes every blow 20% stronger. More on it in [Rage and God of Thunder](/news/rage-and-god-of-thunder/).
 
-The serpent comes back in [the last chapter](/chapters/the-last-nine-steps/). See this one's [chapter page](/chapters/the-serpent-around-the-world/).
+The serpent comes back in [the last chapter](/chapters/the-last-nine-steps/). See this one's [chapter page](/chapters/the-serpent-around-the-world/). Playing it now? Here is [every side task and secret](/news/chapter-6-side-tasks-and-secrets/), and [how to beat Jörmungandr](/news/how-to-beat-jormungandr/).

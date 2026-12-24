@@ -68,4 +68,4 @@ The cloak belongs to the Full Game, and its line appears only once you own it. T
 
 There is no difficulty setting. Everyone plays the same fights, and the way to make them easier is [Training](/guide/training/). There is no page for changing which button does what, and the text is in English only.
 
-Your choices are kept on the device, apart from the saved game. If you start a new game, the buttons stay where you put them.
+Your choices are kept on the device, apart from the saved game. If you start a new game, the buttons stay where you put them. What went into the sounds themselves is in [the sound of thunder](/news/devlog-sound-of-thunder/).

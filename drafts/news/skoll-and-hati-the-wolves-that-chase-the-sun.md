@@ -8,7 +8,7 @@ imagePosition: 60% 30%
 tags: [Myth]
 ---
 
-The sun in Norse myth does not cross the sky calmly. She is running. The sun is a woman, Sól, driving a chariot, and a wolf is close behind her. His name is Sköll. A second wolf, Hati, runs after her brother Máni, the moon. When the world ends, the wolves catch them.
+The sun in Norse myth does not cross the sky calmly. She is running. The sun is a woman, [Sól](/news/sol-and-mani-sun-and-moon/), driving a chariot, and a wolf is close behind her. His name is Sköll. A second wolf, Hati, runs after her brother Máni, the moon. When the world ends, the wolves catch them.
 
 ## Two wolves in one verse
 

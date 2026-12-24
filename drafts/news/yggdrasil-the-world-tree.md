@@ -35,7 +35,7 @@ Snorri says the Norns take water and white clay from their well every day and po
 
 *Yggr*, "the terrible one", is a name of Odin, and *drasill* is a word for a horse. "Odin's horse" is a poet's way of saying a gallows, the horse a hanged man rides.
 
-The poem Hávamál tells why: Odin hangs himself on a tree for nine nights to win the runes, as [Odin the Allfather](/news/odin-the-allfather/) tells. The poem does not name the tree, but the name Yggdrasil is usually read as its answer. [Runes and rune stones](/news/runes-and-rune-stones/) picks up the story from there.
+The poem [Hávamál](/news/havamal-odins-advice/) tells why: Odin hangs himself on a tree for nine nights to win the runes, as [Odin the Allfather](/news/odin-the-allfather/) tells. The poem does not name the tree, but the name Yggdrasil is usually read as its answer. [Runes and rune stones](/news/runes-and-rune-stones/) picks up the story from there.
 
 ## The tree at the end
 

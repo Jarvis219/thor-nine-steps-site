@@ -33,8 +33,8 @@ In the poem Grímnismál, Odin lists the valkyries who carry ale to the warriors
 
 So this is what is known: a name, two parents, a lost kidnapping, an unwanted suitor and possibly a place among the valkyries. Anything fuller than that, in novels, films or games, is modern invention, and that includes ours.
 
-THOR: NINE STEPS gives her a place and a voice. Þrúðr stands in the snowed-in valley of [chapter 9](/chapters/three-winters-without-a-summer/), tending the people Thor brings in. She gives no task. "There are bandages enough for tonight," she says. "Tomorrow, I am not sure."
+THOR: NINE STEPS gives her a place and a voice. Þrúðr stands in the snowed-in valley of [chapter 9](/chapters/three-winters-without-a-summer/), tending the wounded. She gives no task, but asks her father to send on to her anyone he frees from the snow. "There are bandages enough for tonight," she says. "Tomorrow, I am not sure."
 
 It suits the little the sources give: a daughter named Strength, set to work where strength is needed. Her mother Sif gives Thor his last task in [chapter 12](/chapters/the-last-nine-steps/), and the giant once called her thief is the boss of [chapter 4](/chapters/the-heart-of-stone/).
 
-Read on with [Sif and her golden hair](/news/sif-and-her-golden-hair/) or [Thor's family tree](/news/thors-family-tree/).
+Read on with [Sif and her golden hair](/news/sif-and-her-golden-hair/) or [Thor's family tree](/news/thors-family-tree/). The goddess whose work she does in chapter 9, tending the hurt, is [Eir](/news/eir-the-healer/).

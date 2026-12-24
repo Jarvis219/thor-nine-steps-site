@@ -462,7 +462,7 @@
     },
     {
      "kind": "read",
-     "name": "Three wheels of illusion",
+     "name": "Three flames of illusion",
      "count": 3,
      "silver": 0
     },
@@ -583,7 +583,7 @@
     },
     {
      "kind": "read",
-     "name": "Three storm lamps on the cliff",
+     "name": "Three storm lamps",
      "count": 3,
      "silver": 0
     },
@@ -1279,7 +1279,7 @@
     },
     {
      "kind": "read",
-     "name": "Three storm torches on the summit",
+     "name": "Three storm torches",
      "count": 3,
      "silver": 0
     },
