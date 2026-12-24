@@ -3,7 +3,7 @@ title: Facing the Bosses
 description: 'How the twelve boss fights of THOR: NINE STEPS work: health and posture, the dash, arena dangers, which bosses teach a skill, and where each one waits.'
 order: 6
 date: 2026-12-14
-updated: 2026-12-16
+updated: 2026-12-24
 image: screens/boss_devourer_of_light.jpg
 imageAlt: Thor fights the Devourer of Light under an eclipsed sun
 imagePosition: 40% 50%
@@ -16,7 +16,7 @@ A boss has a health bar and a posture bar. Posture builds as blows land; when it
 
 ## Dash and the hardest blows
 
-Dash passes through a blow. The last blow of a combo and Storm Strike hit hardest. The [controls guide](/guide/controls/) shows where each button is.
+Dash passes through a blow. Of Thor's plain blows, the last of a combo and Storm Strike hit hardest. The [controls guide](/guide/controls/) shows where each button is.
 
 ## Watch the ground
 
@@ -24,7 +24,7 @@ Every arena has a danger of its own (falling ice, lava, lightning, venom): watch
 
 ## If a fight is too hard
 
-If a fight is too hard, [train](/guide/training/) first: the [side tasks](/guide/side-tasks/) of each map pay the silver for it. Bosses and foes grow stronger from chapter to chapter.
+If Thor falls to a boss he gets up at the arena's door, and the fight begins again. If a fight is too hard, [train](/guide/training/) first: the [side tasks](/guide/side-tasks/) of each map pay the silver for it. Bosses and foes grow stronger from chapter to chapter.
 
 ## What a boss leaves
 

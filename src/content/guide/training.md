@@ -3,7 +3,7 @@ title: 'Training: Silver and Rune Shards'
 description: 'What Might, Vitality, Storm, Armor, Lifesteal and Spirit do, the twelve rune charms, Valhalla''s offering, and where silver and rune shards come from.'
 order: 4
 date: 2026-12-14
-updated: 2026-12-18
+updated: 2026-12-24
 image: icons/upgrade_might.png
 imageIcon: true
 data: training
@@ -11,11 +11,11 @@ data: training
 
 ## Where silver and rune shards come from
 
-Silver comes from coins, chests and side tasks. Rune shards come from the gathering task of each chapter, from chests behind rune doors and from bosses. The [side tasks guide](/guide/side-tasks/) lists every chapter's tasks.
+Silver comes from coins, chests and side tasks. Rune shards come from the gathering task of each chapter, from the chest behind each map's rune door and from bosses. The [side tasks guide](/guide/side-tasks/) lists every chapter's tasks.
 
 ## Where to train
 
-Training is in the pause menu. It has three tabs: Thor's strengths, [skill ranks](/guide/skills/) and rune charms.
+Tap the silver count at the top right of the screen and Training opens straight from play; it is in the pause menu too. After a fall, a finger points at the silver if he can pay for a strength or a skill rank. Training has three tabs: Thor's strengths, [skill ranks](/guide/skills/) and rune charms.
 
 ## Rune charms
 

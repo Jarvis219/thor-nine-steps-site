@@ -34,7 +34,7 @@ export const site = {
   /** Date of the last general content update: used for sitemap lastmod of pages without their own date. */
   lastUpdated: '2026-12-21',
   /** "Last updated" date printed on the Privacy Policy, Terms of Service and Policies pages. */
-  legalUpdated: '2026-12-21',
+  legalUpdated: '2026-12-24',
 };
 
 export type Site = typeof site;

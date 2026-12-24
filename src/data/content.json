@@ -1551,7 +1551,7 @@
   {
    "name": "God of Thunder",
    "slug": "god-of-thunder",
-   "what": "While in Rage, tap Rage again: Thor raises the hammer to the sky and lightning strikes everything around him. Awakened: a bolt also falls on each of up to three foes in reach.",
+   "what": "While in Rage, tap Rage again: Thor raises the hammer to the sky and lightning strikes everything around him, harder the more rage is left. Awakened: a bolt also falls on each of up to three foes in reach.",
    "learnedBy": "Defeat Surtr at the end of chapter 10.",
    "images": {
     "hammer": "assets/skills/god-of-thunder_hammer_art.png",

@@ -3,7 +3,7 @@ title: Side Tasks, Rune Doors and the Story Map
 description: 'The five side tasks in every chapter of THOR: NINE STEPS, why the way on stays shut until they are done, how rune doors open, and the story map.'
 order: 5
 date: 2026-12-14
-updated: 2026-12-17
+updated: 2026-12-24
 image: screens/story_map.jpg
 imageAlt: The story map, showing each chapter and its side-task tally
 data: side-tasks
@@ -12,14 +12,14 @@ data: side-tasks
 ## The five tasks in every map
 
 - Gather what the chapter's quest giver asks for and bring it to them: they give the task where the map begins and wait for it by the way out too.
-- Free the people under the rubble: a bubble with a red mark and a waving hand show where someone is trapped, and the rubble breaks to a combo's last blow or Storm Strike.
+- Free the people under the rubble: a bubble with a red mark and a waving hand show where someone is trapped, and the rubble takes two heavy blows, a combo's last blow or Storm Strike.
 - Read every ancient tablet.
 - Defeat the hunted foe the number of times asked.
-- Open every chest of the map. Some stand in far corners, some behind cracked walls.
+- Open every chest of the map. Some stand in far corners, one behind the rune door, and in chapters 1 to 3 one behind a cracked wall.
 
 ## Rune doors and cracked walls
 
-Reading every tablet in a map opens its rune doors; chests wait behind them. A rune door carries a small picture of each of the map's tablets, lit as they are read. Cracked walls, split by glowing cracks, break the same way rubble does.
+Reading every tablet in a map opens its rune door; a chest waits behind it. A rune door carries a small picture of each of the map's tablets, lit as they are read. Cracked walls, split by glowing cracks, fall to one heavy blow. Past chapter 3 they hide coins or one of the things to gather, and chapters 10 and 11 have none.
 
 ## Tasks that open the way
 

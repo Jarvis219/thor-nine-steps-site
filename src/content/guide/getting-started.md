@@ -19,12 +19,12 @@ Thor starts bare-handed. The hammer Mjölnir is forged in [chapter 2](/chapters/
 
 ## Rune stones
 
-Rune stones are where Thor rests: resting heals him and saves the game. If Thor falls, he returns to the last rune stone. A foe he has beaten stays down while he is in the chapter, whether he rests or falls.
+Rune stones are where Thor rests: resting heals him and saves the game. If Thor falls, he returns to the last rune stone he rested at, or to the start of the chapter or the boss's door if he reached that later. A foe he has beaten stays down while he is in the chapter, whether he rests or falls.
 
 ## Thunder, rage and silver
 
 - Blows fill two meters: thunder, which skills spend, and rage.
-- Silver (from coins, chests and side tasks) and rune shards pay for [training](/guide/training/) in the pause menu.
+- Silver (from coins, chests and side tasks) and rune shards pay for [training](/guide/training/): tap the silver count at the top right, or open the pause menu.
 - Thor's health is shown as a number on its bar, on the same scale as the damage numbers.
 - Each new chapter begins with full health and a full thunder meter.
 - A red glow at the edges of the screen means Thor's health is low.
