@@ -32,6 +32,9 @@ const { video, into, sizes = '(max-width: 960px) 100vw, 920px', eager = false } 
     const into = a.dataset.into ? document.getElementById(a.dataset.into) : null;
     if (into) {
       into.replaceChildren(f);
+      // The heading over the big frame names what plays in it.
+      const head = document.querySelector(`[data-now="${into.id}"]`);
+      if (head) head.textContent = a.dataset.title ?? head.textContent;
       document.querySelectorAll('a.yt[data-into]').forEach((b) => b.removeAttribute('aria-current'));
       a.setAttribute('aria-current', 'true');
       into.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });

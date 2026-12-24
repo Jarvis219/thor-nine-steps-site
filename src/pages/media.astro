@@ -35,7 +35,7 @@ const groups = [
   <div class="wrap page-body vids">
     {trailer && (
       <section aria-labelledby="tr-h">
-        <h2 id="tr-h" class="h2 tc">{trailer.title}</h2>
+        <h2 id="tr-h" class="h2 tc" data-now="player" aria-live="polite">{trailer.title}</h2>
         <div id="player" class="big"><Video video={trailer} eager /></div>
       </section>
     )}
