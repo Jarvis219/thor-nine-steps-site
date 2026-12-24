@@ -6,14 +6,17 @@
  */
 import { Picture } from 'astro:assets';
 import { poster, length, type Video } from '../data/videos';
+import dragon from '../videos/frame/dragon.png?url';
 interface Props { video: Video; into?: string; sizes?: string; eager?: boolean }
 const { video, into, sizes = '(max-width: 960px) 100vw, 920px', eager = false } = Astro.props;
 ---
+<div class:list={['yt-box', { big: !into }]} style={into ? undefined : `--dragon:url(${dragon})`}>
 <a class="yt" href={`https://youtu.be/${video.id ?? ''}`} data-yt={video.id ?? ''} data-into={into} data-title={video.title} aria-label={`Play video: ${video.title}, ${length(video.seconds)}`}>
   <Picture src={poster(video)} formats={['avif']} fallbackFormat="webp" widths={into ? [360, 720] : [640, 960, 1280]} sizes={sizes} alt={video.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
   <span class="yt-len" aria-hidden="true">{length(video.seconds)}</span>
 </a>
+</div>
 
 <script>
   document.addEventListener('click', (ev) => {
@@ -31,7 +34,7 @@ const { video, into, sizes = '(max-width: 960px) 100vw, 920px', eager = false } 
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     const into = a.dataset.into ? document.getElementById(a.dataset.into) : null;
     if (into) {
-      into.replaceChildren(f);
+      (into.querySelector('.yt-box') ?? into).replaceChildren(f);
       // The heading over the big frame names what plays in it.
       const head = document.querySelector(`[data-now="${into.id}"]`);
       if (head) head.textContent = a.dataset.title ?? head.textContent;
@@ -44,12 +47,29 @@ const { video, into, sizes = '(max-width: 960px) 100vw, 920px', eager = false } 
 </script>
 
 <style is:global>
-  .yt { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--bronze); border-radius: 14px; background: var(--ink); color: var(--pale); }
-  .yt img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .yt-play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 76px; height: 76px; padding-left: 4px; transform: translate(-50%, -50%); border: 2px solid var(--gold); border-radius: 50%; background: rgba(6, 10, 20, 0.78); color: var(--gold); box-shadow: 0 6px 28px rgba(0, 0, 0, 0.55); transition: background 0.2s, color 0.2s; }
-  .yt:hover .yt-play, .yt:focus-visible .yt-play { background: var(--gold); color: var(--ink); }
-  .yt-len { position: absolute; right: 12px; bottom: 12px; padding: 2px 9px; border-radius: 6px; background: rgba(6, 10, 20, 0.85); font-size: 14px; }
-  .yt[data-into] .yt-play { width: 52px; height: 52px; }
-  .yt[aria-current] { outline: 3px solid var(--gold); outline-offset: 3px; }
-  .yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--bronze); border-radius: 14px; background: #000; }
+  /* The big frame is the game's own menu panel (dragons at the corners, a knot between them), cut in nine. */
+  .yt-box { position: relative; }
+  .yt-box.big { --bw: clamp(47px, 8.7vw, 84px); padding: calc(var(--bw) * 0.47); filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.55)); }
+  .yt-box.big::after { content: ''; position: absolute; inset: 0; z-index: 2; border: var(--bw) solid transparent; border-image: var(--dragon) 104 / var(--bw) / 0 round; pointer-events: none; }
+  /* YouTube's player is never covered: while it plays the corners go behind it. */
+  .yt-box.big:has(.yt-frame)::after { z-index: 0; }
+  .yt { position: relative; z-index: 1; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); color: var(--pale); }
+  .yt img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s, filter 0.3s; }
+  .yt::before { content: ''; position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle at 50% 50%, rgba(6, 10, 20, 0.42) 0%, rgba(6, 10, 20, 0) 34%), linear-gradient(0deg, rgba(6, 10, 20, 0.6) 0%, rgba(6, 10, 20, 0) 30%); }
+  .yt:hover img { transform: scale(1.025); filter: brightness(1.08); }
+  .yt-play { position: absolute; left: 50%; top: 50%; z-index: 2; display: grid; place-items: center; width: clamp(54px, 9vw, 84px); aspect-ratio: 1; padding-left: 4px; transform: translate(-50%, -50%); border: 2px solid #6e4a22; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #fff1c4 0%, #f2c27a 42%, #b06f22 100%); color: #2a1606; box-shadow: 0 0 0 4px rgba(6, 10, 20, 0.7), 0 0 0 5px var(--gold), 0 8px 30px rgba(0, 0, 0, 0.6); transition: transform 0.2s, box-shadow 0.2s; }
+  .yt-play svg { width: 52%; height: 52%; }
+  .yt:hover .yt-play, .yt:focus-visible .yt-play { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 0 0 4px rgba(6, 10, 20, 0.7), 0 0 0 5px var(--cyan), 0 0 34px rgba(127, 227, 255, 0.55); }
+  .yt-len { position: absolute; right: 12px; bottom: 10px; z-index: 2; padding: 2px 9px; border: 1px solid rgba(242, 194, 122, 0.55); background: rgba(6, 10, 20, 0.85); font-size: 14px; }
+  .big .yt-len { right: calc(var(--bw) * 0.36); bottom: calc(var(--bw) * 0.28); }
+  /* A card: a double gold line with cut corners, no dragons (eleven of them would be too many). */
+  .yt[data-into] { --c: 14px; padding: 5px; background: linear-gradient(160deg, #f7dfa6 0%, #b8874a 45%, #6e4a22 70%, #e0b468 100%); clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+  .yt[data-into] picture { display: block; height: 100%; overflow: hidden; background: var(--ink); clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px); }
+  .yt[data-into]::before { inset: 9px; background: none; border: 1px solid rgba(242, 194, 122, 0.55); }
+  .yt[data-into] .yt-play { width: 54px; padding-left: 3px; }
+  .yt[data-into] .yt-len { right: 17px; bottom: 16px; }
+  .yt[data-into]:hover, .yt[aria-current] { background: linear-gradient(160deg, #e8fbff 0%, #7fe3ff 45%, #2f7f9c 70%, #c8f4ff 100%); }
+  .yt[data-into]:focus-visible { outline: none; background: var(--cyan); }
+  .yt-frame { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+  @media (prefers-reduced-motion: reduce) { .yt img, .yt-play { transition: none; } .yt:hover img { transform: none; } }
 </style>
