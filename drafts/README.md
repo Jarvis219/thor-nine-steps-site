@@ -1,6 +1,6 @@
 # Draft news posts (not published)
 
-The 90 posts in `drafts/news/` are written but **not on the site**: the news collection only reads
+The 120 posts in `drafts/news/` are written but **not on the site**: the news collection only reads
 `src/content/news/*.md`, so nothing in this folder is built, listed, put in the RSS feed or the sitemap.
 
 They wait for the App Store release, then go out a few at a time (two or three a week) so the site keeps
@@ -23,13 +23,13 @@ The launch posts only speak of iPhone and iPad; add Google Play when the Android
 
 Launch first, then a chapter post and a myth or tips post in turn. Posts 31 to 90 (added 2026-12-23) go a figure, a
 playing guide and a lore post in turn; the order keeps apart the pairs that tell neighbouring parts of one story
-(Týr and Fenrir, Heimdall and the horn, Surtr and Muspelheim, Hermóðr and Niflheim, Valhalla and its offering).
+(Týr and Fenrir, Heimdall and the horn, Surtr and Muspelheim, Hermóðr and Niflheim, Valhalla and its offering). Posts 91 to 120 (added 2026-12-24) carry on the same way.
 
 The posts link to one another freely. A link to a post that is still in this folder is shown as plain text on the site
 (`src/pages/news/[slug].astro`), and turns into a link by itself in the build after that post is published, so the
 order may be changed without breaking anything.
 
-Each of the 90 has one subject of its own; where two touch, one tells it and the other gives two sentences and a link.
+Each of the 120 has one subject of its own; where two touch, one tells it and the other gives two sentences and a link.
 Keep that when editing: check with `grep -l "<name or episode>" drafts/news/*.md` before adding a story to a post.
 
 Tags: launch posts are Announcement, chapter and myth posts are Myth, tips are Guide. The /news/ filter shows
@@ -127,6 +127,36 @@ the Guide and Myth buttons only once a post with that tag is published.
 | 88 | surtr-the-fire-giant | Myth | Figure |
 | 89 | names-of-thor | Myth | Myth |
 | 90 | thors-goats-belt-and-iron-gloves | Myth | Lore |
+| 91 | throwing-and-recalling-the-hammer | Guide | Playing |
+| 92 | freyja-goddess-of-love-and-war | Myth | Figure |
+| 93 | ymir-and-the-making-of-the-world | Myth | Lore |
+| 94 | thors-hammer-pendants | Myth | Lore |
+| 95 | sleipnir-odins-eight-legged-horse | Myth | Figure |
+| 96 | combos-and-heavy-blows | Guide | Playing |
+| 97 | thor-and-geirrod | Myth | Myth |
+| 98 | the-norns-urd-verdandi-skuld | Myth | Figure |
+| 99 | berserkers-and-wolf-warriors | Myth | Lore |
+| 100 | traps-and-hazards | Guide | Playing |
+| 101 | idunn-and-the-apples-of-youth | Myth | Figure |
+| 102 | the-number-nine-in-norse-myth | Myth | Lore |
+| 103 | huginn-and-muninn-odins-ravens | Myth | Figure |
+| 104 | posture-and-breaking-a-guard | Guide | Playing |
+| 105 | aegir-and-ran-of-the-sea | Myth | Figure |
+| 106 | how-people-worshipped-thor | Myth | Lore |
+| 107 | njord-and-skadi | Myth | Figure |
+| 108 | settings-worth-changing | Guide | Playing |
+| 109 | thor-and-the-ferryman-harbard | Myth | Myth |
+| 110 | naglfar-the-ship-of-nails | Myth | Lore |
+| 111 | valkyries-choosers-of-the-slain | Myth | Figure |
+| 112 | twelve-places-twelve-looks | Guide | Playing |
+| 113 | the-mead-of-poetry | Myth | Myth |
+| 114 | vidar-the-silent-god | Myth | Figure |
+| 115 | the-war-of-the-aesir-and-the-vanir | Myth | Myth |
+| 116 | small-details-you-may-miss | Guide | Playing |
+| 117 | mimir-and-his-well | Myth | Figure |
+| 118 | lokasenna-loki-insults-the-gods | Myth | Myth |
+| 119 | is-it-a-metroidvania | Guide | Playing |
+| 120 | the-binding-of-loki-and-sigyns-bowl | Myth | Myth |
 
 The chapter posts tell the myth and what is in the map; they do not give away boss fights or the ending
 beyond what the old poems already say.

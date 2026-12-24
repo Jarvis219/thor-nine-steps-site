@@ -31,12 +31,12 @@ There are also Talk (interact or open), Pause, and Quests, the scroll button tha
 | Setting | Choices |
 |---|---|
 | On-screen buttons | Size and height; a switch to turn them off |
-| Vibration | On or off |
+| Vibration (iPhone only) | On or off |
 | Screen shake | Full, low or off |
 | Frame rate | 60 or 30 |
 | Volume | Three sliders: master, music, sound effects |
 
-Heavy blows tap the phone in your hand. That is the vibration, and our advice is to leave it on for a while: on glass, with no real button under your thumb, it is how you feel a heavy blow land.
+On an iPhone, heavy blows tap the phone in your hand. That is the vibration, and our advice is to leave it on for a while: on glass, with no real button under your thumb, it is how you feel a heavy blow land.
 
 ## Habits that help
 
@@ -44,6 +44,7 @@ These are advice.
 
 - **Tap for a combo.** That is how the guide describes Attack. Let the combo run to its last blow, which hits hardest.
 - **Know the padlocks.** A skill not learned yet shows a padlock on its button. Early on, most of the skill buttons are locked and can be ignored.
+- **Tap your silver.** The silver count at the top right opens [Training](/guide/training/) straight from play.
 - **Rage is one button, twice.** Tap Rage at full rage, and once God of Thunder is learned, tap it again while Rage burns.
 - **Use the whole screen to talk.** A tap anywhere moves a conversation on.
 - **Tap a task in the quest log.** It opens a card that explains the task with a picture.

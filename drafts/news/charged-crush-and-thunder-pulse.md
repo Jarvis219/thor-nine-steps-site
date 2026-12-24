@@ -24,21 +24,21 @@ Both have three ranks, bought in the skills tab of [Training](/guide/training/).
 
 Pulse is the first skill you win, in [chapter 1](/chapters/thunder-over-midgard/), so it is with you for the whole game.
 
-It also works in mid-air, with a pose of its own, and there it does something the ground form does not: a pulse let loose in the air bursts all round the hammer. Jump into the middle of a group, pulse, and the burst is where the foes are.
+It also works in mid-air, with a pose of its own. Jump into the middle of a group, pulse, and the burst is where the foes are.
 
 ## Charged Crush: for the one that will not open
 
 Crush comes from Thrym in [chapter 3](/chapters/the-thief-of-the-hammer/). Its picture in the skills guide shows the blow landing on a raised shield, and the shield flying to pieces.
 
-The guide gives two facts about it: heavy damage, and it breaks a guard. So this is our advice, not a rule: when a foe stands behind a shield, stop spending combos on it and crush.
+Every blow a shield stops still wears it down, light ones included, and it drops when enough have landed. Crush and Storm Strike do it fastest, so open with one, follow with the other and finish with a combo. Or dash through the foe and strike from behind, where the shield does not reach.
 
 It is a blow ahead. Face the foe before you press. Once the skill is awakened the ground cracks to both sides as well.
 
 ## Which hits harder against a boss
 
-A boss has a health bar and a posture bar, and posture builds as blows land. The [boss guide](/guide/bosses/) names the hardest plain blows, the last blow of a combo and Storm Strike. It does not rank the skills against each other, and we will not guess a number.
+A boss has a health bar and a posture bar, and posture builds as blows land. The two skills can be compared on both. With the hammer and before any training, Crush deals 5,480 damage and adds 55 points of posture. Pulse deals 2,466 and adds 25.
 
-What the guide does say is that Charged Crush deals heavy damage in one blow. Our reading, and it is only that: against one large target, Crush is the one to try first.
+So against one large target, Crush does more than twice the work of Pulse. Storm Strike, which costs no thunder, adds a little more posture still, 60 points, for 4,110 damage. The full table is in [posture and breaking a guard](/news/posture-and-breaking-a-guard/).
 
 ## The myth: three blows that made three valleys
 

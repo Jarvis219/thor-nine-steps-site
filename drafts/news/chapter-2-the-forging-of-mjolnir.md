@@ -33,13 +33,13 @@ Brokkr is the quest giver. The side tasks:
 - defeat the Ore Golem twice,
 - open all four chests.
 
-The tasks pay 240 silver between them. The rune crystals pay none, but they are this map's tablets: read both and its rune doors open.
+The tasks pay 240 silver between them. The rune crystals pay none, but they are this map's tablets: read both and its rune door opens.
 
 The mine is home to Mine Spiders, Spark Bats, Dwarven Sentinels, Rune Drones, Ore Golems and the Gullin Boar, a nod to the golden boar of the same forge.
 
 ## The hammer and the boss
 
-The hammer comes before the boss. Find Brokkr's toolbox and bring it to him, in the middle of the map, and Mjölnir is Thor's. In this chapter that task has to be done to go on. It is also the only map with a single thing to gather, and the only one with two things to read instead of three.
+The hammer comes before the boss. Find Brokkr's toolbox and bring it to him, at his forge near the start or by the way out, and Mjölnir is Thor's. In this chapter that task has to be done to go on. It is also the only map with a single thing to gather, and the only one with two things to read instead of three.
 
 From there the hammer changes how he fights. It can be thrown and called back, and a thrown hammer strikes again on its way home. Every skill now has a hammer form beside its bare-handed one.
 

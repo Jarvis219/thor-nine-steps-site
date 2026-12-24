@@ -12,14 +12,14 @@ The boss has a sliver of health left, and so does Thor. Fights like that are won
 ## Read the two bars
 
 1. **A boss has two bars.** One is health. The other is posture, which builds as blows land. When posture is full, the boss staggers. Landing blows is never wasted, even when the health bar hardly moves.
-2. **Finish your combos.** The last blow of a combo and Storm Strike hit hardest. A combo cut short leaves out its best blow.
+2. **Finish your combos.** Of Thor's plain blows, the last of a combo and Storm Strike hit hardest. A combo cut short leaves out its best blow.
 3. **Read the numbers.** Thor's health is a number on the same scale as the damage numbers, so you can compare what you deal with what you have left.
 
 ## Stay on your feet
 
 4. **Dash through the blow.** A dash passes through a blow. Going through keeps Thor next to the boss, where his own blows land.
 5. **Watch the ground.** Every arena has a danger of its own: falling ice, lava, lightning, venom. Look down as often as you look at the boss.
-6. **A fall is not the end.** Thor returns to the last rune stone, so rest at each stone on the way to the boss. A red glow at the edges of the screen means his health is low.
+6. **A fall is not the end.** If Thor falls to a boss he gets up at the arena's door, and the fight begins again. A red glow at the edges of the screen means his health is low.
 
 ## Come prepared
 

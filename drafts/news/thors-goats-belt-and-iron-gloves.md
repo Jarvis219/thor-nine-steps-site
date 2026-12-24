@@ -38,9 +38,9 @@ So the gear is not unique. Giants own such things too, and the gods' best treasu
 
 ## What the game uses
 
-THOR: NINE STEPS is plain about its hammer and quiet about the rest. We have found no chariot, belt of strength or iron gloves named in it, so we will not claim them.
+THOR: NINE STEPS is plain about its hammer and quiet about the rest. The goats and the chariot are there at the very start, in the words under the picture that opens [chapter 1](/chapters/thunder-over-midgard/): "Thor harnesses his goats and drives the chariot through the storm." The goats are not named. We have found no belt of strength or iron gloves named in the game, so we will not claim them.
 
-One goat does turn up, a small one. In chapter 10 a villager called Ivar tells Thor: "I still keep the wooden goat from the day you saved my village."
+Another goat turns up later, a small one. In chapter 10 a villager called Ivar tells Thor: "I still keep the wooden goat from the day you saved my village."
 
 What the game does keep is the people the goats brought him. Þjálfi is the quest giver of [chapter 4](/chapters/the-heart-of-stone/) and his sister Röskva of [chapter 5](/chapters/the-citadel-of-illusions/).
 

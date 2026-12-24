@@ -7,7 +7,7 @@ imageAlt: Thor drives the hammer into the ground and a ring of lightning bursts 
 tags: [Guide]
 ---
 
-Skills in THOR: NINE STEPS can be trained to three ranks in the pause menu. Ranks make a skill stronger, and the third rank does more: the skill is **awakened** and gains something new.
+Skills in THOR: NINE STEPS can be trained to three ranks in Training: tap the silver count at the top right, or open the pause menu. Ranks make a skill stronger, and the third rank does more: the skill is **awakened** and gains something new.
 
 ## Which skills have ranks
 

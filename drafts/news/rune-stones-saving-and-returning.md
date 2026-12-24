@@ -17,11 +17,13 @@ Thor's health is shown as a number on its bar, on the same scale as the damage n
 
 ## What a fall costs, and what it does not
 
-If Thor falls, he returns to the last rune stone. The guide does not say whether a stone he walked past without resting counts, so our advice is to rest at each one.
+If Thor falls, he returns to the last rune stone he rested at. One he walked past without resting does not count, so rest at each. The start of a chapter and the door of a boss's arena count too: fall to a boss, and he gets up at the door.
 
 A fall does not undo the map. The foes Thor has beaten are still beaten when he gets up, so the road back to where he fell is the road he already cleared.
 
 One thing is lost. The post on [Rage and God of Thunder](/news/rage-and-god-of-thunder/) notes that the rage meter empties if Thor falls.
+
+If Thor can pay for a strength or a skill rank in [Training](/guide/training/), a finger points at the silver count once he is up again. Tap it and spend before you go back.
 
 ## The one thing a rune stone brings back
 
@@ -31,13 +33,14 @@ Here is the part few players notice. If every one of a map's hunted kind is beat
 
 ## When the game saves
 
-Resting is not the only save. The game saves by itself at three moments:
+Resting is not the only save. The game saves by itself all the time, among others:
 
 - when Thor rests at a rune stone,
-- when a side task is finished,
+- when a side task is finished, a chest opened or a boss beaten,
+- when something is bought in Training,
 - when Thor leaves a map.
 
-The save is on your device only. There are no cloud saves, and deleting the app deletes the save. "New game" on the title screen erases it too, after a second tap to confirm. The [support page](/support/) has the rest.
+The save is on your device only. There are no cloud saves, and deleting the app deletes the save. "New game" on the title screen erases it too, once you confirm it. The [support page](/support/) has the rest.
 
 Each new chapter begins with full health and a full thunder meter, so there is no need to hunt for a stone before leaving a map.
 

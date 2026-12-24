@@ -1,13 +1,13 @@
 ---
 title: 'Cracked Walls and Hidden Chests: Where to Look in a Map'
-description: 'One chest short? In THOR: NINE STEPS chests hide in far corners, behind cracked walls and behind rune doors. How to find them, and how many each map has.'
+description: 'One chest short? In THOR: NINE STEPS chests hide in far corners, behind rune doors and behind a few cracked walls. How to find them, and how many each map has.'
 date: 2027-01-01
 image: chapters/ch10_card.jpg
 imageAlt: A broken stone arch and jagged ridges above a lake of lava under a red sky, from the map of chapter 10
 tags: [Guide]
 ---
 
-The quest log says five chests of six, and you have walked the map twice. The last chest is in one of three kinds of place: a far corner, behind a cracked wall, or behind a rune door. Each is found a different way.
+The quest log says five chests of six, and you have walked the map twice. The last chest is in one of three kinds of place: a far corner, behind the map's rune door or, in the first three chapters, behind a cracked wall. Each is found a different way.
 
 ## How many chests each map has
 
@@ -23,11 +23,13 @@ That makes 61 chests in the twelve maps. The first map is one of the three with 
 
 ## Behind cracked walls
 
-A cracked wall is split by glowing cracks. It breaks the same way the rubble over a trapped villager does: to the last blow of a combo, or to Storm Strike.
+A cracked wall is split by glowing cracks. It falls to one heavy blow: the last blow of a combo, or Storm Strike. (The rubble over a trapped villager takes two.)
 
 - **Finish the combo.** It is the last blow that is named as breaking walls.
 - **Or use Storm Strike.** It has a button of its own, so there is no combo to build first.
 - **Look for the glow.** The cracks are the sign.
+
+What is behind them changes along the road. In chapters 1, 2 and 3 one cracked wall hides a chest. In chapters 4, 5 and 6 there are coins, and in 7, 8, 9 and 12 one of the things you were asked to gather. Chapters 10 and 11 have no cracked wall at all, so if a chest is missing late in the game, look elsewhere.
 
 ## In far corners
 
@@ -41,11 +43,11 @@ That last card is the one to remember. A stair is not always the end of the floo
 
 All the cards can be read again under Tips on the Controls page of the pause menu. [Thunder Dash and Storm Jump](/news/thunder-dash-and-storm-jump/) has more on moving.
 
-## Behind rune doors
+## Behind the rune door
 
-A rune door is not broken open. It opens when every tablet of the map is read, and it shows a small picture of each tablet, lit as they are read. If a door is still shut, a tablet is still unread. See [rune doors and tablets](/news/rune-doors-and-tablets/) for what a tablet looks like in each chapter.
+Every map has one rune door. It is not broken open. It opens when every tablet of the map is read, and it shows a small picture of each tablet, lit as they are read. If a door is still shut, a tablet is still unread. See [rune doors and tablets](/news/rune-doors-and-tablets/) for what a tablet looks like in each chapter.
 
-The chests behind these doors are the ones that hold rune shards.
+The chest behind this door is the one that holds a rune shard.
 
 ## What the chests are worth
 

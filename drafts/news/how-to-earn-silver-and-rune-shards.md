@@ -11,7 +11,7 @@ Silver pays for nearly everything in THOR: NINE STEPS: strengths, skill ranks, r
 
 ## Side tasks pay the most, and they grow
 
-Every map has five side tasks, and four of them pay silver when done. Reading the tablets pays nothing itself, but it opens the rune doors, and chests wait behind them.
+Every map has five side tasks, and four of them pay silver when done. Reading the tablets pays nothing itself, but it opens the map's rune door, and a chest waits behind it.
 
 | Chapter | Gathering | Rescue | Hunt | All chests | Total |
 |---|---|---|---|---|---|
@@ -35,16 +35,16 @@ These are only the rewards for finishing the tasks. Coins and the silver inside 
 ## Coins, chests and bosses
 
 - **Coins** lie along the maps. Explore the side paths.
-- **Chests** stand in far corners, behind cracked walls and behind rune doors. Opening every chest is a task of its own (80 silver in every chapter).
-- **Bosses** pay silver when they fall.
+- **Chests** stand in far corners, behind the rune door and, in the first three chapters, behind cracked walls. Opening every chest is a task of its own (80 silver in every chapter).
+- **Bosses** leave two rune shards, and no silver, the first time they fall. Beaten again in a rematch from the story map, a boss pays 120 silver each time.
 
 ## Wear Fortune while you explore
 
-The **Fortune** rune charm gives more silver from coins, chests, tasks and bosses. The first charm place is free, so wear Fortune while you clear a map and finish its tasks. Swap it out for something stronger if a boss is giving you trouble. Charms can be swapped at any time. See [which rune charms to wear](/news/which-rune-charms-to-wear/).
+The **Fortune** rune charm gives more silver from coins, chests, tasks and boss rematches. The first charm place is free, so wear Fortune while you clear a map and finish its tasks. Swap it out for something stronger if a boss is giving you trouble. Charms can be swapped at any time. See [which rune charms to wear](/news/which-rune-charms-to-wear/).
 
 ## Rune shards
 
-Skill ranks cost rune shards as well as silver. Shards come from the gathering task of each chapter, from the chests behind rune doors and from bosses. So read every tablet: the doors they open pay twice. What counts as a tablet in each chapter is in [rune doors and tablets](/news/rune-doors-and-tablets/).
+Skill ranks cost rune shards as well as silver. Shards come from the gathering task of each chapter, from the chest behind each map's rune door and from bosses. So read every tablet: the door they open pays twice, in silver and in a shard. What counts as a tablet in each chapter is in [rune doors and tablets](/news/rune-doors-and-tablets/).
 
 ## Spend it
 

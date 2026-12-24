@@ -15,7 +15,7 @@ Storm Anchor is the sixth of the seven skills. Thor learns it when Garmr, the ho
 
 ## What it does in each form
 
-This is the skill where the two forms differ most. With the hammer, Thor goes to where the hammer is, and strikes every foe on the way. Bare-handed, he first throws a mark of lightning and is pulled to that.
+This is the skill where the two forms differ most. With the hammer, Thor goes to where the hammer is, and strikes every foe on the way. Bare-handed, or with the hammer still in his hand, he throws a mark of lightning ahead and is pulled to that.
 
 [Hammer or fists](/news/hammer-or-fists/) sets the two forms of every skill side by side.
 
@@ -23,11 +23,11 @@ Storm Anchor has three ranks. At rank III it is awakened: where Thor lands, the 
 
 ## Using it with the hammer
 
-With the hammer, the skill has two parts, and the first is not the skill at all. The **Hammer** button throws Mjölnir. Storm Anchor then takes Thor to it.
+The skill is at its best when the hammer is away. The **Hammer** button throws Mjölnir, and Storm Anchor then takes Thor to it. With the hammer in hand it still works: he is pulled to a point straight ahead.
 
 - **Throw, then anchor.** It is a fast way across a room, and over a gap.
 - **Put foes on the line.** Every foe between Thor and the hammer is struck as he passes. Throw the hammer past a row of foes, not at the nearest one.
-- **Anchor or recall.** The Hammer button also calls the hammer back, and a thrown hammer strikes again on its way home. So after a throw you choose: bring the hammer to Thor, or Thor to the hammer.
+- **Anchor or recall.** The Hammer button also calls the hammer back, and a thrown hammer strikes again on its way home. So after a throw you choose: bring the hammer to Thor, or Thor to the hammer. Once it is back in his hand it rests for a second and a half before the next throw.
 
 The picture in the [skills guide](/guide/skills/) shows one more use: Thor carried over a pit of spikes to a hammer lodged in the rock on the other side.
 

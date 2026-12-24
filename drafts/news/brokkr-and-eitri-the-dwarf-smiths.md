@@ -42,7 +42,7 @@ So the dwarf takes an awl and a thong and sews Loki's lips shut. The thong is ca
 
 ## Brokkr in the game
 
-In THOR: NINE STEPS, **Brokkr** is the quest giver of [chapter 2](/chapters/the-forging-of-mjolnir/). His forge is broken and his mine is full of monsters, and the thing he asks Thor to bring him is his toolbox. Bring it, and the hammer is Thor's there and then, in the middle of the map and before the boss.
+In THOR: NINE STEPS, **Brokkr** is the quest giver of [chapter 2](/chapters/the-forging-of-mjolnir/). His forge is broken and his mine is full of monsters, and the thing he asks Thor to bring him is his toolbox. Bring it, and the hammer is Thor's there and then, before the boss.
 
 Of the two brothers it is Brokkr the game gives you. The boar is there too, in a way: one of the mine's foes is the Gullin Boar, gold from snout to tail.
 

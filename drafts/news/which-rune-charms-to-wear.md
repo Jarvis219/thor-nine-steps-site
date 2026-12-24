@@ -35,7 +35,7 @@ A set for the chapter you keep falling in. Blood rewards staying on the attack.
 
 ## Set 3: Storm and fury
 
-- **Storm**: thunder fills faster with every hit, so skills come round sooner.
+- **Storm**: thunder fills faster with every hit, so there is thunder for skills more often.
 - **Wrath**: Rage burns longer once it is lit.
 - **Returning**: the thrown hammer hits harder, out and back.
 
@@ -44,7 +44,7 @@ For a Thor who throws the hammer, spends thunder freely and lives in Rage. With 
 ## The others
 
 - **The Wind** makes Thor run faster, handy for crossing a map you know.
-- **Fortune** brings more silver from coins, chests, tasks and bosses. It pays from bosses too, but for a boss you are stuck on, Giant-slayer may be the better use of the place.
+- **Fortune** brings more silver from coins, chests, tasks and boss rematches. A boss beaten for the first time pays no silver, so for one you are stuck on, wear Giant-slayer instead.
 - **Last Stand** makes Thor's blows hit far harder while his health is low. Risky, and strong with Blood.
 
 There is no single right answer. Charms are cheap to swap, so change them for the fight in front of you.

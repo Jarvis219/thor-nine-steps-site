@@ -11,7 +11,7 @@ You have a few hundred silver, six strengths to choose from, and a boss who hits
 
 ## The facts: six strengths
 
-Training is in the pause menu. It has three tabs: Thor's strengths, skill ranks and rune charms. The first tab holds six:
+Tap the silver count at the top right to open Training, or find it in the pause menu. It has three tabs: Thor's strengths, skill ranks and rune charms. The first tab holds six:
 
 | Strength | What it does |
 |---|---|
@@ -45,7 +45,7 @@ Four of the twelve rune charms do what a strength does, in nearly the same words
 | Vitality | Life: Thor can take more before he falls |
 | Spirit | Storm: thunder fills faster with every hit |
 
-So a strength you have not trained yet can be covered by a charm, and the first charm place is free, though the charm itself costs 100 silver. The guide does not say how a charm and its strength add up when you have both. See [which rune charms to wear](/news/which-rune-charms-to-wear/).
+So a strength you have not trained yet can be covered by a charm, and the first charm place is free, though the charm itself costs 100 silver. Wear a charm whose strength is trained too, and Thor has the good of both. See [which rune charms to wear](/news/which-rune-charms-to-wear/).
 
 ## Why the order stops mattering
 

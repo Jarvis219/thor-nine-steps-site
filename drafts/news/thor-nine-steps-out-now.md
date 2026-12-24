@@ -25,7 +25,7 @@ It is a side-scrolling action game that follows Thor through twelve chapters of 
 - **Twelve chapters**, each a map of its own with people to help, five side tasks and a boss at the end. See [all the chapters](/chapters/), or which myth each one comes from in [the twelve chapters in the order of the myths](/news/the-twelve-chapters-in-the-order-of-the-myths/).
 - **Twelve boss fights** from the myths: frost giants, a forge golem, Hrungnir with his heart of stone, Elli, the World Serpent, Garmr, Fenrir, Surtr, Loki and more. The [boss guide](/guide/bosses/) shows where each one waits.
 - **Seven thunder skills**, from Thunder Pulse to God of Thunder. Every skill has a hammer form and a bare-handed form. See [the seven skills](/guide/skills/).
-- **Training** with silver and rune shards: six strengths, three ranks for each skill and twelve rune charms. See [the training guide](/guide/training/).
+- **Training** with silver and rune shards: six strengths, three ranks for five of the skills and twelve rune charms. See [the training guide](/guide/training/).
 
 ## How it plays
 

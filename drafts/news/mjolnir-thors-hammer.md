@@ -33,7 +33,7 @@ In [chapter 3](/chapters/the-thief-of-the-hammer/) it is stolen in the night by 
 ## How the hammer fights
 
 - **Combos.** The last blow of a combo hits hardest, and it breaks rubble and cracked walls.
-- **Throw and call back.** The Hammer button throws Mjölnir and calls it back. A thrown hammer strikes again on its way home, so calling it back through a crowd of foes hits them twice.
+- **Throw and call back.** The Hammer button throws Mjölnir and calls it back. A thrown hammer strikes again on its way home, so calling it back through a crowd of foes hits them twice. Then it rests in his hand for a moment before it can fly again.
 - **Storm Anchor** takes Thor to wherever the thrown hammer is. It has a guide of its own: [Storm Anchor](/news/storm-anchor-guide/).
 - **Every skill** has a hammer form. [Hammer or fists](/news/hammer-or-fists/) sets the two forms side by side.
 

@@ -7,23 +7,23 @@ imageAlt: The story map, with twelve numbered stops on a path round a great tree
 tags: [Guide]
 ---
 
-You finished chapter 4 an hour ago and want one more go at its duelling ground. Open the pause menu, open the Story Map, choose the chapter and tap Replay. Any chapter Thor has reached can be played again, and what you already finished stays finished.
+You finished chapter 4 an hour ago and want one more go at its duelling ground. Open the pause menu, tap Map, choose the chapter and tap Replay Chapter. Any chapter Thor has reached can be played again, and what you already finished stays finished.
 
 ## Where it is and how it works
 
-- The Story Map is in the pause menu.
-- Choose a chapter you have reached and tap **Play**, or **Replay** for one you have played.
+- The story map is in the pause menu, under **Map**.
+- Choose a chapter you have reached and tap **Play Chapter**, or **Replay Chapter** for one you have finished.
 - Chapters you have not reached stay locked. The twelve are played in order.
 - Each chapter begins with full health and a full thunder meter, and the game saves when Thor leaves a map.
 
-The guide does not say whether coins or chests come back on a replay, so do not plan your silver around it.
+Coins and chests you have taken do not come back on a replay. The foes stand again, and the boss waits for a rematch that pays 120 silver each time you win it.
 
 ## Reading the map
 
 The picture above shows what the screen holds:
 
-- **Twelve numbered stops** on one path. The stop Thor stands on wears a gold wreath.
-- **A tally under each stop.** It counts the chapter's side tasks, five in each. In the picture every stop still reads 0 of 5.
+- **Twelve numbered stops** on one path. The stop you have chosen wears a gold wreath.
+- **A tally under each stop you have reached.** It counts the chapter's side tasks, five in each. In the picture every stop still reads 0 of 5.
 - **A count of chapters cleared** at the top, out of 12.
 - **A panel for the chosen chapter**, with its name, its picture and its story, and the words "Thor is here" for the one he is in.
 

@@ -32,8 +32,9 @@ Buttons are named by position, so this works for Xbox, PlayStation and other lay
 | Right stick press (R3) | Rage (press again in Rage for God of Thunder) |
 | Left stick press (L3) | Talk, read, open |
 | Start / Menu | Pause menu |
+| Select / View / Create | Quest log |
 
-The quest log has no button of its own on a gamepad. Tap the scroll button on the screen, or read the tasks in the pause menu.
+The button opposite Start opens the quest log. Its name changes from pad to pad: Select, View or Create.
 
 ## Hide the on-screen buttons
 

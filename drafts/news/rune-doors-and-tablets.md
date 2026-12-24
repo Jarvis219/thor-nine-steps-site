@@ -7,11 +7,11 @@ imageAlt: Two carved posts with glowing panels stand in a twisted purple forest,
 tags: [Guide]
 ---
 
-The door will not open. It carries a few small pictures, and only one of them is lit. Each picture is a tablet somewhere in this map, lit when Thor has read it. Read every tablet and the map's rune doors open, with chests behind them.
+The door will not open. It carries a few small pictures, and only one of them is lit. Each picture is a tablet somewhere in this map, lit when Thor has read it. Read every tablet and the door opens, with a chest behind it.
 
 ## How a rune door opens
 
-- Reading every tablet in a map opens its rune doors.
+- Every map has one rune door. Reading every tablet in the map opens it.
 - A rune door carries a small picture of each of the map's tablets, lit as they are read. The door is its own checklist.
 - Reading is one of the five side tasks, so the quest log counts the tablets too.
 
@@ -42,7 +42,7 @@ Sometimes the map tells you where. In chapter 3 one of Thrym's servants stands b
 
 ## What waits behind the door
 
-Chests. They matter more than the chests in the open, because they are one of the few places rune shards come from, and skill ranks cost shards as well as silver. The other sources are listed in [how to get silver fast](/news/how-to-earn-silver-and-rune-shards/).
+A chest. It matters more than the chests in the open: it holds more silver, and a rune shard. Shards come from few places, and skill ranks cost shards as well as silver. The other sources are listed in [how to get silver fast](/news/how-to-earn-silver-and-rune-shards/).
 
 The reading task itself pays no silver. It is the only one of the five that does not. The door is the pay.
 

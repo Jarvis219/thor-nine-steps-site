@@ -32,4 +32,4 @@ There are no energy bars, no daily log-in rewards and no timers. Play for five m
 
 ## Settings for anywhere
 
-The on-screen buttons can be made larger or smaller and moved up or down. Vibration has a switch, screen shake can be set to full, low or off, and music and sound effects have sliders of their own. The frame rate can be set to 60 or 30. The [controls guide](/guide/controls/) lists them all, and [touch controls tips](/news/touch-controls-tips/) goes through the ones that matter most on a phone.
+The on-screen buttons can be made larger or smaller and moved up or down. On iPhone vibration has a switch. Screen shake can be set to full, low or off, and music and sound effects have sliders of their own. The frame rate can be set to 60 or 30. The [controls guide](/guide/controls/) goes through them, and [touch controls tips](/news/touch-controls-tips/) goes through the ones that matter most on a phone.

@@ -7,7 +7,7 @@ imageAlt: Thor, bare-handed, swings a fist wrapped in lightning and shatters a f
 tags: [Guide]
 ---
 
-Chapter 3 opens and the hammer button has nothing to throw, because Mjölnir was stolen in the night. You lose less than you fear. Every skill Thor has learned works with the hammer and with bare hands, so what goes with the hammer is the throw and nothing else you have won.
+Chapter 3 opens and the hammer button has nothing to throw, because Mjölnir was stolen in the night. You lose less than you fear. Every skill Thor has learned works with the hammer and with bare hands, so what goes with the hammer is the throw and some weight in every blow, but no skill.
 
 ## When Thor has the hammer
 
@@ -29,9 +29,9 @@ For Charged Crush, Thunder Dash, Storm Jump and Rage the guide gives one descrip
 
 ## What only the hammer does
 
-- **Throw and recall.** The Hammer button throws Mjölnir and calls it back. A thrown hammer strikes again on its way home, so a recall through a crowd hits it twice.
-- **Storm Anchor goes where the hammer is.** Bare-handed, Thor has to throw a mark first.
-- **A pulse in the air.** The guide says a Thunder Pulse let loose in mid-air bursts all round the hammer.
+- **Heavier blows.** With the hammer in hand every blow strikes harder than a fist.
+- **Throw and recall.** The Hammer button throws Mjölnir and calls it back. A thrown hammer strikes again on its way home, so a recall through a crowd hits it twice. After the catch there is a short rest before the next throw, so fill it with a combo.
+- **Storm Anchor goes where the hammer is**, once it has been thrown. Otherwise Thor is pulled to a mark he throws ahead.
 
 Might, the first strength in [Training](/guide/training/), covers both forms: every blow of fist and hammer hits harder, swung or thrown. The Returning rune charm is the one buy that only helps the thrown hammer.
 

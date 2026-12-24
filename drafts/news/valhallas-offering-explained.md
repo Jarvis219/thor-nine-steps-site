@@ -33,9 +33,9 @@ The rule is simple: 200 silver for the first, and 40 more each time. The sums be
 
 The task rewards of all twelve chapters add up to 3,310 silver. That is nine offerings, with 70 silver over.
 
-Coins, the silver inside chests and what bosses leave come on top, and the guide gives no figures for those. But the comparison shows the shape of it. The offering is cheap at first and it never stops getting dearer, while each step is always the same 1%.
+Coins, the silver inside chests and what boss rematches pay come on top, and the guide gives no figures for those. But the comparison shows the shape of it. The offering is cheap at first and it never stops getting dearer, while each step is always the same 1%.
 
-Two things the guide does not say: whether the steps add up plainly or build on each other, and whether the 1% is counted on Thor's trained strength or his starting strength. Ten offerings are somewhere near 10% either way.
+The steps add up plainly: ten offerings are 10%. They count on top of everything Thor has trained, and his skills grow with them.
 
 ## When it is worth it
 

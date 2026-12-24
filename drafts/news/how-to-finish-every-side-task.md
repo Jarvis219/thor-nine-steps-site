@@ -25,19 +25,19 @@ You reach the end of the map and the door will not open. Thor is told how many t
 
 It is also the task that pays rune shards as well as silver. In chapters 2 and 3 it is also what puts the hammer in Thor's hand.
 
-**Rescue.** A bubble with a red mark and a waving hand show where someone is trapped. The rubble on top of them breaks to the last blow of a combo or to Storm Strike. So finish the combo.
+**Rescue.** A bubble with a red mark and a waving hand show where someone is trapped. The rubble on top of them takes two heavy blows: the last blow of a combo, or Storm Strike. One is not enough, so strike again.
 
 The trapped are not always villagers. In chapter 3 the task is a Jotun trader's bales, and in chapter 8 it is souls that lost their way.
 
 ## Read and hunt: the two that need a second look
 
-**Read.** Reading pays no silver, which makes it the easy one to skip. Do not: reading every tablet opens the map's rune doors. What counts as a tablet changes from chapter to chapter, and [rune doors and tablets](/news/rune-doors-and-tablets/) has the list.
+**Read.** Reading pays no silver, which makes it the easy one to skip. Do not: reading every tablet opens the map's rune door. What counts as a tablet changes from chapter to chapter, and [rune doors and tablets](/news/rune-doors-and-tablets/) has the list.
 
 **Hunt.** One kind of foe in each map is hunted, and if you run out of them before the count is reached, a rest at a rune stone brings them back. [The hunts, chapter by chapter](/news/the-hunts-chapter-by-chapter/) names all twelve and has the rule in full.
 
 ## Chests: the task that takes longest
 
-Some chests stand in far corners, some behind cracked walls, and some behind the rune doors that reading opens. Cracked walls break the same way rubble does. Where to look is in [cracked walls and hidden chests](/news/cracked-walls-and-hidden-chests/).
+Some chests stand in far corners, one waits behind the rune door that reading opens, and in the first three chapters one is behind a cracked wall. A cracked wall falls to a single heavy blow. Where to look is in [cracked walls and hidden chests](/news/cracked-walls-and-hidden-chests/).
 
 ## How to see what is left
 

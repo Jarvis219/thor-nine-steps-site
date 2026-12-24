@@ -25,7 +25,7 @@ In the game, Hrungnir has named the place and the hour for a duel. Thor crosses 
 - defeat the Stone Golem twice,
 - open all six chests.
 
-The highlands hold Clay Spawn, Stone Throwers, Stone Golems, Crag Rams, Mountain Trolls and Troll Shamans. Rune shards matter here: they pay for training along with silver. See [the training guide](/guide/training/).
+The highlands hold Clay Spawn, Stone Throwers, Stone Golems, Crag Rams, Mountain Trolls and Troll Shamans. The thunderstone shards are for Þjálfi, not for spending: handing them in pays 40 silver and one rune shard for [training](/guide/training/).
 
 Thor's young son Magni is on the highlands too, with no task to give, proud of a boulder he has lifted. In the myth he lifts something heavier before the day is out: see [Magni and Móði, Thor's sons](/news/magni-and-modi-thors-sons/).
 
