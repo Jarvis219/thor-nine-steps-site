@@ -176,6 +176,20 @@ export function ogSpecs(content: OgContent): OgSpec[] {
         ]),
       }),
     },
+    {
+      key: 'media',
+      build: async () => ({
+        bg: await cover('screens/boss_fenrir.jpg', W, H, 50, 40),
+        tree: h('div', { width: W, height: H }, [
+          shade('radial-gradient(ellipse at 50% 50%, rgba(11,18,32,0.5) 0%, rgba(11,18,32,0.92) 75%)'),
+          h('div', { position: 'absolute', left: 0, top: 0, width: W, height: H, flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 22 }, [
+            kicker('Watch the game'),
+            headline('Trailer and videos', 76),
+            await logo(230),
+          ]),
+        ]),
+      }),
+    },
     guideSpec('guide', 'Learn the storm', `Controls · ${capitalize(skillCountPhrase)} · Training · Bosses`),
     ...content.guides.map((g) => guideSpec(`guide-${g.id}`, g.title, null)),
     ...chapters.map((c): OgSpec => ({

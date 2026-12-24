@@ -3,7 +3,7 @@
  * The two download buttons, with the official store badges from public/badges/ (never stretched or recoloured).
  * Both are drawn at the same height; each width follows its own file's ratio.
  * While a store URL in src/config/site.ts is null the badge is not a store link: it points at the "Get the game"
- * block, is slightly dimmed and carries a "Coming soon" tag. With the URL set it is a normal link to the store.
+ * block, is slightly dimmed and carries a tag ("Coming soon"; Google Play "Later": iOS comes first). With the URL set it is a normal link to the store.
  */
 import { site } from '../config/site';
 import { href } from '../lib/url';
@@ -11,8 +11,8 @@ interface Props { size?: 'sm' | 'lg'; link?: string; class?: string; eager?: boo
 const { size = 'sm', link = href('/#get'), class: cls, eager = false } = Astro.props;
 const height = size === 'lg' ? 54 : 40;
 const stores = [
-  { url: site.appStoreUrl, src: href('/badges/appstore-en.svg'), w: 119.664, h: 40, alt: 'Download on the App Store', soon: 'App Store: coming soon' },
-  { url: site.googlePlayUrl, src: href('/badges/googleplay-en.png'), w: 564, h: 168, alt: 'Get it on Google Play', soon: 'Google Play: coming soon' },
+  { url: site.appStoreUrl, src: href('/badges/appstore-en.svg'), w: 119.664, h: 40, alt: 'Download on the App Store', soon: 'App Store: coming soon', tag: 'Coming soon' },
+  { url: site.googlePlayUrl, src: href('/badges/googleplay-en.png'), w: 564, h: 168, alt: 'Get it on Google Play', soon: 'Google Play: later, after the App Store', tag: 'Later' },
 ];
 ---
 <div class:list={['badges', size, cls]}>
@@ -24,7 +24,7 @@ const stores = [
       rel={s.url ? 'noopener' : undefined}
     >
       <img src={s.src} alt={s.url ? s.alt : s.soon} width={Math.round((s.w / s.h) * height)} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-      {!s.url && <span class="sb-tag">Coming soon</span>}
+      {!s.url && <span class="sb-tag">{s.tag}</span>}
     </a>
   ))}
 </div>

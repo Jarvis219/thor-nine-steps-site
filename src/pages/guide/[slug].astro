@@ -9,11 +9,13 @@ import Training from '../../components/guide/Training.astro';
 import SideTasks from '../../components/guide/SideTasks.astro';
 import Bosses from '../../components/guide/Bosses.astro';
 import { asset } from '../../lib/images';
-import { href } from '../../lib/url';
+import { abs, href } from '../../lib/url';
 import { fitTitle, formatDate, isoDate } from '../../lib/format';
-import { articleLd } from '../../lib/jsonld';
+import { articleLd, videoLd } from '../../lib/jsonld';
 import { ogUrl } from '../../lib/og-keys';
 import { skills, skillIcon } from '../../lib/game';
+import Video from '../../components/Video.astro';
+import { shown, poster } from '../../data/videos';
 
 export async function getStaticPaths() {
   const all = (await getCollection('guide')).sort((a, b) => a.data.order - b.data.order);
@@ -37,6 +39,7 @@ const md = headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, tex
 const toc = blockFirst ? [...blockHeading, ...md] : [...md, ...blockHeading];
 const title = fitTitle(d.title, [' — THOR: NINE STEPS Guide', ' — THOR: NINE STEPS', ' — Guide', '']);
 const og = `guide-${entry.id}`;
+const video = shown.find((v) => v.guide === entry.id);
 ---
 <Base
   title={title}
@@ -48,7 +51,7 @@ const og = `guide-${entry.id}`;
   ogImageAlt={`Game Guide: ${d.title}. THOR: NINE STEPS.`}
   article={{ published: d.date.toISOString(), modified: d.updated.toISOString() }}
   crumbs={[{ label: 'Guide', path: '/guide/' }, { label: d.title, path }]}
-  jsonLd={[articleLd({ headline: d.title, description: d.description, path, image: ogUrl(og), published: d.date.toISOString(), modified: d.updated.toISOString() })]}
+  jsonLd={[articleLd({ headline: d.title, description: d.description, path, image: ogUrl(og), published: d.date.toISOString(), modified: d.updated.toISOString() }), ...(video?.id ? [videoLd(video, abs(poster(video).src))] : [])]}
 >
   <header class="band">
     {!d.imageIcon && <Pic src={d.image} alt="" decorative widths={[640, 1200, 1920]} sizes="100vw" eager priority class="fill" position={d.imagePosition} />}
@@ -73,6 +76,7 @@ const og = `guide-${entry.id}`;
       )}
     </nav>
     <article class="article">
+      {video && <div class="gv"><Video video={video} sizes="(max-width: 960px) 100vw, 780px" /></div>}
       {Block && blockFirst && <Block />}
       <div class:list={['prose', { 'inset box': d.data === 'skills' }]}><Content /></div>
       {Block && !blockFirst && <Block />}
@@ -85,6 +89,7 @@ const og = `guide-${entry.id}`;
 </Base>
 
 <style>
+  .gv { margin-bottom: 8px; }
   .box { padding: 22px 26px 22px 20px; font-size: 18px; line-height: 1.6; }
   .box :global(ul) { padding-left: 24px; gap: 10px; }
   .article :global(.blk) { display: flex; flex-direction: column; gap: 16px; }

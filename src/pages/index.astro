@@ -6,6 +6,8 @@ import Pic from '../components/Pic.astro';
 import BossPic from '../components/BossPic.astro';
 import ChapterCard from '../components/ChapterCard.astro';
 import StoreBadges from '../components/StoreBadges.astro';
+import Video from '../components/Video.astro';
+import { trailer } from '../data/videos';
 import { asset } from '../lib/images';
 import { thumbFrames, thumbPath } from '../lib/thumbs';
 import { href, abs } from '../lib/url';
@@ -67,7 +69,7 @@ const stats = [
   [skills.length, 'Thunder skills'],
   [totalFoes, 'Named foes'],
 ];
-const comingNote = site.releaseDate ? `Coming ${formatDate(site.releaseDate)} to iOS and Android.` : 'Coming soon to iOS and Android.';
+const comingNote = site.releaseDate ? `Coming ${formatDate(site.releaseDate)} to iPhone and iPad, and to Android later.` : 'Coming soon to iPhone and iPad, and to Android later.';
 const storesLive = site.appStoreUrl && site.googlePlayUrl;
 ---
 <Base
@@ -94,6 +96,17 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
       </div>
     </div>
   </section>
+
+  <!-- TRAILER -->
+  {trailer && (
+    <section id="trailer" aria-labelledby="tr-h" class="tr">
+      <div class="wrap">
+        <h2 id="tr-h" class="h2">Watch the trailer</h2>
+        <div class="tr-v"><Video video={trailer} /></div>
+        <a href={href('/media/')} class="caps-link">More videos →</a>
+      </div>
+    </section>
+  )}
 
   <!-- STORY -->
   <section id="story" aria-labelledby="story-h" class="story">
@@ -554,6 +567,8 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
 </script>
 
 <style>
+  .tr { padding: 72px 0; background: var(--bg); text-align: center; }
+  .tr-v { max-width: 920px; margin: 28px auto 24px; }
   .tc { text-align: left; }
   .sechead { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
   .sechead > div { display: flex; flex-direction: column; gap: 12px; }

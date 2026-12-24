@@ -5,8 +5,9 @@ import { href } from '../lib/url';
 import { site } from '../config/site';
 import StoreBadges from './StoreBadges.astro';
 import Pic from './Pic.astro';
+import { trailer } from '../data/videos';
 const cols = [
-  { title: 'Game', links: [['Chapters', '/chapters/'], ['Story', '/story/'], ['Guide', '/guide/'], ['News', '/news/']] },
+  { title: 'Game', links: [['Chapters', '/chapters/'], ['Story', '/story/'], ['Guide', '/guide/'], ...(trailer ? [['Media', '/media/']] : []), ['News', '/news/']] },
   { title: 'Help', links: [['Support', '/support/'], ['FAQ', '/support/#faq']] },
   { title: 'Legal', links: [['Policies', '/policy/'], ['Privacy Policy', '/privacy/'], ['Terms of Service', '/terms/']] },
 ];

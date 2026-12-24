@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Video from '../components/Video.astro';
+import { href, abs } from '../lib/url';
+import { videoLd } from '../lib/jsonld';
+import { shown, trailer, poster } from '../data/videos';
+
+const rest = shown.filter((v) => v !== trailer);
+const groups = [
+  { id: 'game', title: 'The game', videos: rest.filter((v) => !v.guide) },
+  { id: 'how', title: 'How to play', videos: rest.filter((v) => v.guide) },
+].filter((g) => g.videos.length);
+---
+<Base
+  title="Videos and Trailer — THOR: NINE STEPS"
+  description="Watch the trailer of THOR: NINE STEPS, then the twelve chapters, the boss fights and short lessons on the controls, the thunder skills and training."
+  path="/media/"
+  active="media"
+  og="media"
+  ogImageAlt="Videos and trailer. THOR: NINE STEPS."
+  noindex={!trailer}
+  crumbs={[{ label: 'Media', path: '/media/' }]}
+  jsonLd={shown.filter((v) => v.id).map((v) => videoLd(v, abs(poster(v).src)))}
+>
+  <header class="band">
+    <Pic src="splash.jpg" alt="" decorative widths={[640, 1200, 1920]} sizes="100vw" eager priority class="fill" position="50% 45%" />
+    <div class="shade" aria-hidden="true"></div>
+    <div class="wrap band-in ph-c">
+      <p class="kicker">Media</p>
+      <h1>Videos</h1>
+      <p class="lede">The trailer, the lands and bosses of the game, and short lessons on how to play.</p>
+    </div>
+  </header>
+  <div class="wrap page-body vids">
+    {trailer && (
+      <section aria-labelledby="tr-h">
+        <h2 id="tr-h" class="h2 tc">{trailer.title}</h2>
+        <div id="player" class="big"><Video video={trailer} eager /></div>
+      </section>
+    )}
+    {groups.map((g) => (
+      <section aria-labelledby={`${g.id}-h`}>
+        <h2 id={`${g.id}-h`} class="h2 tc">{g.title}</h2>
+        <ul class="vgrid">
+          {g.videos.map((v) => (
+            <li>
+              <Video video={v} into="player" sizes="(max-width: 700px) 100vw, 350px" />
+              <h3>{v.title}</h3>
+              <p>{v.text}{v.guide && <> <a href={href(`/guide/${v.guide}/`)}>Read the guide<span class="sr-only">: {v.title}</span></a></>}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .vids { display: flex; flex-direction: column; gap: 56px; }
+  .tc { text-align: center; }
+  .big { max-width: 920px; margin: 24px auto 0; }
+  .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 32px 28px; margin-top: 24px; padding: 0; list-style: none; }
+  .vgrid h3 { margin-top: 14px; font-family: var(--head); font-size: 18px; line-height: 1.3; color: var(--gold); }
+  .vgrid p { margin-top: 6px; color: var(--soft); font-size: 16px; line-height: 1.5; }
+</style>

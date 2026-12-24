@@ -1,0 +1,52 @@
+---
+/**
+ * A YouTube video that loads only when the visitor presses play: until then it is a picture of our own and a link
+ * to YouTube (it works without JavaScript). With `into`, it plays in the element of that id (the big frame of the
+ * Media page): YouTube's own controls cover a player as small as a card.
+ */
+import { Picture } from 'astro:assets';
+import { poster, length, type Video } from '../data/videos';
+interface Props { video: Video; into?: string; sizes?: string; eager?: boolean }
+const { video, into, sizes = '(max-width: 960px) 100vw, 920px', eager = false } = Astro.props;
+---
+<a class="yt" href={`https://youtu.be/${video.id ?? ''}`} data-yt={video.id ?? ''} data-into={into} data-title={video.title} aria-label={`Play video: ${video.title}, ${length(video.seconds)}`}>
+  <Picture src={poster(video)} formats={['avif']} fallbackFormat="webp" widths={into ? [360, 720] : [640, 960, 1280]} sizes={sizes} alt={video.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
+  <span class="yt-len" aria-hidden="true">{length(video.seconds)}</span>
+</a>
+
+<script>
+  document.addEventListener('click', (ev) => {
+    const a = (ev.target as Element).closest<HTMLAnchorElement>('a.yt');
+    // A modified click keeps its meaning (new tab, download).
+    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    if (!a.dataset.yt) return;
+    const f = document.createElement('iframe');
+    f.className = 'yt-frame';
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(a.dataset.yt)}?autoplay=1&rel=0&playsinline=1`;
+    f.title = a.dataset.title ?? 'Video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    const into = a.dataset.into ? document.getElementById(a.dataset.into) : null;
+    if (into) {
+      into.replaceChildren(f);
+      document.querySelectorAll('a.yt[data-into]').forEach((b) => b.removeAttribute('aria-current'));
+      a.setAttribute('aria-current', 'true');
+      into.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    } else a.replaceWith(f);
+    f.focus({ preventScroll: true });
+  });
+</script>
+
+<style is:global>
+  .yt { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--bronze); border-radius: 14px; background: var(--ink); color: var(--pale); }
+  .yt img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .yt-play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 76px; height: 76px; padding-left: 4px; transform: translate(-50%, -50%); border: 2px solid var(--gold); border-radius: 50%; background: rgba(6, 10, 20, 0.78); color: var(--gold); box-shadow: 0 6px 28px rgba(0, 0, 0, 0.55); transition: background 0.2s, color 0.2s; }
+  .yt:hover .yt-play, .yt:focus-visible .yt-play { background: var(--gold); color: var(--ink); }
+  .yt-len { position: absolute; right: 12px; bottom: 12px; padding: 2px 9px; border-radius: 6px; background: rgba(6, 10, 20, 0.85); font-size: 14px; }
+  .yt[data-into] .yt-play { width: 52px; height: 52px; }
+  .yt[aria-current] { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--bronze); border-radius: 14px; background: #000; }
+</style>

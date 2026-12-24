@@ -2,6 +2,7 @@
 import Pic from './Pic.astro';
 import { href } from '../lib/url';
 import { site } from '../config/site';
+import { trailer } from '../data/videos';
 interface Props { active?: string; path?: string }
 const { active = 'none', path: current } = Astro.props;
 /** "page" on the page itself, "true" on the section a deeper page belongs to. */
@@ -11,6 +12,7 @@ const links = [
   ['chapters', 'Chapters', '/chapters/'],
   ['story', 'Story', '/story/'],
   ['guide', 'Guide', '/guide/'],
+  ...(trailer ? [['media', 'Media', '/media/'] as const] : []),
   ['news', 'News', '/news/'],
   ['support', 'Support', '/support/'],
 ] as const;
@@ -68,7 +70,7 @@ const links = [
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     // Back on a wide screen the menu button is gone: close the menu with it.
-    window.matchMedia('(min-width: 921px)').addEventListener('change', function (e) { if (e.matches) set(false); });
+    window.matchMedia('(min-width: 1001px)').addEventListener('change', function (e) { if (e.matches) set(false); });
   })();
 </script>
 
@@ -181,7 +183,7 @@ const links = [
   .hd-drawer .pill {
     margin-top: 16px;
   }
-  @media (max-width: 920px) {
+  @media (max-width: 1000px) {
     .hd-nav {
       display: none;
     }

@@ -1,5 +1,6 @@
 import { site } from '../config/site';
 import { abs } from './url';
+import { uploaded, type Video } from '../data/videos';
 
 export interface Crumb { label: string; path: string }
 
@@ -71,6 +72,19 @@ export const articleLd = (a: { headline: string; description: string; path: stri
   inLanguage: 'en',
   mainEntityOfPage: abs(a.path),
   author: org(),
+  publisher: org(),
+});
+
+export const videoLd = (v: Video, thumbnail: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: `${site.name}: ${v.title}`,
+  description: v.text,
+  thumbnailUrl: [thumbnail],
+  uploadDate: `${uploaded}T00:00:00Z`,
+  duration: `PT${v.seconds}S`,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+  inLanguage: 'en',
   publisher: org(),
 });
 
