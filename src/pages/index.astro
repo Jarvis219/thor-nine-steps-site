@@ -140,7 +140,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   </section>
 
   <!-- CHAPTERS -->
-  <section aria-labelledby="ch-h" class="chs">
+  <section aria-labelledby="ch-h" class="chs waits" style="--d:698px;--t:785px;--m:822px">
     <div class="wrap sechead">
       <div>
         <p class="eyebrow">From Raven Bay to Ragnarök</p>
@@ -171,7 +171,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   </section>
 
   <!-- BOSSES -->
-  <section aria-labelledby="boss-h" class="bs" data-bosses>
+  <section aria-labelledby="boss-h" class="bs waits" style="--d:834px;--t:1049px;--m:1158px" data-bosses>
     {bossList.map((b) => (
       <Pic src={b.ch.images.art} alt="" decorative widths={[1200]} sizes="100vw" class="fill bs-bg" data-b={b.chapter} />
     ))}
@@ -216,7 +216,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   </section>
 
   <!-- FEATURES -->
-  <section aria-labelledby="feat-h" class="feat">
+  <section aria-labelledby="feat-h" class="feat waits" style="--d:1497px;--t:2220px;--m:3331px">
     <div class="wrap">
       <h2 id="feat-h" class="h2 tc">Features</h2>
       <div class="bento">
@@ -287,7 +287,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   </section>
 
   <!-- NEWS -->
-  <section id="news" aria-labelledby="news-h" class="news">
+  <section id="news" aria-labelledby="news-h" class="news waits" style="--d:575px;--t:1106px;--m:1563px">
     <div class="wrap">
       <div class="sechead">
         <h2 id="news-h" class="h2">Latest news</h2>
@@ -312,7 +312,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   </section>
 
   <!-- LEARN -->
-  <section id="learn" aria-labelledby="learn-h" class="learn">
+  <section id="learn" aria-labelledby="learn-h" class="learn waits" style="--d:606px;--t:1080px;--m:1545px">
     <div class="wrap">
       <div class="learn-head cc-center">
         <div class="orn" aria-hidden="true"><span></span></div>
@@ -339,7 +339,7 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   </section>
 
   <!-- FINAL CTA -->
-  <section aria-labelledby="cta-h" class="cta">
+  <section aria-labelledby="cta-h" class="cta waits" style="--d:754px;--t:1105px;--m:1055px">
     <Pic src="chapters/ch12.jpg" alt="" decorative widths={[1200]} sizes="100vw" class="fill cta-bg" />
     <Image src={asset('bosses/jormungandr.png')} alt="" aria-hidden="true" width={400} loading="lazy" class="cta-serpent" />
     <div class="shade cta-shade" aria-hidden="true"></div>
@@ -608,6 +608,14 @@ const storesLive = site.appStoreUrl && site.googlePlayUrl;
   .stop-n { position: absolute; right: -4px; bottom: -4px; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px; background: var(--bg); border: 1px solid var(--bronze); display: flex; align-items: center; justify-content: center; font-family: var(--head); font-size: 12px; font-weight: 700; color: var(--gold); }
   .stop-label { max-width: 150px; font-family: var(--head); font-size: 14px; font-weight: 700; line-height: 1.3; letter-spacing: 0.03em; }
   .story-link { margin-top: 40px; }
+
+  /* The parts further down wait until the reader is near them: on a phone their thirty pictures were fetched together
+     with the hero's and held it back (5.3 s to 2.7 s on slow 4G). `waits` gives each its own height on a wide screen,
+     a tablet and a phone, less its padding, so that the page is as long before as after. Not the gallery: it has no
+     room at its sides to clip in. */
+  .waits { content-visibility: auto; contain-intrinsic-height: auto var(--d); }
+  @media (max-width: 1100px) { .waits { contain-intrinsic-height: auto var(--t); } }
+  @media (max-width: 600px) { .waits { contain-intrinsic-height: auto var(--m); } }
 
   /* Chapters row */
   .chs { background: radial-gradient(ellipse at 50% 0%, #1f2b45 0%, #141c2e 55%, #0b1220 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(56px, 9vw, 96px) 0 80px; }

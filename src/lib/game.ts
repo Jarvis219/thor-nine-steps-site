@@ -40,7 +40,7 @@ export const bossLines: Record<number, string> = {
   8: "The hound at Hel's gate.",
   9: 'The wolf no chain can hold.',
   10: 'A mountain of fire with a burning sword.',
-  11: 'Never where the blow lands.',
+  11: 'The handmaid, without the veil.',
   12: 'The last meeting, at the end of the world.',
 };
 

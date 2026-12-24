@@ -15,7 +15,7 @@ Silver comes from coins, chests and side tasks. Rune shards come from the gather
 
 ## Where to train
 
-Tap the silver count at the top right of the screen and Training opens straight from play; it is in the pause menu too. After a fall, a finger points at the silver if he can pay for a strength or a skill rank. Training has three tabs: Thor's strengths, [skill ranks](/guide/skills/) and rune charms.
+Tap the silver count at the top right of the screen and Training opens straight from play; it is in the pause menu too. After a fall, a finger points at the silver if it can buy anything there, and the tap opens the right tab. Training has three tabs: Thor's strengths, [skill ranks](/guide/skills/) and rune charms.
 
 ## Rune charms
 

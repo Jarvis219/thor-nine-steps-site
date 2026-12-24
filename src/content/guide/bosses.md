@@ -22,6 +22,10 @@ Dash passes through a blow. Of Thor's plain blows, the last of a combo and Storm
 
 Every arena has a danger of its own (falling ice, lava, lightning, venom): watch the ground as well as the boss.
 
+## High ledges are no refuge
+
+When Thor stands on a ledge too high for a boss's blows, the boss raises pillars of magic under him instead, and rests only half as long between them. Marks at his feet show where they will rise. Only Garmr has no magic: his bite reaches every ledge of his hall.
+
 ## If a fight is too hard
 
 If Thor falls to a boss he gets up at the arena's door, and the fight begins again. If a fight is too hard, [train](/guide/training/) first: the [side tasks](/guide/side-tasks/) of each map pay the silver for it. Bosses and foes grow stronger from chapter to chapter.
